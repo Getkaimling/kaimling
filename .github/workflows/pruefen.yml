@@ -1,0 +1,27 @@
+name: Prüfen
+
+# Sperre für das öffentliche Repo: Jeder Push und jeder PR muss werkzeuge/reste_pruefen.py ohne Befund
+# durchlaufen, samt der ganzen Git-Historie, weil alles hier als veröffentlicht gilt.
+# Die privaten Muster kommen aus dem Secret KAIMLING_RESTE_MUSTER; ohne Secret (z. B. bei PRs aus Forks)
+# laufen nur die allgemeinen Prüfungen. Die Ausgabe zeigt keine Ausschnitte, weil Actions-Logs öffentlich sind.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Selbsttest
+        run: python3 werkzeuge/reste_pruefen.py --selbsttest
+      - name: Dateien und Verlauf prüfen
+        env:
+          KAIMLING_RESTE_MUSTER: ${{ secrets.KAIMLING_RESTE_MUSTER }}
+        run: python3 werkzeuge/reste_pruefen.py --verlauf --still .

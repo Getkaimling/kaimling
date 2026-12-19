@@ -1,0 +1,12 @@
+# LehrerApp-Ausgabe enthält Lösungen und bleibt immer lokal
+lehrer/
+# Geheimnisse und Zugangsdaten
+.env
+.env.*
+*.pem
+*.key
+*.p12
+# Python und Node
+__pycache__/
+*.pyc
+node_modules/
