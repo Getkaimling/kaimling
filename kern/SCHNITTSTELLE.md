@@ -1,6 +1,6 @@
 # kern/ – Schnittstelle für Bauseite und Bauskripte
 
-Stand: Version 0.1.0 des Kerns (20.12.2026). Diese Datei beschreibt, wie aus den Vorlagen in `kern/` eine **LernApp**, eine **LehrerApp** und ein **PDF** werden.
+Stand: Version 0.1.1 des Kerns (20.12.2026). Diese Datei beschreibt, wie aus den Vorlagen in `kern/` eine **LernApp**, eine **LehrerApp** und ein **PDF** werden.
 Die Bauseite (im Browser) und die Python-Skripte bauen dasselbe. Was hier steht, bleibt stabil: Neue Felder kommen nur optional dazu,
 vorhandene Namen werden nicht umbenannt. Ändert sich doch etwas, steht es unten unter „Änderungen“.
 
@@ -23,7 +23,6 @@ Aufbau der Datei (Reihenfolge ist wichtig; so baut sie `lernapp_html()` in `kern
 | `<noscript>` | `kern/noscript.html` | ja |
 | `<script>` | `kern/assets.js` (Figur Kaimy als `window.PM_ASSETS.figur_idle`) | nein, ohne Figur läuft alles |
 | `<script>` | `kern/core.js` (stellt `PM` bereit) | ja |
-| `<script>` | `kern/collection.js` (Sammelbuch, `PM.registerCollection([...])`) | ja |
 | `<script>` | Module: je Modul `PM.registerModule({ id: '…', … })`, Format in `kern/MODULFORMAT.md`, Muster `kern/beispiel_modules.js` | ja |
 | `<script>` | optional `kern/koffer.js` (Methodenkoffer), `kern/feedback.js` mit `window.PM_FEEDBACK` (siehe Datei) | nein |
 | `<script>` | `PM.start({...})` | ja |
@@ -38,7 +37,6 @@ Aufbau der Datei (Reihenfolge ist wichtig; so baut sie `lernapp_html()` in `kern
 | `schema` | Version der Speicherdaten, Standard 1 |
 | `appVersion` | Anzeige im Fuß |
 | `hintergrund` | Farben des Low-Poly-Hintergrunds (aus `themes/<design>.json`) |
-| `sammelbuchHinweis` | Satz über dem Sammelbuch |
 | optional | `stunden` (`{"<modul-id>": "JJJJ-MM-TT"}`), `importErlaubt`, `regeln` (`rundeMin`, `rundeNoetig`, `schwelle` …) |
 
 Öffentliche Funktionen von `PM`: `registerModule`, `registerSeite`, `registerCollection`, `registerBegriffe`, `start`, `plot`, `poly`, `fmt`, `m`, `nomen`,
@@ -83,8 +81,12 @@ Data-URL, leer = kein Bild). Das Logo einer Schule nur mit ihrer Erlaubnis eintr
 
 ## 4. Was bewusst fehlt
 
+- **Figuren und Pixelgrafiken:** Es kommen keine fremden Figuren, Avatare oder gezeichneten Icons mit. Jede Schule gestaltet ihre Figur selbst (Schlüssel `figur_<stimmung>` und `icon_<name>` in `PM_ASSETS`). Standard ist Kaimy, und für die Icons zeichnet der Kern einfache Ersatzsymbole.
+- **Sammelbuch, nur als Bonus-Idee:** Lernende könnten für geschaffte Übungsrunden kleine Sammelkarten zu einem Thema des Fachs bekommen. Der Kern kann das, wenn jemand eine eigene Sammlung mit `PM.registerCollection([{ id, name, seltenheit, text }])` einbindet. Ohne Sammlung blendet er Sammelbuch, Booster und Menüpunkt aus. Eine fertige Sammlung gibt es bewusst nicht.
+
 - Hosting als installierbare Klassen-App (PWA mit Service Worker, `pwa.js` liegt schon bei), Login, Server und Speicher für Klassenarbeiten: kommen als Rezepte.
 - Diagramm-Baustein und gezeichnete Icons: kommen später; der Kern hat für jedes Icon einen eingebauten Ersatz.
 
 ## Änderungen
 - 0.1.0 (20.12.2026): erster Stand.
+- 0.1.1 (20.12.2026): keine Sammlung mehr im Kern (`collection.js` entfällt), Sammelbuch nur mit eigener Sammlung; `sammelbuchHinweis` nicht mehr in den Designs.

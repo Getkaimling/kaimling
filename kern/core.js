@@ -1,7 +1,7 @@
 /* kAImling-Kern – in allen Apps identisch. Version siehe KERN_VERSION. */
 const PM = (() => {
 'use strict';
-const KERN_VERSION = '0.1.0';
+const KERN_VERSION = '0.1.1';
 const S = { cfg: null, modules: [], byId: {}, items: [], seiten: [], begriffe: {}, st: null, memOnly: false, besucht: false };
 const ASSETS = () => (window.PM_ASSETS || {});
 
@@ -485,30 +485,28 @@ function pose(name, titel = '') {
   const src = ASSETS()['figur_' + name];
   return src ? `<img class="px pose pose-${name}" src="${src}" width="32" height="32" alt="${esc(titel)}"${titel ? ` title="${esc(titel)}"` : ''}>` : '';
 }
-const ICON_RASTER = {
-  pflicht: ['...##...', '...##...', '########', '.######.', '..####..', '.##..##.', '.#....#.', '........'],
-  partner: ['.##..##.', '.##..##.', '........', '###..###', '###..###', '###..###', '###..###', '........'],
-  rechner: ['.######.', '.#....#.', '.######.', '.#.#.#..', '.######.', '.#.#.#..', '.######.', '........'],
-  hilfe: ['..####..', '.#....#.', '.#....#.', '.#....#.', '..#..#..', '...##...', '..####..', '...##...'],
-  loesung: ['.###....', '#...#...', '#...####', '#...#.#.', '.###..#.', '........', '........', '........'],
-  haken: ['........', '.......#', '......##', '#....##.', '##..##..', '.####...', '..##....', '........'],
-  code: ['........', '.#....#.', '#..#...#', '#..#...#', '#...#..#', '.#....#.', '........', '........'],
-  tafel: ['########', '#..#...#', '#..#...#', '########', '#..#...#', '#..#...#', '########', '........'],
-  baum: ['......##', '.....#..', '....#...', '###.....', '....#...', '.....#..', '......##', '........'],
-  lupe: ['.####...', '#....#..', '#....#..', '#....#..', '.####...', '....##..', '.....##.', '......##'],
-  stern: ['...#....', '...#....', '#######.', '.#####..', '..###...', '.##.##..', '.#...#..', '........'],
-  alarm: ['...##...', '..####..', '.######.', '.######.', '.######.', '########', '...##...', '........']
+const ICON_SVG = {
+  pflicht: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+  partner: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/>',
+  rechner: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+  hilfe: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17v.5"/>',
+  loesung: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+  haken: '<path d="M4 12.5l5 5L20 6.5"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+  tafel: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+  baum: '<circle cx="4.5" cy="12" r="1.5"/><circle cx="19.5" cy="5" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/><circle cx="19.5" cy="19" r="1.5"/><path d="M6 11.3L18 5.7M6 12h12M6 12.7L18 18.3"/>',
+  lupe: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/>',
+  stern: '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>',
+  alarm: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'
 };
 const ICON_TEXT = { pflicht: 'Pflicht', partner: 'Partnerarbeit', rechner: 'Taschenrechner erlaubt', hilfe: 'Hilfe', loesung: 'Lösung', haken: 'erledigt', code: 'Code', tafel: 'Tabelle', baum: 'Baumdiagramm', lupe: 'Prüfen', alarm: 'Alarm', stern: 'Zusatz' };
 function icon(name, titel) {
   const t = titel ?? ICON_TEXT[name] ?? name;
-  // gezeichnetes Icon (16×16, kern/icons/, über assets_bauen.py --icons) vor dem 8×8-Behelf
+  // gezeichnetes Icon (16×16, kern/icons/, über assets_bauen.py --icons) vor dem einfachen Liniensymbol (ICON_SVG, Stil der Menüleiste)
   const bild = ASSETS()['icon_' + name];
   if (bild) return `<img class="ic px" src="${bild}" width="16" height="16" alt="${esc(t)}"${t ? ` title="${esc(t)}"` : ''}>`;
-  const r = ICON_RASTER[name]; if (!r) return '';
-  let rects = '';
-  r.forEach((zeile, y) => { for (let x = 0; x < zeile.length; x++) if (zeile[x] === '#') rects += `<rect x="${x}" y="${y}" width="1" height="1"/>`; });
-  return `<svg class="ic" viewBox="0 0 8 8" role="img" aria-label="${esc(t)}"><title>${esc(t)}</title>${rects}</svg>`;
+  const r = ICON_SVG[name]; if (!r) return '';
+  return `<svg class="ic ic-linie" viewBox="0 0 24 24" role="img" aria-label="${esc(t)}"><title>${esc(t)}</title>${r}</svg>`;
 }
 /* Kartensymbol: eine Kaimy-Pose oder ein Icon */
 const symbol = (name, titel = '') => (POSEN.includes(name) ? pose(name, titel) : icon(name, titel));
@@ -1300,7 +1298,8 @@ function registerModule(mod) {
 /** Zusatzseite, z. B. Hilfe: { id, titel, nav?: 'Linktext im Kopf', fuss?: 'Linktext im Footer', inhalt: api => html } */
 function registerSeite(seite) { S.seiten.push(seite); }
 const seite = id => S.seiten.find(x => x.id === id);
-function registerCollection(items) { S.items = items; }
+function registerCollection(items) { S.items = items || []; }
+function BUCH() { return S.items.length > 0; } // Sammelbuch nur mit eigener Sammlung
 const prozent = x => Math.round(x * 100) + ' %';
 const TABS = [['erklaerung', 'Erklärung'], ['experiment', 'Experiment'], ['ueben', 'Üben'], ['test', 'Selbsttest']];
 // Module mit Feld `unterricht` (Aufgaben der Stunde mit gestuften Hilfen) bekommen vorne den Reiter „Im Unterricht“
@@ -1669,10 +1668,10 @@ function ansichtUeben(el, mod) {
     const s = ms(mod.id); s.rounds++; speichern(); buehneKlappen(el, null);
     const ok = runde.geschafft >= noetig;
     qs('.pm-aufgabe', el).innerHTML = `<div class="rundenende ${ok ? 'mit-fund' : 'ohne-fund'}"><h2>${ok ? 'Runde geschafft!' : 'Runde vorbei'}</h2>
-      <p><b>${runde.geschafft} von ${min}</b> Aufgaben geschafft (ohne „Lösung zeigen“). ${ok ? 'Dafür gibt es einen Booster fürs Sammelbuch.' : `Für einen Booster brauchst du ${noetig} – diesmal ${runde.geschafft} von ${noetig} nötigen geschafft. Neue Runde, neues Glück!`}</p>
-      ${knoepfe(`<a class="btn ghost" href="#/buch">Sammelbuch</a><a class="btn" href="${ziel(mod, 'test')}">Zum Selbsttest</a>`, `<button class="btn primary" data-act="nochmal">${ok ? 'Noch eine Runde' : 'Neue Runde'}</button>`)}</div>`;
+      <p><b>${runde.geschafft} von ${min}</b> Aufgaben geschafft (ohne „Lösung zeigen“). ${!BUCH() ? '' : ok ? 'Dafür gibt es einen Booster fürs Sammelbuch.' : `Für einen Booster brauchst du ${noetig} – diesmal ${runde.geschafft} von ${noetig} nötigen geschafft. Neue Runde, neues Glück!`}</p>
+      ${knoepfe(`${BUCH() ? '<a class="btn ghost" href="#/buch">Sammelbuch</a>' : ''}<a class="btn" href="${ziel(mod, 'test')}">Zum Selbsttest</a>`, `<button class="btn primary" data-act="nochmal">${ok ? 'Noch eine Runde' : 'Neue Runde'}</button>`)}</div>`;
     qs('[data-act="nochmal"]', el).onclick = () => ansichtUeben(el, mod);
-    if (ok) zeigeFund(ziehen(), `Runde in „${mod.titel.replace(/<[^>]+>/g, '')}“ abgeschlossen.`);
+    if (ok && BUCH()) zeigeFund(ziehen(), `Runde in „${mod.titel.replace(/<[^>]+>/g, '')}“ abgeschlossen.`);
     else sagZufall('testNoch', 'denkt');
   };
   naechste();
@@ -1827,7 +1826,7 @@ function ansichtDaten(el) {
   const nM = S.modules.length, fertigM = S.modules.filter(x => status(x.id) === 'erschlossen').length;
   el.innerHTML = buehne({ titel: 'Einstellungen', unter: `${nM ? `<b>${fertigM}</b> von ${nM} ${nM === 1 ? 'Thema' : 'Themen'} geschafft · ` : ''}${S.memOnly ? '<b>Achtung:</b> Dein Browser speichert gerade nichts dauerhaft – sichere deinen Stand als Datei!' : 'automatisch auf diesem Gerät gespeichert'}` })
     + `<div class="glas seite-glas"><h2>Darstellung</h2><label class="pm-schalter"><input type="checkbox" data-act="figur"${FIGUR_AN() ? ' checked' : ''}> Kaimy anzeigen</label>
-    <label class="pm-schalter"><input type="checkbox" data-act="anim"${ANIM_AN() ? ' checked' : ''}> Animationen: Booster nach der Übungsrunde, Kaimy bewegt sich, Übergänge</label>
+    <label class="pm-schalter"><input type="checkbox" data-act="anim"${ANIM_AN() ? ' checked' : ''}> Animationen: Kaimy bewegt sich, Übergänge</label>
     ${GERAET_STILL() ? '<p class="small pm-geraet-still" role="note">Animationen sind durch dein Gerät ausgeschaltet (Windows: Einstellungen → Barrierefreiheit → Visuelle Effekte → Animationseffekte). Anschauungsgrafiken laufen trotzdem.</p>' : ''}
     <label class="pm-schalter"><input type="checkbox" data-act="hell"${HELL() ? ' checked' : ''}> Heller Modus: Aufgaben und Erklärungen auf weißem Grund (mehr Kontrast)</label>
     <label class="pm-schalter"><input type="checkbox" data-act="grafikhell"${GRAFIK_HELL() ? ' checked' : ''}> Grafiken hell: Funktionsgraphen und Diagramme auf weißem Grund, auch im dunklen Modus (besser lesbar)</label>
@@ -1874,7 +1873,7 @@ function leisteHtml() {
     mitNav.filter(x => !fest.includes(x.id)).map(x => ziel(`#/seite/${x.id}`, `seite-${x.id}`, x.nav)));
   return `<nav class="nav leiste" aria-label="Menü"><div class="leiste-mehr" id="pm-mehr" hidden>${mehr.join('')}</div><div class="leiste-in">`
     + ziel('#/', 'start', 'Start', 'start') + (hat('tagebuch') ? ziel('#/seite/tagebuch', 'seite-tagebuch', 'Tagebuch', 'tagebuch') : '')
-    + ziel('#/buch', 'buch', 'Sammelbuch', 'buch') + (hat('koffer') ? ziel('#/seite/koffer', 'seite-koffer', 'Methoden', 'koffer') : '')
+    + (BUCH() ? ziel('#/buch', 'buch', 'Sammelbuch', 'buch') : '') + (hat('koffer') ? ziel('#/seite/koffer', 'seite-koffer', 'Methoden', 'koffer') : '')
     + `<button type="button" class="leiste-mehr-knopf" aria-expanded="false" aria-controls="pm-mehr">${leisteIcon('mehr')}<span>Mehr</span></button></div></nav>`;
 }
 function menueZu() { const m = qs('#pm-mehr'); if (!m || m.hidden) return; m.hidden = true; qs('.leiste-mehr-knopf').setAttribute('aria-expanded', 'false'); }
@@ -1892,7 +1891,7 @@ function start(cfg) {
   document.title = `${S.cfg.titel} – ${S.cfg.kurz || ''}`;
   laden(); datumssperre();
   document.body.insertAdjacentHTML('afterbegin', `<header class="kopf"><div class="kopf-in"><a class="marke" href="#/">${ASSETS().figur_idle ? `<img class="px" src="${ASSETS().figur_idle}" alt="">` : ''}<span>kAImling</span> · ${esc(S.cfg.kurz || '')}</a>
-    <nav class="nav" id="pm-nav"><a href="#/" data-nav="start">Übersicht</a>${AV() ? '<a href="#/avatar" data-nav="avatar">Avatar</a>' : ''}${S.seiten.filter(x => x.nav).map(x => `<a href="#/seite/${x.id}" data-nav="seite-${x.id}">${esc(x.nav)}</a>`).join('')}<a href="#/buch" data-nav="buch">Sammelbuch</a><a href="#/daten" data-nav="daten">Einstellungen</a></nav></div></header>
+    <nav class="nav" id="pm-nav"><a href="#/" data-nav="start">Übersicht</a>${AV() ? '<a href="#/avatar" data-nav="avatar">Avatar</a>' : ''}${S.seiten.filter(x => x.nav).map(x => `<a href="#/seite/${x.id}" data-nav="seite-${x.id}">${esc(x.nav)}</a>`).join('')}${BUCH() ? '<a href="#/buch" data-nav="buch">Sammelbuch</a>' : ''}<a href="#/daten" data-nav="daten">Einstellungen</a></nav></div></header>
     <div id="pm-banner" class="banner" hidden></div><main id="pm-main"></main>${leisteHtml()}
     <footer class="fuss"><p>${esc(S.cfg.titel)}${S.cfg.kurz ? ' · ' + esc(S.cfg.kurz) : ''} · App ${esc(S.cfg.appVersion || '–')} · Kern ${KERN_VERSION}</p>${S.seiten.some(x => x.fuss) ? `<p>${S.seiten.filter(x => x.fuss).map(x => `<a href="#/seite/${x.id}">${esc(x.fuss)}</a>`).join(' · ')}</p>` : ''}</footer>
     <div id="figur"><div class="bubble" role="status" aria-live="polite"></div><div class="avatar" title="Kaimy">${avatar('idle')}</div></div><div id="modal" hidden></div>`);

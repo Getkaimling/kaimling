@@ -418,6 +418,7 @@ main,.card{min-width:0}
 @media (prefers-reduced-motion:reduce){#ich-av{transition:none}}
 /* Karten: Kartenkopf statt Satz, Grafik zuerst, Icons und Kaimy-Posen */
 .ic{width:1.05em;height:1.05em;vertical-align:-.15em;fill:currentColor;shape-rendering:crispEdges;flex:none}
+.ic-linie{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;shape-rendering:auto}
 .pose{width:32px;height:32px;image-rendering:pixelated;flex:none}
 .ua .ua-kopf{display:flex;align-items:center;gap:.5rem;flex-wrap:nowrap}
 .ua-kopf .ua-titel{flex:1 1 auto;min-width:0;overflow-wrap:break-word}

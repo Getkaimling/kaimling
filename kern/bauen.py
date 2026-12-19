@@ -12,10 +12,10 @@ def lernapp_html(k, modules_js, app, kurz, unter, extra='', der=None, schema=1, 
     r = lambda n: open(os.path.join(k, n), encoding='utf-8').read()
     cfg = json.loads(r(f'themes/{der}.json')) if der else {}
     extra = (r(f'themes/{der}.css') + '\n' if der else '') + extra
-    coll = r(f'collections/{der}.js') if der and os.path.isfile(os.path.join(k, f'collections/{der}.js')) else r('collection.js')
+    coll = r(f'collections/{der}.js') if der and os.path.isfile(os.path.join(k, f'collections/{der}.js')) else (r('collection.js') if os.path.isfile(os.path.join(k, 'collection.js')) else '')
     hg = ', hintergrund: ' + json.dumps(cfg['hintergrund']) if 'hintergrund' in cfg else ''
     titel = cfg.get('titel', 'Lernen mit kAImling')
-    hinweis = cfg.get('sammelbuchHinweis', 'Gesammelt werden süße Fantasiewesen. Die Bilder sind vorläufig und werden noch ersetzt.')
+    hinweis = cfg.get('sammelbuchHinweis', '')
     zusatz = ''.join(f', {s}: {json.dumps(w, ensure_ascii=False)}' for s, w in (start_extra or {}).items())
     return f'''<!DOCTYPE html>
 <html lang="de">
