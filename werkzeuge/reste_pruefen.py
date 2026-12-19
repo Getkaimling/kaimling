@@ -26,7 +26,8 @@ Aufruf:
 
 Musterdatei: eine Zeile je Muster, „Kategorie | regulärer Ausdruck“; # leitet Kommentare ein. Muster gelten ohne
 Rücksicht auf Groß-/Kleinschreibung, außer die Zeile beginnt mit „gross:“ (dann exakt).
-Ausnahmen: werkzeuge/reste_ausnahmen.txt, eine Zeile je Ausnahme, „Pfad-Muster | Ausdruck | Begründung“.
+Ausnahmen: werkzeuge/reste_ausnahmen.txt, eine Zeile je Ausnahme, „Pfad-Muster | Ausdruck | Begründung“ (der Ausdruck
+darf selbst | enthalten; die Begründung steht nach dem letzten |).
 Eine Ausnahme ohne Begründung zählt nicht, damit jede Ausnahme nachvollziehbar bleibt.
 Nur Python-Standardbibliothek.
 """
@@ -130,7 +131,9 @@ def lies_ausnahmen(wurzel):
             if not zeile.strip() or zeile.lstrip().startswith("#"):
                 continue
             teile = [t.strip() for t in zeile.rstrip("\n").split("|")]
-            if len(teile) < 3 or not teile[2]:
+            # Pfad | Ausdruck (darf selbst | enthalten) | Begründung
+            teile = [teile[0], "|".join(teile[1:-1]).strip(), teile[-1]] if len(teile) >= 3 else teile
+            if len(teile) < 3 or not teile[2] or not teile[1]:
                 fehler.append((f"{AUSNAHMEN_DATEI}:{nr}", 0, "Ausnahme", "ohne Begründung, zählt nicht"))
                 continue
             regeln.append((teile[0], re.compile(teile[1])))
@@ -306,7 +309,7 @@ def selbsttest():
         schreibe("site/loesungen.json", "{}")
         schreibe("bild.png", b"\x89PNG\r\n\x1a\n" + (19).to_bytes(4, "big") + b"tEXtAuthor\x00Musterschule" + b"\x00" * 4)
         schreibe("ok.png", b"\x89PNG\r\n\x1a\n\x00\x00\x00\x02IDAT XYZ\x00\x00\x00\x00")
-        schreibe("werkzeuge/reste_ausnahmen.txt", "erlaubt.md | Musterschule | Beispiel im Selbsttest\nohne.md | x |\n")
+        schreibe("werkzeuge/reste_ausnahmen.txt", "erlaubt.md | (?:Musterschule|XYZ) | Beispiel im Selbsttest\nohne.md | x |\n")
         schreibe("erlaubt.md", "Die Musterschule ist hier absichtlich genannt.\n")
         muster = lies_muster("# Kommentar\nSchule | Musterschule\ngross: Person | \\bXYZ\\b\n")
         befunde = pruefe([d], d, muster)

@@ -1,3 +1,6 @@
 # Ausnahmen für werkzeuge/reste_pruefen.py: „Pfad-Muster | Ausdruck | Begründung“.
-# Eine Ausnahme ohne Begründung zählt nicht. Ausdrücke allgemein halten, damit hier selbst nichts Privates steht.
+# Eine Ausnahme ohne Begründung zählt nicht. Private Begriffe mit Zeichenklasse schreiben (z. B. [x]), damit diese Datei sie nicht selbst enthält.
 *.html | docs\.google\.com/forms/d/e/[\w-]+ | Rückmeldeformular von Landing Page und Bauseite, öffentlich verlinkt laut Beschluss (Formular statt Mail-Adresse)
+site/impressum.html | (?i)^(?:th[o]mas|m[e]nne|c[o]esfeld|b[o]rkener|gmail\.com|getkaimling@gmail\.com)$ | Impressumspflicht (§ 5 DDG), Anbieterangaben bewusst öffentlich
+site/datenschutz.html | (?i)^(?:th[o]mas|m[e]nne|c[o]esfeld|b[o]rkener|gmail\.com|getkaimling@gmail\.com)$ | Verantwortlicher nach DSGVO, Angaben bewusst öffentlich
+site/*.html | ^(?:getkaimling@gmail\.com|gmail\.com)$ | Projektadresse für Kontakt, bewusst öffentlich (keine private Adresse)

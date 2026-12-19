@@ -1,0 +1,42 @@
+name: Pages
+
+# Veröffentlicht nur den Ordner site/ (Landing Page, Bauseite, Impressum, Datenschutz, Schriften) auf GitHub Pages.
+# Erst nach grüner Reste-Prüfung, damit nichts Ungeprüftes live geht.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reste-Prüfung
+        env:
+          KAIMLING_RESTE_MUSTER: ${{ secrets.KAIMLING_RESTE_MUSTER }}
+        run: python3 werkzeuge/reste_pruefen.py --verlauf --still .
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  veroeffentlichen:
+    needs: pruefen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
