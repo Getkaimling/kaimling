@@ -1,0 +1,27 @@
+/* Sammelobjekte: süße Fantasiewesen – VORLÄUFIGE PLATZHALTER (Formen-Baukasten), werden durch Grafiken der Lehrkraft ersetzt. */
+PM.registerCollection([
+ { "id": "p01", "name": "Wölkchen Puff", "seltenheit": "gewoehnlich", "text": "Schwebt gern über Matheheften und regnet nur bei Rechenfehlern.", "vorlaeufig": true },
+ { "id": "p02", "name": "Glitzerschnecke Lulu", "seltenheit": "gewoehnlich", "text": "Kriecht langsam, kommt aber immer an.", "vorlaeufig": true },
+ { "id": "p03", "name": "Blütenmaus Mimi", "seltenheit": "gewoehnlich", "text": "Trägt immer eine frische Blüte hinterm Ohr.", "vorlaeufig": true },
+ { "id": "p04", "name": "Herzhäschen Hoppel", "seltenheit": "gewoehnlich", "text": "Hüpft vor Freude bei jeder richtigen Antwort.", "vorlaeufig": true },
+ { "id": "p05", "name": "Pilzwichtel Tupf", "seltenheit": "gewoehnlich", "text": "Wohnt unter Farnblättern und liebt Regen.", "vorlaeufig": true },
+ { "id": "p06", "name": "Tautropfen Plitsch", "seltenheit": "gewoehnlich", "text": "Glitzert morgens im Gras.", "vorlaeufig": true },
+ { "id": "p07", "name": "Kirschbommel", "seltenheit": "gewoehnlich", "text": "Zwei Freunde, ein Stiel.", "vorlaeufig": true },
+ { "id": "p08", "name": "Zuckerwatte-Schaf Flausch", "seltenheit": "gewoehnlich", "text": "So weich wie es aussieht.", "vorlaeufig": true },
+ { "id": "p09", "name": "Teetässchen Tilda", "seltenheit": "gewoehnlich", "text": "Am liebsten mit Pfefferminz.", "vorlaeufig": true },
+ { "id": "p10", "name": "Bonbonfisch Blubb", "seltenheit": "gewoehnlich", "text": "Macht Blasen, wenn er nachdenkt.", "vorlaeufig": true },
+ { "id": "p11", "name": "Kleeblatt-Kobold", "seltenheit": "gewoehnlich", "text": "Bringt Glück bei Multiple-Choice.", "vorlaeufig": true },
+ { "id": "p12", "name": "Mondmotte Mira", "seltenheit": "gewoehnlich", "text": "Fliegt nur, wenn die Lampe an ist.", "vorlaeufig": true },
+ { "id": "p13", "name": "Sternhuf", "seltenheit": "selten", "text": "Ein Pony mit einem Stern auf der Stirn – kein Horn, ehrlich.", "vorlaeufig": true },
+ { "id": "p14", "name": "Blütenfee Pina", "seltenheit": "selten", "text": "Klein, flink und immer mit Zauberstab.", "vorlaeufig": true },
+ { "id": "p15", "name": "Perlenqualle Nixie", "seltenheit": "selten", "text": "Sammelt Perlen am Meeresgrund.", "vorlaeufig": true },
+ { "id": "p16", "name": "Rosenigel Stachelchen", "seltenheit": "selten", "text": "Pikst nur, wer an ihm zweifelt.", "vorlaeufig": true },
+ { "id": "p17", "name": "Kristallkätzchen", "seltenheit": "selten", "text": "Funkelt im Licht wie ein Prisma.", "vorlaeufig": true },
+ { "id": "p18", "name": "Schmetterlingsdrache Flatter", "seltenheit": "selten", "text": "Speit kein Feuer, sondern Konfetti.", "vorlaeufig": true },
+ { "id": "p19", "name": "Regenbogenraupe", "seltenheit": "selten", "text": "Jedes Segment hat seine eigene Lieblingsfarbe.", "vorlaeufig": true },
+ { "id": "p20", "name": "Glühwürmchen Funke", "seltenheit": "selten", "text": "Leuchtet, wenn du einen Selbsttest bestehst.", "vorlaeufig": true },
+ { "id": "p21", "name": "Muschelrobbe Coral", "seltenheit": "sehrselten", "text": "Halb Robbe, halb Fisch, ganz Prinzessin.", "vorlaeufig": true },
+ { "id": "p22", "name": "Himmelsfohlen Nimbus", "seltenheit": "sehrselten", "text": "Hat kleine Flügel und große Träume.", "vorlaeufig": true },
+ { "id": "p23", "name": "Mondfee Luna", "seltenheit": "sehrselten", "text": "Kommt nur nachts beim Lernen vorbei.", "vorlaeufig": true },
+ { "id": "p24", "name": "Kronenkätzchen Bella", "seltenheit": "sehrselten", "text": "Regiert das Sammelbuch mit sanfter Pfote.", "vorlaeufig": true }
+]);

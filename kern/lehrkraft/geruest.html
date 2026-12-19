@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Gebaut mit kern/lehrkraft_bauen.py aus kern/ (einzige Quelle für Stil, Kopfzeile, Hintergrund und LehrerApp-Logik). Nicht von Hand ändern, sondern neu bauen. -->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#781f2c">
+<title>{{TITEL}}</title>
+<style>
+/* Gerüst wie die kAImling-LernApp (Kern: core.css), Farben = Lehrkraft-Theme „Rotstift“.
+   Unterschied zur LernApp nur: Rotstift-Farben im Low-Poly-Hintergrund, Kopfzeile und Akzenten + Plakette „LEHRKRAFT“. */
+:root{--kontur:#351428;--ink:#26243a;--muted:#67708b;--card:#fff;--soft:#f6ead6;--line:#f0d2af;
+  --rot3:#781f2c;--rot2:#c42c36;--rot1:#ed5259;--rosa:#fe979b;--sand:#e5ae78;--creme:#f0d2af;
+  --hell:#dbe0e7;--dimm:#a3acbe;--radius:16px;--shadow:0 2px 0 rgba(19,16,31,.18),0 10px 28px rgba(19,16,31,.28);
+  --mono:ui-monospace,"Cascadia Mono","Consolas","Menlo",monospace}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--rot3);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+#pm-hg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;display:block}
+/* Kopfzeile wie im Kern, dunkelrot */
+.kopf{position:sticky;top:0;z-index:20;background:rgba(108,41,45,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:3px solid var(--creme)}
+.kopf-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;flex-wrap:wrap}
+.marke{font-family:var(--mono);font-weight:700;letter-spacing:.02em;color:#fff;font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+.marke img{width:32px;height:32px;image-rendering:pixelated}
+.marke span{color:var(--creme)}
+.plakette{font:800 .72rem var(--mono);letter-spacing:.22em;background:var(--creme);color:var(--rot3);padding:.2rem .55rem;border-radius:6px;border:2px solid var(--kontur)}
+.kopf h1{font:700 1rem var(--mono);margin:0;flex:1;min-width:180px;color:#fff;letter-spacing:.02em;text-transform:uppercase}
+.uhr{font:700 1.05rem var(--mono);color:var(--creme);font-variant-numeric:tabular-nums}
+/* Knöpfe wie .btn im Kern */
+button{font:inherit;font-size:.97rem;border:2px solid var(--kontur);background:#fff;color:var(--ink);padding:.5rem 1rem;border-radius:12px;cursor:pointer;min-height:44px;box-shadow:0 3px 0 var(--kontur);transition:transform .06s,box-shadow .06s}
+button:hover{background:var(--soft)}button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--kontur)}
+main a.knopf{display:inline-flex;align-items:center;font-size:.97rem;border:2px solid var(--kontur);background:#fff;color:var(--ink);padding:.5rem 1rem;border-radius:12px;min-height:44px;box-sizing:border-box;box-shadow:0 3px 0 var(--kontur);text-decoration:none;margin:.2rem .2rem .2rem 0}main a.knopf:hover{background:var(--soft)}
+button.pri{background:var(--rot3);color:#fff}button.pri:hover{background:var(--rot2)}
+button.kor{background:var(--rot2);color:#fff}button.kor:hover{background:var(--rot1)}.testlauf{color:var(--rot2)}.fein button{white-space:nowrap}
+.kopf button{background:transparent;color:#fff;border-color:var(--creme);box-shadow:none;min-height:36px;padding:.25rem .75rem;font-size:.9rem}
+.kopf button:hover{background:rgba(255,255,255,.12)}
+.kopf a.knopf{display:inline-flex;align-items:center;border:2px solid var(--creme);border-radius:12px;color:#fff;text-decoration:none;min-height:36px;padding:.25rem .75rem;font-size:.9rem;box-sizing:border-box}.kopf a.knopf:hover{background:rgba(255,255,255,.12)}
+main{max-width:1100px;margin:0 auto;padding:1.2rem 1rem 3rem;overflow-wrap:anywhere}
+main>.klein,main>p.klein{color:var(--creme);text-shadow:0 1px 0 #141020}
+.klein{font-size:.88rem;color:var(--muted)}
+/* Karten wie .card im Kern */
+.liste{display:grid;gap:.9rem}
+.eintrag,.karte,.qrkarte,.timer{background:var(--card);border:2px solid var(--kontur);border-radius:var(--radius);box-shadow:var(--shadow)}
+.eintrag{padding:.9rem 1.1rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border-top-width:7px;border-top-color:#a3acbe}
+.eintrag.aktiv{border-top-color:var(--rot2)}
+.eintrag .u{font:700 1.4rem var(--mono);min-width:44px;color:var(--rot3)}.eintrag .info{flex:1;min-width:200px}
+.hinweis{background:var(--soft);border-left:6px solid var(--rot2);border-radius:10px;padding:.7rem 1rem;margin:1rem 0;font-size:.95rem}
+.annahmen li{margin:.7rem 0;line-height:1.45}.hinweis ul{margin:.3rem 0 0;padding-left:1.2rem}
+.timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 .6rem;padding:.8rem 1.2rem}
+.zeit{font:800 56px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.zeit.warn{color:var(--rot2)}
+.timer .fein{margin-left:auto;display:flex;gap:6px}.timer .fein button{min-width:56px;font:700 1.1rem var(--mono)}
+/* Blättern in der Ansicht: Fuß der Phasenkarte */
+.blaettern{display:flex;gap:8px;align-items:center;margin-top:1rem;padding-top:.8rem;border-top:2px dashed var(--line)}
+.blaettern button{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.blaettern button:last-child{text-align:right}
+.blaettern button:disabled{opacity:.45;cursor:default;box-shadow:none}.blaettern .seite,.blaettern .kor{flex:0 0 auto}.blaettern .seite{font:700 .9rem var(--mono);color:var(--muted);padding:0 .4rem}
+/* Ablaufleiste: Breite nach Minuten, Nummer · Kurztitel · Minuten, Fortschritt der laufenden Phase; Klick = Phase ansehen */
+.ablauf{margin:.6rem 0 .8rem}
+.leiste{display:flex;gap:4px}
+.leiste .seg{position:relative;flex:1 1 0;min-width:30px;height:40px;background:rgba(255,255,255,.9);border:2px solid var(--kontur);border-radius:8px;overflow:hidden;cursor:pointer;display:flex;align-items:center;gap:5px;padding:0 6px;font:700 .82rem/1 var(--mono);color:var(--ink)}
+.leiste .seg i{position:absolute;left:0;top:0;bottom:0;background:var(--creme)}.leiste .seg span{position:relative}
+.leiste .seg .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 .85rem/1 system-ui,sans-serif}.leiste .seg .mm{font-weight:400;color:var(--muted)}
+.leiste .seg.fertig{color:var(--muted)}.leiste .seg.jetzt{border-color:var(--rot2);box-shadow:0 0 0 3px var(--rosa)}.leiste .seg.jetzt i{background:var(--rosa)}
+.leiste .seg.gewaehlt{outline:3px solid #fff;outline-offset:1px}
+.ablaufzeit{display:flex;justify-content:space-between;font:700 .8rem var(--mono);color:var(--creme);text-shadow:0 1px 0 #141020;margin-top:4px}
+#b_beamer.an{background:var(--creme);color:var(--rot3)}
+.karte{padding:1.1rem 1.2rem;margin:0 0 1rem;border-top-width:7px;border-top-color:var(--rot2)}
+.karte h2{margin:0 0 .3rem;font-size:1.5rem;line-height:1.25}
+.karte h3{margin:.8rem 0 .3rem;color:var(--rot2);font:700 .82rem var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.karte ul{margin:0;padding-left:20px}.karte li{margin:3px 0}
+details{margin-top:.8rem;background:var(--soft);border:2px dashed var(--sand);border-radius:10px;padding:.6rem .9rem}summary{font-weight:700;cursor:pointer;color:var(--rot2)}
+.loesung{margin-top:.5rem}.loesung>*:first-child{margin-top:0}.loesung ol,.loesung ul,.hilfenliste{margin:.3rem 0;padding-left:1.5rem}.loesung li,.hilfenliste li{margin:.35rem 0}
+.loesung pre{font:.88em/1.45 var(--mono);white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;margin:.3rem 0}
+.loesung table{margin:.4rem 0;background:#fff}.loesung .fehler{border-left:5px solid var(--rot2);padding:.3rem .7rem;margin:.6rem 0;background:#fff}
+.inapp{margin:.6rem 0 0;font-size:.95rem}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap;margin:.6rem 0}
+.qrkarte{padding:1rem 1.2rem;margin:0 0 1rem;display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-top-width:7px;border-top-color:var(--rot2)}
+.qr{background:#fff;padding:10px;width:180px;height:180px;flex:none;border:2px solid var(--line);border-radius:10px}.qr svg{width:100%;height:100%;display:block}
+.qrtext{flex:1 1 200px;min-width:0}.qrtext a{color:var(--rot2);font-weight:700}
+/* QR der Klassen-App: groß im Block, Vollbild für den Beamer (Schwarz-Weiß-Kontrast, Adresse groß darunter) */
+.qr.gross{width:240px;height:240px}.hinweis a{color:var(--rot2);font-weight:700}.adresse{font:700 1.05rem var(--mono);word-break:break-all;margin:.2rem 0 .6rem}
+#appvoll{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:#fff;color:var(--kontur);flex-direction:column;align-items:center;justify-content:center;gap:1.5vh;padding:2vh 3vw;text-align:center}
+#appvoll.an{display:flex}body.vollqr{overflow:hidden}
+#appvoll .vkopf{font:700 clamp(1.1rem,3.2vh,2.4rem) var(--mono);display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}#appvoll .vkopf span{color:var(--rot2)}
+#appvoll .vqr{width:min(72vh,92vw);height:min(72vh,92vw);flex:none}#appvoll .vqr svg{width:100%;height:100%;display:block}
+#appvoll .vadresse{font:700 clamp(1rem,3.6vh,2.6rem) var(--mono);word-break:break-all;max-width:94vw}
+#appvoll button{min-height:40px}
+code{font-family:var(--mono);font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05em .35em}
+/* Layoutregel KlassenApp 9: Inhalte brechen nie das Layout */
+:where(main,.card,.loesung,.phase) :where(*){min-width:0}
+:where(.card,.loesung,.phase,li,p,summary,h1,h2,h3){overflow-wrap:anywhere}
+pre,code,kbd,samp{white-space:pre-wrap;overflow-wrap:anywhere}
+pre{max-width:100%;box-sizing:border-box}
+:where(img,svg,canvas,video){max-width:100%}
+:where(img){height:auto}
+.loesung table,main table{display:block;max-width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:.4rem .5rem;text-align:left;vertical-align:top}th{color:var(--rot2);font:700 .82rem var(--mono)}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--kontur);color:#fff;padding:10px 16px;border-radius:12px;border:2px solid var(--creme);font-size:15px;opacity:0;transition:opacity .4s;pointer-events:none}.toast.an{opacity:1}
+/* Kopfmenü: eine Zeile – Marke, Titel, Uhr, Beamer-Fenster, ☰ Menü; Panel aus menue_html() in kern/lehrkraft_bauen.py */
+.kopf-in{flex-wrap:nowrap}.kopf h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb-sym{display:none}.menue{position:relative}
+.menue-panel{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:rgba(40,18,22,.97);border:2px solid var(--creme);border-radius:14px;padding:.5rem;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:.35rem;z-index:30}
+.menue-panel[hidden]{display:none}
+.menue-panel .mg{font:700 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--creme);margin:.35rem .3rem .05rem;opacity:.85}
+.kopf .menue-panel :is(button,a.knopf){width:100%;justify-content:flex-start;text-align:left;min-height:44px}
+[hidden]{display:none!important}.menue-panel a[aria-current]{background:rgba(255,255,255,.16)}
+.menue-panel form.abmelden{margin:.4rem 0 0;padding-top:.5rem;border-top:1px solid rgba(255,255,255,.25)}
+@media (max-width:520px){.marke .mt{display:none}.kopf h1{font-size:.8rem;flex:1}.uhr{margin-left:auto;font-size:.9rem}.bb-sym{display:inline}.bb-txt{display:none}#b_beamer{min-width:40px}.leiste .seg .mm{display:none}.leiste .seg{padding:0 4px}.kopf button{min-height:32px;padding:.2rem .55rem;font-size:.82rem}.kopf-in{gap:.5rem}}
+@media (min-width:900px){body{font-size:20px}.zeit{font-size:84px}.karte h2{font-size:2rem}.qr{width:240px;height:240px}.qr.gross{width:320px;height:320px}.adresse{font-size:1.3rem}.spalten{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+/* Neuer Look wie die Klassen-App: Timer als farbige „Bühne“ (Stil der Tageskarte, Rotstift-Creme),
+   alle übrigen Karten als dunkles Glas über dem Low-Poly-Hintergrund, großer Kaimy in der Kopfzeile. QR-Codes bleiben auf Weiß. */
+.marke img{width:48px;height:48px;margin:-10px 0 -10px -6px}
+.eintrag,.karte,.qrkarte{--ink:#dbe0e7;--muted:#a3acbe;--soft:rgba(255,255,255,.08);--line:rgba(255,255,255,.18);
+  background:rgba(19,16,31,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.16);border-radius:14px;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.eintrag{border-top:2px solid rgba(255,255,255,.16)}.eintrag.aktiv{border-color:var(--creme)}
+.eintrag .u{color:var(--creme)}
+.karte,.qrkarte{border-top:2px solid rgba(255,255,255,.16)}
+.karte h2,.eintrag b,.karte b,.qrkarte b{color:#fff}
+.karte h3,th,summary{color:var(--rosa)}
+.qrtext a,.hinweis a{color:var(--creme)}
+.timer{background:linear-gradient(135deg,var(--creme),var(--sand));border:3px solid var(--kontur);border-radius:14px}
+.timer .klein{color:#402420}.zeit{color:#141020}.zeit.warn{color:var(--rot3)}
+.hinweis{background:rgba(19,16,31,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#dbe0e7;border-left-color:var(--creme)}
+details{background:rgba(255,255,255,.06);border-color:rgba(218,177,124,.55)}
+.loesung pre,.loesung table,.loesung .fehler{background:rgba(255,255,255,.06);color:#dbe0e7}
+code{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#dbe0e7}
+.leiste .seg{background:rgba(19,16,31,.6);color:#dbe0e7;border-color:rgba(255,255,255,.22)}.leiste .seg i{background:rgba(233,211,177,.28)}
+.leiste .seg .mm,.leiste .seg.fertig{color:#a3acbe}.leiste .seg.jetzt{border-color:var(--creme);box-shadow:0 0 0 3px var(--rot1)}.leiste .seg.jetzt i{background:rgba(236,158,156,.45)}
+.karte button,.eintrag button,.qrkarte button{color:#26243a}.karte button b,.eintrag button b,.qrkarte button b{color:inherit}.karte button.pri,.karte button.kor,.eintrag button.pri,.eintrag button.kor{color:#fff}
+.blaettern{border-top-color:rgba(255,255,255,.18)}.blaettern .seite{color:#a3acbe}
+.qr{border-color:#fff}
+.karte :is(input:not([type=checkbox]):not([type=radio]),textarea,select),.eintrag :is(input,textarea,select){background:rgba(255,255,255,.07);color:#fff;border:2px solid var(--creme);border-radius:8px;padding:.25rem .4rem;font:inherit}
+.karte :is(input,textarea,select):focus{outline:none;box-shadow:0 0 0 3px rgba(233,211,177,.4)}
+.karte button:not(.pri):not(.kor),.eintrag button:not(.pri):not(.kor),.qrkarte button:not(.pri):not(.kor){background:rgba(255,255,255,.08);color:#dbe0e7;border-color:rgba(255,255,255,.35);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.karte button:not(.pri):not(.kor):hover{background:rgba(255,255,255,.16);border-color:var(--creme)}
+/* Links als Knopf in Karten wie die Knöpfe daneben */
+:is(.karte,.eintrag,.qrkarte) a.knopf:not(.pri){background:rgba(255,255,255,.08);color:#dbe0e7;border-color:rgba(255,255,255,.35);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+:is(.karte,.eintrag,.qrkarte) a.knopf:not(.pri):hover{background:rgba(255,255,255,.16);border-color:var(--creme)}
+main a.knopf.pri{background:var(--rot3);color:#fff}main a.knopf.pri:hover{background:var(--rot2)}
+/* Untere Navigationsleiste der Werkzeuge (Korrekturhelfer, Übersichten): Knöpfe wie in den Karten, nie weiße Standardknöpfe */
+.nav button:not(.pri):not(.kor){background:rgba(255,255,255,.08);color:#dbe0e7;border-color:rgba(255,255,255,.35);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+.nav button:not(.pri):not(.kor):hover{background:rgba(255,255,255,.16);border-color:var(--creme)}
+/*{{EXTRA_CSS}}*/
+</style></head><body>
+<header class="kopf"><div class="kopf-in"><span class="marke"><b class="mt"><span>kAImling</span></b></span><span class="plakette">LEHRKRAFT</span><h1 id="kopf">{{KOPF}}</h1><span class="uhr" id="uhr">--:--</span><!--{{KOPFKNOEPFE}}--></div></header>
+<main id="main"><!--{{INHALT}}--></main><div class="toast" id="toast"></div>
+<script>
+/* Low-Poly-Hintergrund: gleiches Verfahren wie hintergrund() im kAImling-Kern (core.js), Farben „Rotstift“ */
+(function(){
+var STOPS=['#ed5259','#c42c36','#781f2c','#402420','#351428'],AKZ=['#fe979b','#e5ae78'],FUNK=['#f0d2af','#fe979b','#fbdf6b','#ffffff'];
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function mischen(a,b,t){var p=function(h){return[1,3,5].map(function(i){return parseInt(h.slice(i,i+2),16);});},x=p(a),y=p(b);return'rgb('+x.map(function(v,i){return Math.round(v+(y[i]-v)*t);}).join(',')+')';}
+function verlauf(t){t=Math.max(0,Math.min(1,t));var n=STOPS.length-1,i=Math.min(Math.floor(t*n),n-1);return mischen(STOPS[i],STOPS[i+1],t*n-i);}
+function hg(){var c=document.getElementById('pm-hg');if(!c){c=document.createElement('canvas');c.id='pm-hg';c.setAttribute('aria-hidden','true');document.body.prepend(c);}
+  var dpr=Math.min(window.devicePixelRatio||1,2),w=window.innerWidth,h=window.innerHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  var g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);var R=rng(20261118),z=Math.max(70,Math.min(w,h)/7),nx=Math.ceil(w/z)+2,ny=Math.ceil(h/z)+2,pt=[],i,j;
+  for(j=0;j<ny;j++){pt[j]=[];for(i=0;i<nx;i++)pt[j][i]=[(i-.5+(R()-.5)*.8)*z,(j-.5+(R()-.5)*.8)*z];}
+  function d3(a,b,d){var cx=(a[0]+b[0]+d[0])/3,cy=(a[1]+b[1]+d[1])/3,col=verlauf((cx/w)*.45+(cy/h)*.55+(R()-.5)*.12);if(R()<.03)col=AKZ[Math.floor(R()*AKZ.length)];
+    g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(d[0],d[1]);g.closePath();g.fillStyle=col;g.strokeStyle=col;g.lineWidth=1;g.fill();g.stroke();}
+  for(j=0;j<ny-1;j++)for(i=0;i<nx-1;i++){var a=pt[j][i],b=pt[j][i+1],d=pt[j+1][i],e=pt[j+1][i+1];if((i+j)%2){d3(a,b,e);d3(a,e,d);}else{d3(a,b,d);d3(b,e,d);}}
+  for(var k=0;k<40;k++){var s=R()<.2?2:1;g.fillStyle=FUNK[Math.floor(R()*FUNK.length)];g.globalAlpha=.55;g.fillRect(Math.round(R()*w),Math.round(R()*h),2*s,2*s);g.globalAlpha=1;}}
+hg();var t=null;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(hg,200);});
+})();
+</script>
+<!--{{SKRIPT}}-->
+</body></html>

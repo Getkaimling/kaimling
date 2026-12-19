@@ -1,0 +1,14 @@
+/* Design „terminal“ – Hacker-Theme mit Matrix-Grün. Nur Palettenfarben. */
+:root{ --tm1:var(--p-gruen1); --tm2:var(--p-gruen2); --hg-akzente:#509b4b,#7bcf5c,#1a453b; --hg-funken:#7bcf5c,#41f3fc,#dbe0e7; --bg:var(--p-schwarz); --accent:var(--p-gruen3); --accent-2:var(--p-gruen2); --radius:6px;
+  --f:var(--p-gruen3); --f1:var(--p-blau2); --f2:var(--p-gruen2); }
+.kopf{background:#141020;border-bottom:2px solid #7bcf5c}
+.leiste{background:#141020;border-top-color:#7bcf5c}
+.marke,.badge,.gruppe h2,.nav a{font-family:var(--mono)}
+.marke span{color:#7bcf5c}
+.nav a.aktiv,.tabs a.aktiv,.leiste .leiste-mehr-knopf.aktiv{background:#7bcf5c;color:#141020}
+.card{box-shadow:0 0 0 1px #1a453b,0 4px 0 #0f2738}
+.btn.primary{background:#2e6a42;color:#ffffff}
+.btn.primary:hover{background:#509b4b}
+.mod.st-geuebt{border-top-color:#7bcf5c}
+.gruppe h2{color:#7bcf5c;letter-spacing:.04em}
+.dot.voll{background:#7bcf5c;border-color:#2e6a42}

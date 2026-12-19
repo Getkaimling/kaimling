@@ -1,2 +1,3 @@
 # Ausnahmen für werkzeuge/reste_pruefen.py: „Pfad-Muster | Ausdruck | Begründung“.
 # Eine Ausnahme ohne Begründung zählt nicht. Ausdrücke allgemein halten, damit hier selbst nichts Privates steht.
+*.html | docs\.google\.com/forms/d/e/[\w-]+ | Rückmeldeformular von Landing Page und Bauseite, öffentlich verlinkt laut Beschluss (Formular statt Mail-Adresse)

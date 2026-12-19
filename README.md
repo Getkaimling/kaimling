@@ -16,6 +16,16 @@ Dieses Repo ist im Aufbau und noch nicht für den Einsatz gedacht. Eine erste Te
 - **Keine fremden Inhalte.** Keine Lehrbuchtexte, Prüfungsaufgaben oder Bildungsplan-Dateien, nur eigene Inhalte
   und Verweise auf öffentliche Quellen.
 
+## Kern
+
+`kern/` enthält die Vorlagen für LernApp, LehrerApp und PDF samt Bauskripten. Wie die Teile zusammengehören und welche Felder
+stabil bleiben, steht in [`kern/SCHNITTSTELLE.md`](kern/SCHNITTSTELLE.md), das Format der Lerninhalte in [`kern/MODULFORMAT.md`](kern/MODULFORMAT.md).
+
+```
+python3 kern/bauen.py kern kern/beispiel_modules.js probe.html beispiel-11a 11a "Mathematik" --derivat terminal
+python3 kern/lehrkraft_bauen.py app . beispiel/tag.json lehrerapp.html
+```
+
 ## Prüfung
 
 Jeder Stand durchläuft `werkzeuge/reste_pruefen.py` (Personendaten, Fremdinhalte, Geheimnisse, private Adressen),

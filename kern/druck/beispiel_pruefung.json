@@ -1,0 +1,28 @@
+{
+  "art": "pruefung",
+  "derivat": "werkstatt",
+  "kopf": "Klasse 11a · Mathematik · Muster-Klassenarbeit",
+  "pruefung": {
+    "typ": "Klassenarbeit",
+    "klasse": "Klasse 11a",
+    "fach": "Mathematik",
+    "datum": "16.12.2026",
+    "dauer": "90 Minuten",
+    "hilfsmittel": "normaler Taschenrechner, Formelsammlung",
+    "punkte": 40,
+    "notenart": "note"
+  },
+  "seiten": [
+    {
+      "titel": "Muster: Zählstrategien und Pfadregeln",
+      "unter": "Bearbeiten Sie alle Aufgaben direkt auf diesem Blatt. Der Rechenweg muss nachvollziehbar sein.",
+      "html": "<div class='karte'><h2>Aufgabe 1 <span class='punkte'>10 P</span></h2><p>Ein Fahrradschloss hat vier Ringe mit den Ziffern 0 bis 9.</p><ol type='a'><li>Berechnen Sie, wie viele verschiedene Codes es gibt. (4 P)</li><li>Berechnen Sie, wie viele Codes es gibt, wenn keine Ziffer doppelt vorkommen darf. Nennen Sie das verwendete Zählprinzip. (6 P)</li></ol><div class='linien' data-n='6'></div></div><div class='karte'><h2>Aufgabe 2 <span class='punkte'>12 P</span></h2><p>Eine Maschine stellt Bauteile her; 5 % davon sind fehlerhaft. Für eine Stichprobe werden nacheinander zwei Bauteile zufällig entnommen (unabhängig voneinander).</p><ol type='a'><li>Zeichnen Sie ein vollständig beschriftetes Baumdiagramm. (4 P)</li></ol><div class='kariert' style='height:62mm'></div></div>"
+    },
+    {
+      "html": "<div class='karte'><h2>Aufgabe 2 (Fortsetzung)</h2><ol type='a' start='2'><li>Berechnen Sie die Wahrscheinlichkeit, dass beide Bauteile fehlerfrei sind. (3 P)</li><li>Berechnen Sie die Wahrscheinlichkeit, dass genau ein Bauteil fehlerhaft ist. (3 P)</li><li>Bestimmen Sie mit dem Gegenereignis die Wahrscheinlichkeit, dass mindestens ein Bauteil fehlerhaft ist. (2 P)</li></ol><div class='linien' data-n='9'></div></div><div class='karte'><h2>Aufgabe 3 <span class='punkte'>10 P</span></h2><p>Aus einer Klasse mit 24 Lernenden wird ein Dreierteam für den Messestand ausgewählt.</p><ol type='a'><li>Berechnen Sie, wie viele verschiedene Teams möglich sind. (4 P)</li><li>Im Team gibt es die Rollen Leitung, Technik und Präsentation. Berechnen Sie die Anzahl der Möglichkeiten. (4 P)</li><li>Erklären Sie, warum das Ergebnis in b) größer ist als in a). (2 P)</li></ol><div class='linien' data-n='8'></div></div>"
+    },
+    {
+      "html": "<div class='karte'><h2>Aufgabe 4 <span class='punkte'>8 P</span></h2><p>Ein Mitschüler behauptet: „Wirft man eine Münze fünfmal, ist die Folge ZZZZZ unwahrscheinlicher als die Folge ZKZKK.“</p><p>Beurteilen Sie die Behauptung und begründen Sie Ihre Antwort mit einer Rechnung. Ergebnis: P(ZZZZZ) = <span class='luecke'></span></p><div class='kasten' style='height:70mm'></div></div>"
+    }
+  ]
+}

@@ -25,3 +25,18 @@ jobs:
         env:
           KAIMLING_RESTE_MUSTER: ${{ secrets.KAIMLING_RESTE_MUSTER }}
         run: python3 werkzeuge/reste_pruefen.py --verlauf --still .
+
+  kern:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skripte und Vorlagen lesbar
+        run: |
+          for f in kern/*.js kern/lehrkraft/*.js; do node --check "$f"; done
+          python3 -m py_compile kern/*.py
+          for f in kern/themes/*.json kern/druck/*.json beispiel/*.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: Probe-LernApp bauen (alle Designs)
+        run: |
+          for d in terminal blaupause atelier werkstatt; do
+            python3 kern/bauen.py kern kern/beispiel_modules.js "/tmp/probe_$d.html" beispiel-11a 11a "Probe" --derivat "$d"
+          done

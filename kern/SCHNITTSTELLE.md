@@ -1,0 +1,90 @@
+# kern/ – Schnittstelle für Bauseite und Bauskripte
+
+Stand: Version 0.1.0 des Kerns (20.12.2026). Diese Datei beschreibt, wie aus den Vorlagen in `kern/` eine **LernApp**, eine **LehrerApp** und ein **PDF** werden.
+Die Bauseite (im Browser) und die Python-Skripte bauen dasselbe. Was hier steht, bleibt stabil: Neue Felder kommen nur optional dazu,
+vorhandene Namen werden nicht umbenannt. Ändert sich doch etwas, steht es unten unter „Änderungen“.
+
+Grundsätze für alle drei Produkte:
+- **Keine KI in LernApp und LehrerApp.** Die Apps rufen keinen KI-Dienst auf; KI hilft nur beim Planen, nie im Unterricht.
+- **Keine Schülerdaten.** Lernstände bleiben im Browser des Geräts (`localStorage`), es gibt kein Login, kein Tracking und keine Anfragen an fremde Server.
+- **Lösungen nie in die LernApp für alle**, wenn sie dort nicht hingehören: Die LehrerApp enthält Lösungen und Hilfen und wird nur an die Lehrkraft gegeben.
+- Alles ist eine **einzelne HTML-Datei** ohne Nachladen aus dem Netz (läuft offline, über Teams, auf iPads).
+
+## 1. LernApp (eine Datei, z. B. ein Modul oder eine kleine Reihe)
+
+Bauen: `python3 kern/bauen.py kern <module.js> <ausgabe.html> <app-id> <kurz> <untertitel> [extra.css] [--derivat <design>]`
+Beispiel: `python3 kern/bauen.py kern kern/beispiel_modules.js probe.html beispiel-11a 11a "Mathematik" --derivat terminal`
+
+Aufbau der Datei (Reihenfolge ist wichtig; so baut sie `lernapp_html()` in `kern/bauen.py`):
+
+| Teil | Quelle | Pflicht |
+|---|---|---|
+| `<style>` | `kern/core.css`, danach `kern/themes/<design>.css` und eigenes CSS | ja |
+| `<noscript>` | `kern/noscript.html` | ja |
+| `<script>` | `kern/assets.js` (Figur Kaimy als `window.PM_ASSETS.figur_idle`) | nein, ohne Figur läuft alles |
+| `<script>` | `kern/core.js` (stellt `PM` bereit) | ja |
+| `<script>` | `kern/collection.js` (Sammelbuch, `PM.registerCollection([...])`) | ja |
+| `<script>` | Module: je Modul `PM.registerModule({ id: '…', … })`, Format in `kern/MODULFORMAT.md`, Muster `kern/beispiel_modules.js` | ja |
+| `<script>` | optional `kern/koffer.js` (Methodenkoffer), `kern/feedback.js` mit `window.PM_FEEDBACK` (siehe Datei) | nein |
+| `<script>` | `PM.start({...})` | ja |
+
+`PM.start(cfg)`:
+
+| Feld | Bedeutung |
+|---|---|
+| `app` | Speicher-ID, ergibt den Schlüssel `kaimling.<app>.v<schema>` im `localStorage`. Nie ändern, sonst ist der Lernstand weg. |
+| `kurz` | Kurzname in Kopfzeile und Fenstertitel, z. B. die Lerngruppe |
+| `titel`, `untertitel` | Titel (aus `themes/<design>.json`) und Untertitel |
+| `schema` | Version der Speicherdaten, Standard 1 |
+| `appVersion` | Anzeige im Fuß |
+| `hintergrund` | Farben des Low-Poly-Hintergrunds (aus `themes/<design>.json`) |
+| `sammelbuchHinweis` | Satz über dem Sammelbuch |
+| optional | `stunden` (`{"<modul-id>": "JJJJ-MM-TT"}`), `importErlaubt`, `regeln` (`rundeMin`, `rundeNoetig`, `schwelle` …) |
+
+Öffentliche Funktionen von `PM`: `registerModule`, `registerSeite`, `registerCollection`, `registerBegriffe`, `start`, `plot`, `poly`, `fmt`, `m`, `nomen`,
+`dativPl`, `rng`, `parseNum`, `zahlLesen`, `sag`, `version`. `PM._intern` ist kein Teil der Schnittstelle.
+
+Designs (`--derivat`, Feld `derivat`): `terminal` (grün), `blaupause` (blau), `atelier` (violett), `werkstatt` (gelb/stahl). Je Design gehören
+`themes/<design>.css` und `themes/<design>.json` zusammen. Ein neues Design = zwei neue Dateien mit denselben Feldern.
+
+Figur: `window.PM_ASSETS.figur_<stimmung>` mit `idle`, `tipp`, `zeigt`, `winkt`, `denkt`, `freut`, `staunt` (Data-URL, PNG oder SVG). Fehlt eine
+Stimmung, nimmt der Kern `figur_idle`; fehlt die Figur ganz, zeigt er nichts. Lernende können die Figur in „Einstellungen“ ausblenden.
+Optional `figur_laeuft` (Bildstreifen 4 × 32 px) für die Fortschrittsbahn und `icon_<name>` (16 × 16) statt der eingebauten Ersatz-Icons.
+
+## 2. LehrerApp (eine Datei je Unterrichtstag)
+
+Bauen: `python3 kern/lehrkraft_bauen.py app . <tag.json> <ausgabe.html>` (im Wurzelordner des Repos, braucht Python-Paket `qrcode`
+und für die QR-Gegenprüfung `opencv-python-headless`, `numpy`, `pillow`).
+Vorlagen: `kern/lehrkraft/geruest.html` (Platzhalter `{{TITEL}}`, `{{KOPF}}`, `<!--{{KOPFKNOEPFE}}-->`, `<!--{{INHALT}}-->`, `/*{{EXTRA_CSS}}*/`,
+`<!--{{SKRIPT}}-->`) und `kern/lehrkraft/lehrerapp.js`. Davor stehen im Skript `const TAG = {...}` und `const PIXEL = {...}`.
+
+`tag.json` (Beispiel im kAImling-Repo unter `beispiel/tag.json`):
+
+| Feld | Bedeutung |
+|---|---|
+| `datum` | `JJJJ-MM-TT` |
+| `titel`, `hinweis` | Titel des Tages; Hinweis als Karte oben. Beginnt `titel` mit „TEST“, steht „TEST –“ im Kopf |
+| `url` | Adresse, aus der die QR-Codes je Block entstehen (`url#u1`) |
+| `bloecke[]` | je Stunde: `u` (`U1` …), `start`, `ende` (`HH:MM`), `klasse`, `fach`, `raum`, `thema`, optional `derivat` (Design des Beamer-Fensters), `app` (https-Adresse der LernApp → großer QR), `pdf` (`false` = kein PDF-Knopf), `modul` |
+| `bloecke[].phasen[]` | `t` (Titel), `min`, `ich` (Liste, nur für die Lehrkraft), `sus` (Auftrag, erscheint am Beamer), optional `app`, `hilfen` (Liste), `loesung` (HTML), `pose`, `karten` |
+| `karten[]` | optional, zusätzliche Karten `{titel, html}` in der Übersicht |
+
+Am Beamer erscheinen nur Timer, Phase, Auftrag (`sus`) und Ablauf. **`ich`, `hilfen` und `loesung` gehen nie ans Beamer-Fenster**; eine Lösung erscheint
+dort nur, wenn die Lehrkraft sie mit „▶ an Beamer“ aufdeckt. Menüpunkte für einen eigenen Server (Material, Klassenarbeiten, Dokumente, Abmelden) sind in
+der lokalen Datei ausgeblendet; sie gehören zu einem späteren Rezept mit eigenem Server.
+
+## 3. PDF mit Aufgaben
+
+Bauen: `python3 kern/druck_bauen.py kern <inhalt.json> <ausgabe-ohne-endung> [--derivat <design>]` → HTML und PDF (PDF mit dem Python-Paket
+`playwright` und Chromium; Schriften holt `kern/plakat.py` einmal per `npm pack`). Ohne Playwright entsteht nur das HTML; das lässt sich im Browser als PDF drucken.
+Muster: `kern/druck/beispiel_schueler.json` (Material für Lernende), `kern/druck/beispiel_pruefung.json` (Klassenarbeit mit Punkten).
+Felder für die Fußzeile: `lehrkraft`, `schule` (beide optional). Logo und Figur kommen nur aus `kern/druck/bilder.json` (`logo`, `logo_farbe`, `figur` als
+Data-URL, leer = kein Bild). Das Logo einer Schule nur mit ihrer Erlaubnis eintragen.
+
+## 4. Was bewusst fehlt
+
+- Hosting als installierbare Klassen-App (PWA mit Service Worker, `pwa.js` liegt schon bei), Login, Server und Speicher für Klassenarbeiten: kommen als Rezepte.
+- Diagramm-Baustein und gezeichnete Icons: kommen später; der Kern hat für jedes Icon einen eingebauten Ersatz.
+
+## Änderungen
+- 0.1.0 (20.12.2026): erster Stand.

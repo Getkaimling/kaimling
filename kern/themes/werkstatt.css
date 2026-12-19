@@ -1,0 +1,15 @@
+/* Design „werkstatt“ – Technik (Bau, Elektro, Maschinenbau): Stahl, Warngelb, Rost. Nur Palettenfarben. */
+:root{ --tm1:var(--p-gelb1); --tm2:var(--p-gelb2); --hg-akzente:#f7ac37,#67708b,#97432a; --hg-funken:#fbdf6b,#f7ac37,#dbe0e7; --bg:var(--p-nacht1); --accent:var(--p-rost); --accent-2:var(--p-orange); --radius:6px;
+  --f:var(--p-blau3); --f1:var(--p-orange); --f2:var(--p-rost); }
+.kopf{background:#393a56;border-bottom:6px solid #f7ac37;border-image:repeating-linear-gradient(135deg,#f7ac37 0 12px,#141020 12px 24px) 6}
+.leiste{background:#393a56;border-top-color:#f7ac37}
+.marke span{color:#f7ac37}
+.nav a.aktiv,.tabs a.aktiv,.leiste .leiste-mehr-knopf.aktiv{background:#f7ac37;color:#141020}
+.card{border-width:3px;box-shadow:0 4px 0 #141020}
+.btn{border-radius:4px}
+.btn.primary{background:#4e5371;color:#ffffff}
+.btn.primary:hover{background:#67708b}
+.badge,.tabs a,.opt,.slot,.modal-box,#figur .bubble,#figur .avatar{border-radius:4px}
+.mod.st-geuebt{border-top-color:#f7ac37}
+.gruppe h2{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fbdf6b}
+.dot.voll{background:#f7ac37;border-color:#97432a}

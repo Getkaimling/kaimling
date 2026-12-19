@@ -1,0 +1,14 @@
+/* Design „blaupause“ – „Blaupause“: Bauplan, Netzplan, Kabelschrank. Ganz in Blau mit LED-Cyan. Nur Palettenfarben. */
+:root{ --tm1:var(--p-blau0); --tm2:var(--p-blau1); --hg-akzente:#41f3fc,#ffffff,#0e82ce; --hg-funken:#41f3fc,#ffffff,#13b2f2; --bg:var(--p-blau4); --accent:var(--p-blau3); --accent-2:var(--p-blau2); --radius:6px;
+  --f:var(--p-blau3); --f1:var(--p-lila3); --f2:var(--p-gruen3); }
+.kopf{background:#0d2f6d;border-bottom:2px solid #41f3fc}
+.leiste{background:#0d2f6d;border-top-color:#41f3fc}
+.marke span{color:#41f3fc}
+.nav a.aktiv,.tabs a.aktiv,.leiste .leiste-mehr-knopf.aktiv{background:#41f3fc;color:#0f2738}
+.card{box-shadow:0 4px 0 #0f2738}
+.btn.primary{background:#0f4da3;color:#ffffff}
+.btn.primary:hover{background:#0d2f6d}
+.mod.st-geuebt{border-top-color:#41f3fc}
+.gruppe h2{color:#41f3fc;letter-spacing:.02em}
+.badge{font-family:var(--mono)}
+.dot.voll{background:#13b2f2;border-color:#0f4da3}

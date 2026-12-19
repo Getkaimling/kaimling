@@ -1,0 +1,13 @@
+/* Design „atelier“ – Gestaltung, Richtung Blau-Violett. Nur Palettenfarben. */
+:root{ --tm1:var(--p-lila1); --tm2:var(--p-lila2); --hg-akzente:#b45eb3,#0f4da3,#7f3b86; --hg-funken:#dbe0e7,#41f3fc,#fbdf6b,#e38dd6; --bg:var(--p-nacht2); --accent:var(--p-lila3); --accent-2:var(--p-blau3); --radius:12px;
+  --f:var(--p-blau3); --f1:var(--p-lila2); --f2:var(--p-lila3); }
+.kopf{background:#4d2352;border-bottom:3px solid #e38dd6}
+.leiste{background:#4d2352;border-top-color:#e38dd6}
+.marke span{color:#41f3fc}
+.nav a.aktiv,.tabs a.aktiv,.leiste .leiste-mehr-knopf.aktiv{background:#e38dd6;color:#26243a}
+.btn.primary{background:#7f3b86;color:#ffffff}
+.btn.primary:hover{background:#b45eb3}
+.mod.st-geuebt{border-top-color:#e38dd6}
+.gruppe h2{color:#e38dd6}
+.dot.voll{background:#41f3fc;border-color:#0f4da3}
+:root{ --neu:var(--p-blau1); }  /* „neu“-Markierung hebt sich vom Lila-Akzent ab */

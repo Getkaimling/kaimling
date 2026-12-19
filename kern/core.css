@@ -1,0 +1,753 @@
+/* Farben ausschließlich aus der Projektpalette (CLAUDE.md, Abschnitt 4). Tönungen per color-mix. */
+:root{
+  --p-weiss:#ffffff; --p-nebel:#dbe0e7; --p-silber:#a3acbe; --p-schiefer:#67708b; --p-tinte:#4e5371; --p-nacht1:#393a56; --p-nacht2:#26243a; --p-schwarz:#141020;
+  --p-gruen1:#7bcf5c; --p-gruen2:#509b4b; --p-gruen3:#2e6a42; --p-gruen4:#1a453b;
+  --p-blau0:#41f3fc; --p-blau1:#13b2f2; --p-blau2:#0e82ce; --p-blau3:#0f4da3; --p-blau4:#0d2f6d;
+  --p-creme:#f0d2af; --p-sand:#e5ae78; --p-holz:#c58158; --p-braun:#945542;
+  --p-gelb1:#fbdf6b; --p-gelb2:#f7ac37; --p-orange:#e57028; --p-rost:#97432a;
+  --p-rosa:#fe979b; --p-rot1:#ed5259; --p-rot2:#c42c36; --p-rot3:#781f2c;
+  --p-kontur:#351428; --p-lila4:#4d2352; --p-lila3:#7f3b86; --p-lila2:#b45eb3; --p-lila1:#e38dd6;
+
+  --bg:var(--p-nacht2); --card:var(--p-weiss); --ink:var(--p-nacht2); --muted:var(--p-schiefer); --line:var(--p-nebel);--soft:#eff1f4;--soft:color-mix(in srgb,var(--p-nebel) 45%,white);
+  --accent:var(--p-blau3); --accent-2:var(--p-lila3);
+  --ok:var(--p-gruen3);--ok-bg:#e0f0d4;--ok-bg:color-mix(in srgb,var(--p-gruen1) 28%,white);
+  --bad:var(--p-rot2);--bad-bg:#f9e0df;--bad-bg:color-mix(in srgb,var(--p-rosa) 32%,white);
+  --warn:var(--p-rost);--warn-bg:#fbf4cf;--warn-bg:color-mix(in srgb,var(--p-gelb1) 35%,white);--info-bg:#e5fbfe;--info-bg:color-mix(in srgb,var(--p-blau0) 22%,white);
+  --f:var(--p-blau3); --f1:var(--p-orange); --f2:var(--p-lila3); --tan:var(--p-gruen3);
+  --neu:var(--p-lila2); --r-gewoehnlich:var(--p-schiefer); --r-selten:var(--p-blau2); --r-sehrselten:var(--p-gelb2);
+  --radius:16px; --shadow:0 2px 0 rgba(19,16,31,.18),0 10px 28px rgba(19,16,31,.28);
+  --mono:ui-monospace,"Cascadia Mono","Consolas","Menlo",monospace;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+#pm-hg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none}
+a{color:var(--accent)}
+h1,h2,h3{line-height:1.25;margin:.2em 0 .45em}
+h1{font-size:1.6rem} h2{font-size:1.3rem} h3{font-size:1.1rem}
+code{font-family:var(--mono);font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05em .35em}
+.m{font-family:var(--math);font-size:1.12em;white-space:nowrap}
+sub,sup{font-size:.72em;line-height:0}
+.m sub,.m sup{font-size:.75em}
+/* Fachbegriffe: antippen → Erklärung in Kaimys Sprechblase */
+.fb{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--accent-2);padding:0;margin:0;cursor:pointer;border-radius:3px;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;text-align:inherit}
+.fb:hover,.fb:focus-visible{background:var(--soft);outline:none}
+#figur .bubble{cursor:pointer}
+.weiter-leiste{margin:1rem 0}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.small{font-size:.88rem;color:var(--muted)}
+.hinweis{font-size:.88rem;color:var(--muted);margin:.4em 0 0}
+[hidden]{display:none!important}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;background:rgba(19,16,31,0.72);background:color-mix(in srgb,var(--p-schwarz) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--p-kontur)}
+.kopf-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;flex-wrap:wrap}
+.marke{font-family:var(--mono);font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--p-weiss);font-size:.95rem;display:flex;align-items:center;gap:.5rem}
+.marke span{color:var(--p-gelb1)}
+.marke img{width:48px;height:48px;margin:-10px 0 -10px -6px;image-rendering:pixelated} /* großer Kaimy in der Kopfzeile */
+.nav{display:flex;gap:.3rem;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--p-nebel);padding:.35rem .75rem;border-radius:999px;font-size:.92rem}
+.nav a:hover{background:rgba(255,255,255,0.12);background:color-mix(in srgb,var(--p-weiss) 12%,transparent)}
+.nav a.aktiv{background:var(--p-gelb1);color:var(--p-kontur);font-weight:600}
+/* Menüleiste unten am Handy: bis 600 px steht die Navigation als feste Leiste unten
+   (Start · Tagebuch · Sammelbuch · Methoden · Mehr); ab 600 px bleibt sie oben im Kopf. Beim Üben klappt sie mit der Bühne ein. */
+:root{--leiste-h:0px}
+.leiste{display:none}
+@media (max-width:600px){
+  :root{--leiste-h:calc(60px + env(safe-area-inset-bottom, 0px))}
+  .kopf .nav{display:none}
+  .leiste{display:block;position:fixed;left:0;right:0;bottom:0;z-index:45;margin:0;background:rgba(19,16,31,.88);background:color-mix(in srgb,var(--p-schwarz) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:2px solid var(--p-kontur);padding:0 0 env(safe-area-inset-bottom, 0px);transition:transform .22s ease}
+  .leiste-in{display:flex;gap:2px;padding:4px 4px 0}
+  .leiste .leiste-in>a,.leiste .leiste-in>button{flex:1 1 0;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;margin:0 0 4px;border:0;border-radius:12px;color:var(--p-nebel);font:inherit;font-weight:600;font-size:.7rem;line-height:1.1;text-decoration:none;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .leiste .leiste-in>* span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .leiste svg{width:22px;height:22px;flex:0 0 auto}
+  .leiste .leiste-mehr-knopf{background:none}
+  .leiste .leiste-mehr-knopf.aktiv{background:var(--p-gelb1);color:var(--p-kontur)}
+  .leiste .leiste-mehr-knopf[aria-expanded="true"]{background:rgba(255,255,255,.14)}
+  .leiste-mehr{position:absolute;right:8px;bottom:calc(100% + 8px);min-width:200px;display:flex;flex-direction:column;gap:2px;padding:6px;border:2px solid var(--p-kontur);border-radius:14px;background:var(--p-schwarz);box-shadow:var(--shadow)}
+  .leiste .leiste-mehr a{display:flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:10px;font-size:1rem}
+  body.leiste-zu{--leiste-h:0px}
+  body.leiste-zu .leiste{transform:translateY(110%)}
+  body .fuss{padding-bottom:calc(96px + var(--leiste-h))}
+  body #figur{bottom:calc(14px + var(--leiste-h));transition:bottom .22s ease}
+  body #ich-av.zeigen{bottom:calc(.8rem + var(--leiste-h))}
+}
+@media (prefers-reduced-motion:reduce){.leiste,body #figur{transition:none}}
+.banner{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--p-gelb2);padding:.5rem 1rem;font-size:.9rem;text-align:center}
+
+main{max-width:1000px;margin:0 auto;padding:1.2rem 1rem 1rem}
+.card{background:var(--card);border:2px solid var(--p-kontur);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.2rem;margin:0 0 1rem}
+
+/* Startseite */
+.hero{display:flex;gap:1.2rem;align-items:center}
+.hero .sub{margin:-.3rem 0 .6rem;color:var(--muted)}
+.hero-av{flex:0 0 auto;text-align:center}
+.hero-av canvas,.hero-av img{width:128px;height:128px;image-rendering:pixelated;display:block;border-radius:14px;background:linear-gradient(160deg,var(--p-blau0),var(--p-lila1))}
+.hero-av a{font-size:.85rem}
+/* Startseite: Tagesmodul, Fortschrittsbahn, Kacheln, „Alle Themen“ */
+.tagesmodul{position:relative;margin:.4rem 0 1rem;padding:1.05rem 1.1rem 1.1rem;background:linear-gradient(135deg,var(--tm1,var(--p-gelb1)),var(--tm2,var(--p-gelb2)));border:3px solid var(--p-kontur);border-radius:14px;box-shadow:var(--shadow);color:var(--p-schwarz)}
+.tagesmodul+.tagesmodul{margin-top:0}
+.tagesmodul.neu{outline:3px solid var(--neu);outline-offset:2px}
+.tm-kicker{margin:0;font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--p-schwarz);opacity:.78}
+.tm-kicker .badge{vertical-align:middle}
+.tagesmodul h2{margin:.3rem 0 .15rem;font-size:1.5rem;line-height:1.15}
+.tm-gruppe{margin:0 0 .8rem;font-size:.9rem;color:var(--p-nacht2);opacity:.8}
+.tagesmodul .knoepfe{display:flex;gap:.5rem;flex-wrap:wrap}
+.lauf{margin:0 0 1rem;color:var(--p-nebel)}
+.bahn{position:relative;height:50px}
+.bahn .spur,.bahn .voll{position:absolute;left:0;bottom:4px;height:12px;border:3px solid var(--p-kontur);border-radius:3px}
+.bahn .spur{right:0;background:repeating-linear-gradient(90deg,var(--p-tinte) 0 calc(100% / var(--n) - 3px),var(--p-kontur) calc(100% / var(--n) - 3px) calc(100% / var(--n)))}
+.bahn .voll{width:calc(var(--p) * 100%);background:var(--p-gruen1)}
+.bahn .laeufer{position:absolute;bottom:10px;left:calc(var(--x, 0) * (100% - 40px));width:40px;height:40px;image-rendering:pixelated}
+.bahn .stern-marke{position:absolute;bottom:14px;left:calc(var(--x, 0) * (100% - 24px));width:24px;height:24px;display:grid;place-items:center}
+.bahn .stern-marke svg,.bahn .stern-marke img{width:24px;height:24px;image-rendering:pixelated}
+.bahn .ziel{position:absolute;right:0;bottom:16px;width:18px;height:14px;border:2px solid var(--p-kontur);background:repeating-conic-gradient(var(--p-schwarz) 0 25%,var(--p-weiss) 0 50%) 0 0/8px 8px}
+.bahn .ziel:before{content:"";position:absolute;left:-5px;top:-2px;height:28px;border-left:3px solid var(--p-kontur)}
+.lauf p{margin:.3rem 0 0;font-size:.88rem;display:flex;justify-content:space-between;gap:.5rem}
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:0 0 1rem}
+.kacheln.k1 .kachel{grid-column:1}
+.kacheln.k3 .kachel:last-child{grid-column:1/-1}
+@media (min-width:601px){.kacheln.k3{grid-template-columns:repeat(3,1fr)}.kacheln.k3 .kachel:last-child{grid-column:auto}}
+@media (max-width:600px){.kacheln.k1{grid-template-columns:1fr}}
+/* Glas statt Weiß: verwaschener, durchscheinender Schleier vor dem Low-Poly-Hintergrund für Kacheln und „Alle Themen“;
+   die Tageskarte bleibt die einzige farbige Fläche. Ohne backdrop-filter wird der Schleier dichter. */
+.glas,.kachel{background:rgba(19,16,31,0.62);background:color-mix(in srgb,var(--p-schwarz) 58%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  border:2px solid rgba(255,255,255,0.16);border:2px solid color-mix(in srgb,var(--p-weiss) 16%,transparent);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);color:var(--p-nebel)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glas,.kachel{background:color-mix(in srgb,var(--p-schwarz) 82%,transparent)}}
+.kachel{font:inherit;text-align:left;cursor:pointer;padding:.8rem;text-decoration:none;display:flex;flex-direction:column;gap:.25rem;transition:transform .12s,border-color .12s}
+.kachel:hover{transform:translateY(-2px);border-color:var(--tm1,var(--p-gelb1))}
+.kachel .mini{font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--tm1,var(--p-gelb1))}
+.kachel b{color:var(--p-weiss)}
+.kachel .zahl{font:800 1.8rem var(--mono);line-height:1;color:var(--p-weiss)}
+.kachel small{color:var(--p-silber)}
+section.alle{margin:0 0 1rem;padding:0 0 .4rem}
+.alle-kopf{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.85rem 1rem .5rem}
+.alle-kopf h2{margin:0;font-size:1.1rem;color:var(--p-weiss);text-shadow:none}
+.alle-kopf .anz{font:700 .9rem var(--mono);color:var(--p-silber)}
+section.alle .filter{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 1rem .5rem}
+section.alle .chip{font:inherit;font-size:.82rem;border:2px solid rgba(255,255,255,.3);border:2px solid color-mix(in srgb,var(--p-weiss) 30%,transparent);border-radius:999px;padding:.15rem .7rem;background:transparent;color:var(--p-nebel);cursor:pointer}
+section.alle .chip:hover{border-color:var(--tm1,var(--p-gelb1))}
+section.alle .chip.an{background:var(--tm2,var(--p-gelb2));border-color:var(--tm2,var(--p-gelb2));color:var(--p-schwarz);font-weight:600}
+section.alle .gruppe{margin:0 1rem;border-top:1px solid rgba(255,255,255,.14);border-top:1px solid color-mix(in srgb,var(--p-weiss) 14%,transparent)}
+details.gruppe>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.75rem 0}
+details.gruppe>summary::-webkit-details-marker{display:none}
+details.gruppe>summary:before{content:"▸";font-family:var(--mono);color:var(--tm1,var(--p-gelb1))}details.gruppe[open]>summary:before{content:"▾"}
+section.alle .gruppe h2{flex:1;color:var(--p-weiss);text-shadow:none;margin:0;font-size:1rem}
+.kap-stand{font:600 .78rem var(--mono);white-space:nowrap;border:2px solid rgba(255,255,255,.3);border:2px solid color-mix(in srgb,var(--p-weiss) 30%,transparent);border-radius:999px;padding:.1rem .55rem;color:var(--p-nebel)}
+.kap-stand.fertig{background:var(--p-gruen1);border-color:var(--p-gruen1);color:var(--p-schwarz)}
+details.gruppe .mods{padding:0 0 1rem}
+@media (prefers-reduced-motion:reduce){.kachel:hover{transform:none}}
+.stats{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.95rem}
+.stats span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem}
+.gruppe h2{font-size:1.05rem;color:var(--p-nebel);font-weight:600;margin:1.4rem 0 .6rem;text-shadow:0 1px 0 var(--p-schwarz)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.mod{display:block;text-decoration:none;color:inherit;margin:0;transition:transform .12s,box-shadow .12s;border-top-width:7px}
+.mod:hover{transform:translateY(-3px)}
+.mod.st-offen{border-top-color:var(--p-silber)}
+.mod.st-geuebt{border-top-color:var(--p-gelb2)}
+.mod.st-erschlossen{border-top-color:var(--p-gruen2)}
+.mod.neu{outline:3px solid var(--neu);outline-offset:2px}
+.badge.neu{background:var(--neu);border-color:var(--neu);color:var(--p-weiss);font-weight:600}
+.gruppe h2 .badge.neu{text-shadow:none;vertical-align:middle}
+.neu-hinweis{margin:.6rem 0 0;font-size:.9rem}
+.mod-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.mod h3{margin:.45rem 0 .3rem}
+.mod .kurz{margin:0 0 .6rem;color:var(--muted);font-size:.93rem}
+.mod-foot{display:flex;gap:.9rem;font-size:.82rem;color:var(--muted);font-family:var(--mono)}
+.empf{font-size:.82rem;color:var(--warn);margin:.5rem 0 0}
+.badge{color:var(--ink);font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .5rem;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.badge.st-geuebt{background:var(--warn-bg);border-color:var(--p-gelb2);color:var(--p-rost)}
+.badge.st-erschlossen{background:var(--ok-bg);border-color:var(--p-gruen2);color:var(--ok)}
+.badge.vorl{background:var(--p-gelb1);border-color:var(--p-gelb2);color:var(--p-kontur)}
+.bereich{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+
+/* Modulseite */
+.tabs{display:flex;gap:.35rem;margin:.9rem 0 1rem;overflow-x:auto;padding-bottom:2px}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);padding:.5rem .95rem;border-radius:12px;background:var(--card);border:2px solid var(--p-kontur);font-size:.95rem}
+.tabs a.aktiv{background:var(--p-gelb1);color:var(--p-kontur);font-weight:600}
+.erkl p,.erkl li{max-width:70ch}
+.erkl-figur{float:left;width:64px;height:64px;margin:.1rem .9rem .4rem 0}
+.merke{background:var(--info-bg);border-left:6px solid var(--p-blau2);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.merke b:first-child{display:block;margin-bottom:.2rem}
+.merke>:first-child{margin-top:0}.merke>:last-child{margin-bottom:0}
+.achtung{background:var(--warn-bg);border-left:6px solid var(--p-gelb2);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0}
+.tibox{background:var(--soft);border:2px dashed var(--p-silber);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0;font-size:.95rem}
+.tibox .ti-titel{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:.3rem}
+.tibox code{background:#fff}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:720px){.zwei{grid-template-columns:1fr}}
+table.wt{border-collapse:collapse;margin:.6rem 0;font-size:.95rem;display:block;max-width:100%;overflow-x:auto} /* breite Tabellen scrollen am Handy statt die Seite zu verbreitern (01.12.2026) */
+table.wt td,table.wt th{border:1px solid var(--line);padding:.3rem .6rem;text-align:center}
+table.wt th{background:var(--soft)}
+
+/* TI-Nspire-Schritte und Hilfeseite */
+.ti-schritte{margin:.3rem 0 .2rem;padding-left:1.4rem}
+.ti-schritte li{margin:.35rem 0}
+.ti-schritte code{font-size:.92em;background:#fff;border-color:var(--p-silber)}
+.ti-erg{font-family:var(--mono);font-size:.9em;color:var(--p-lila3);font-weight:700;margin-left:.5rem;white-space:nowrap}
+.ti-was{display:block;font-size:.88rem;color:var(--muted)}
+.ti-mehr{margin:.3rem 0 0;font-size:.85rem}
+.cas-karte h2{font-size:1.15rem}
+.cas-syntax code{font-size:1rem;white-space:normal}
+table.wt.cas-tab td{text-align:left}
+.modal-box.breit{max-width:760px}
+.seite-pop .card{box-shadow:none;border-width:1px}
+
+/* Plot */
+.plot{width:100%;height:auto;display:block;background:var(--plot-papier,#fff);border:2px solid var(--line);border-radius:10px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.plot .gl{stroke:#e6e9ee;stroke:color-mix(in srgb,var(--p-nebel) 70%,white);stroke-width:1}
+.plot .ax{stroke:var(--p-schiefer);stroke-width:1.5}
+.plot .axp{fill:var(--p-schiefer)}
+.plot .tk{font:14px var(--mono);fill:var(--p-schiefer);paint-order:stroke;stroke:var(--plot-papier,#fff);stroke-width:3px;stroke-linejoin:round}
+.plot .pl{font:600 15px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.plot .lg{font:600 14px system-ui,sans-serif}
+.grafik{margin:.7rem 0;max-width:560px}
+.ex .pm-plot{max-width:760px}
+.legende{display:flex;gap:1rem;flex-wrap:wrap;font-size:.88rem;margin:.4rem 0}
+.legende i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:.35rem}
+
+/* Aufgaben */
+.runde-kopf{display:flex;align-items:center;gap:.8rem;margin:0 0 .8rem;flex-wrap:wrap}
+.dots{display:flex;gap:.35rem}
+.dot{width:16px;height:16px;border-radius:4px;background:var(--p-nebel);border:2px solid var(--p-silber)}
+.dot.voll{background:var(--p-gruen1);border-color:var(--p-gruen3)}
+.rinfo{font-size:.88rem;color:var(--muted);font-family:var(--mono)}
+.aufgabe .frage{font-size:1.05rem}
+.aufgabe blockquote{margin:.6rem 0;padding:.5rem .9rem;border-left:4px solid var(--p-lila2);background:var(--soft);border-radius:8px}
+/* Antwortfelder in einer Flucht: Labels bilden eine gemeinsame Spalte, alle Eingabefelder beginnen an derselben Kante */
+.felder{display:flex;flex-direction:column;gap:.8rem;margin:.8rem 0 0;width:fit-content;max-width:100%} /* so breit wie längstes Label + Feld: Feld nah am Label, auch am PC */
+.feld{display:flex;align-items:baseline;align-items:last baseline;gap:10px}
+.feld span{flex:1;min-width:0;font-family:inherit;font-size:1rem;line-height:1.35;white-space:normal;text-align:left}
+.feld input{flex:none;max-width:100%;font:inherit;font-size:1.05rem;width:120px;padding:.5rem .6rem;border:2px solid var(--feld-rand,var(--p-silber));border-radius:10px;background:var(--feld-bg,#fff);color:var(--ink)}
+.feld input:focus{outline:none;border-color:var(--feld-rand,var(--p-blau2));box-shadow:0 0 0 3px rgba(135,238,251,0.50);box-shadow:0 0 0 3px color-mix(in srgb,var(--p-blau0) 50%,transparent)}
+.feld input:disabled{background-color:var(--feld-bg,var(--soft))}
+.optionen{display:grid;gap:.5rem;margin:.8rem 0 0}
+.optionen.grafisch{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--p-silber);border-radius:12px;padding:.6rem .85rem;cursor:pointer;color:inherit}
+.opt code{display:block;background:none;border:0;padding:0}
+.opt:hover{border-color:var(--p-schiefer)}
+.opt.sel{border-color:var(--p-blau3);background:var(--info-bg)}
+.opt.richtig{border-color:var(--ok);background:var(--ok-bg)}
+.opt.falsch{border-color:var(--bad);background:var(--bad-bg)}
+.opt.teil-ok,.opt.sel.teil-ok{border-color:var(--ok);background:var(--ok-bg)}
+/* Feldfarbe nach „Prüfen“: über Variablen, damit Fokus-, Dunkel- und Gesperrt-Regeln die Farbe nicht überschreiben */
+input.teil-ok{--feld-rand:var(--ok);--feld-bg:var(--ok-bg);border-color:var(--ok);background-color:var(--ok-bg)}
+input.teil-falsch{--feld-rand:var(--bad);--feld-bg:var(--bad-bg);border-color:var(--bad);background-color:var(--bad-bg)}
+.feld input:is(.teil-ok,.teil-falsch){border-width:3px}
+.opt .plot{border:none}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+.btn{font:inherit;font-size:.97rem;border:2px solid var(--p-kontur);background:#fff;color:var(--ink);padding:.5rem 1rem;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 3px 0 var(--p-kontur);transition:transform .06s,box-shadow .06s}
+.btn:hover{background:var(--soft)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--p-kontur)}
+.btn.primary{background:var(--p-blau3);color:#fff}
+.btn.primary:hover{background:var(--p-blau2)}
+.btn.ghost{background:transparent;box-shadow:none;border-color:var(--p-silber)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.klein{font-size:.85rem;padding:.3rem .7rem;box-shadow:0 2px 0 var(--p-kontur)}
+.feedback>div,.hilfe,.ti-hilfe{border-radius:10px;padding:.65rem .9rem;margin:.8rem 0 0}
+.ok{background:var(--ok-bg);color:var(--p-gruen4)}
+.bad{background:var(--bad-bg);color:var(--p-rot3)}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:.5rem .8rem}
+.info{background:var(--info-bg)}
+.hilfe{background:var(--warn-bg);border:1px solid var(--p-gelb2)}
+.ti-hilfe{background:var(--soft);border:2px dashed var(--p-silber)}
+.feedback p{margin:.3rem 0 0}
+details{margin:.4rem 0 0}
+summary{cursor:pointer;color:var(--accent)}
+.weg{margin:.4rem 0 0}
+/* Reiter „Im Unterricht“ */
+.ua h2{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.ua-k{display:inline-grid;place-items:center;min-width:2rem;height:2rem;border-radius:50%;background:var(--p-kontur);color:#fff;font-weight:700}
+.ua.ua-ok{opacity:.8}.ua.ua-ok .ua-k{background:var(--ok)}
+.ua-text ol,.ua-text ul,.weg ol,.weg ul{padding-left:1.3rem}.ua-text li,.weg li{margin:.2rem 0}
+.weg pre,.ua-text pre{white-space:pre-wrap}
+.rundenende{text-align:center;padding:1rem 0}
+.ergebnis{text-align:center}
+.ergebnis .prozent{font:700 3rem var(--mono);margin:.2rem 0;color:var(--p-lila3)}
+.erg-liste{list-style:none;padding:0;margin:1rem 0 0}
+.erg-liste li{border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:.4rem 0;background:#fff}
+.erg-liste li.r{border-left:6px solid var(--p-gruen2)}
+.erg-liste li.f{border-left:6px solid var(--p-rot1)}
+
+/* Experimente */
+.regler{display:grid;gap:.5rem;margin:.8rem 0}
+.slider{display:grid;grid-template-columns:minmax(4.5rem,auto) 1fr 4.2rem;align-items:center;gap:.6rem}
+.slider .sl-l{font-family:var(--math);font-size:1.1rem}
+.slider input{width:100%;accent-color:var(--p-lila3);height:28px}
+.slider output{font-family:var(--mono);text-align:right}
+.schalter{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.5rem 0;font-size:.95rem}
+.schalter label{display:flex;align-items:center;gap:.35rem;cursor:pointer}
+.schalter input{width:18px;height:18px;accent-color:var(--p-lila3)}
+.anzeige{font-size:.97rem;margin:.6rem 0}
+.anzeige ul{margin:.2rem 0;padding-left:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.chips .btn.aktiv{background:var(--p-gelb1)}
+
+/* Sammelbuch */
+.vorl-hinweis{background:var(--p-gelb1);border:2px solid var(--p-kontur);border-radius:10px;padding:.4rem .8rem;font-weight:600;display:inline-block;margin:0 0 .6rem}
+.buch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:.8rem}
+/* Sammelkarte: gleiche Vorlage in Booster und Sammelbuch, Größe aus der Behälterbreite */
+.karte{aspect-ratio:5/7;container-type:inline-size;border-radius:12px;border:3px solid var(--p-kontur);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;padding:6%;box-sizing:border-box;overflow:hidden;position:relative}
+.karte-vorne{background:linear-gradient(170deg,var(--p-weiss),var(--p-nebel));color:var(--p-nacht2);border-width:4px;border-color:var(--r-gewoehnlich)}
+.karte-vorne.r-selten{border-color:var(--r-selten)}.karte-vorne.r-sehrselten{border-color:var(--r-sehrselten);box-shadow:inset 0 0 0 2px var(--p-gelb1)}
+.k-rar{font-family:var(--mono);font-size:max(.55rem,5cqw);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.karte-vorne.r-selten .k-rar{color:var(--r-selten)}.karte-vorne.r-sehrselten .k-rar{color:var(--p-rost)}
+.k-bild{width:76cqw;flex-shrink:0;aspect-ratio:1;border-radius:8px;border:2px solid var(--p-kontur);display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--p-nebel),color-mix(in srgb,var(--p-lila1) 50%,white));position:relative}
+.k-bild img{width:84%;height:84%;image-rendering:pixelated}
+.karte-vorne.shiny .k-bild{background:radial-gradient(circle,#fff 0,var(--p-gelb1) 45%,var(--p-lila1) 100%)}
+.k-name{font-size:max(.72rem,9cqw);line-height:1.15;text-align:center;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+.karte-rueck{background:repeating-linear-gradient(45deg,var(--tm2,var(--p-lila3)) 0 10px,var(--accent,var(--p-lila4)) 10px 20px);color:var(--p-weiss);font-family:var(--mono);font-weight:700}
+.karte-rueck img{width:55cqw;height:55cqw;image-rendering:pixelated;background:rgba(19,16,31,.45);border-radius:50%;padding:3cqw;border:2px solid var(--p-weiss)}
+.k-titel{font-size:max(.7rem,9cqw)}.k-titel b{color:var(--p-gelb1)}
+.k-frage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30cqw;color:var(--p-weiss);background:rgba(19,16,31,.55);text-shadow:3px 3px 0 var(--p-kontur)}
+.slot{font:inherit;background:none;border:0;padding:0;cursor:pointer;color:inherit;position:relative;text-align:center;border-radius:12px}
+.slot .karte{box-shadow:0 4px 0 var(--p-kontur)}
+.slot:focus-visible{outline:3px solid var(--p-gelb1);outline-offset:3px}
+.slot.leer{cursor:default}.slot.leer .karte{opacity:.55;box-shadow:none}
+.slot .cnt{position:absolute;top:-7px;right:-5px;font:700 .72rem var(--mono);background:var(--p-kontur);color:var(--p-weiss);border:2px solid var(--p-weiss);border-radius:999px;padding:0 .4rem;z-index:1}
+.slot .vt{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font:600 .6rem var(--mono);background:var(--p-gelb1);border:1px solid var(--p-kontur);border-radius:4px;padding:0 .3rem;white-space:nowrap;z-index:1}
+.shinymark{position:absolute;top:-8px;left:-4px;font-size:1rem;z-index:1}
+/* Karten neigen sich unter Maus und Finger: core.js setzt --rx/--ry (höchstens 8°) und --gx/--gy (Glanz).
+   Leicht verkleinert, damit beim Kippen nichts aus dem Feld ragt; Zurückfedern über den Übergang; offene Plätze bleiben ruhig. */
+.buch-grid{touch-action:pan-y}
+.slot[data-id]{perspective:600px}
+.slot[data-id] .karte{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.slot[data-id] .karte::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+.slot.kippt .karte{transform:scale(.96) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .08s linear}
+.slot.kippt .karte::after{opacity:1}
+.slot.hat-shiny .karte::after{background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.75),rgba(244,224,117,.45) 30%,rgba(212,147,212,.35) 50%,rgba(135,238,251,0) 75%);mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.slot[data-id] .karte{transform:none!important;transition:none}.slot[data-id] .karte::after{display:none}}
+body.ohne-anim .slot[data-id] .karte{transform:none!important}body.ohne-anim .slot[data-id] .karte::after{display:none}
+/* Fund ohne Animation (Schalter aus oder Gerät): Karte direkt, nur kurz eingeblendet (keine Bewegung) */
+.reward-still{animation:pm-einblenden .25s ease-out}
+@keyframes pm-einblenden{from{opacity:0}to{opacity:1}}
+.pm-geraet-still{margin:.2rem 0 .6rem 1.7rem}
+.funde-karten{list-style:none;padding:0 0 .4rem;margin:.4rem 0 0;display:flex;gap:.6rem;overflow-x:auto}
+.funde-karten li{flex:0 0 96px}
+.funde-karten .k-name{font-size:.62rem}.funde-karten .k-rar{font-size:.5rem}
+.karten-gross{display:flex;gap:.8rem;justify-content:center;margin:.4rem 0 .8rem}
+.karten-gross .karte{width:min(200px,70vw)}.karten-gross.zwei .karte{width:min(160px,40vw)}
+.r-gewoehnlich{background:linear-gradient(180deg,#fff 60%,#e6e9ee);background:linear-gradient(180deg,#fff 60%,color-mix(in srgb,var(--p-nebel) 70%,white))}
+.r-selten{background:linear-gradient(180deg,#fff 55%,#c9f7fd);background:linear-gradient(180deg,#fff 55%,color-mix(in srgb,var(--p-blau0) 45%,white))}
+.r-sehrselten{background:linear-gradient(180deg,#fff 50%,#f8ecac);background:linear-gradient(180deg,#fff 50%,color-mix(in srgb,var(--p-gelb1) 60%,white))}
+.rar{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.rar.gewoehnlich{color:var(--r-gewoehnlich)} .rar.selten{color:var(--r-selten)} .rar.sehrselten{color:var(--p-rost)}
+
+/* Belohnung */
+#modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(19,16,31,0.60);background:color-mix(in srgb,var(--p-schwarz) 60%,transparent);z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal-box{background:#fff;border:3px solid var(--p-kontur);border-radius:20px;max-width:420px;width:100%;padding:1.4rem;box-shadow:0 20px 50px rgba(19,16,31,.45);max-height:90vh;overflow:auto}
+.reward{text-align:center}
+.reward .kicker{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted);margin:0}
+.sprite-big{width:160px;height:160px;margin:.8rem auto;display:flex;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(160deg,var(--p-nebel),#eac9ea);background:linear-gradient(160deg,var(--p-nebel),color-mix(in srgb,var(--p-lila1) 50%,white));border:2px solid var(--p-kontur);position:relative;animation:pop .5s ease-out}
+.sprite-big img{width:128px;height:128px}
+.reward.shiny .sprite-big{background:radial-gradient(circle,#fff 0,var(--p-gelb1) 45%,var(--p-lila1) 100%);box-shadow:0 0 0 3px var(--p-gelb2),0 0 30px var(--p-gelb1)}
+.reward.shiny .sprite-big::after{content:"✦  ✧  ✦";position:absolute;top:-14px;left:0;right:0;color:var(--p-gelb2);font-size:1.3rem;animation:glitzer 1.2s infinite alternate}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes glitzer{from{opacity:.4;transform:translateY(0)}to{opacity:1;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.sprite-big,.reward.shiny .sprite-big::after{animation:none}}
+
+/* Avatar-Editor */
+.av-wrap{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:1rem;align-items:start}
+@media (max-width:720px){.av-wrap{grid-template-columns:1fr}.av-buehne{position:static}.av-buehne canvas{width:176px;height:176px}}
+.av-buehne{position:sticky;top:4.5rem;text-align:center}
+.av-buehne canvas{width:256px;height:256px;max-width:100%;image-rendering:pixelated;border-radius:16px;border:2px solid var(--p-kontur);background:linear-gradient(160deg,var(--p-blau0),var(--p-lila1))}
+.av-ebene h3{margin:.2rem 0 .5rem;font-size:1rem}
+.av-teile{display:flex;flex-wrap:wrap;gap:.45rem}
+.av-teil{border:2px solid var(--p-silber);border-radius:12px;background:#fff;padding:2px;cursor:pointer;width:72px;height:72px;display:flex;align-items:center;justify-content:center;font:600 .75rem var(--mono);color:var(--muted)}
+.av-teil{position:relative}.av-teil.gesperrt{opacity:.6;cursor:not-allowed}.av-teil .schloss{position:absolute;right:2px;bottom:0;font-size:1rem}
+.av-teil canvas{width:64px;height:64px;image-rendering:pixelated}
+.av-teil.aktiv{border-color:var(--p-blau3);box-shadow:0 0 0 3px rgba(135,238,251,0.60);box-shadow:0 0 0 3px color-mix(in srgb,var(--p-blau0) 60%,transparent)}
+.av-farben{display:flex;flex-wrap:wrap;gap:.35rem;margin:.55rem 0 .2rem}
+.av-farbe{width:30px;height:30px;border-radius:50%;border:2px solid var(--p-kontur);cursor:pointer;padding:0}
+.av-farbe.aktiv{outline:3px solid var(--p-blau2);outline-offset:2px}
+.av-farbe.orig{background:repeating-linear-gradient(45deg,#fff 0 4px,var(--p-nebel) 4px 8px)}
+
+/* Kaimy */
+.fuss{max-width:1000px;margin:1rem auto 0;padding:.5rem 1rem 96px;text-align:center;font-size:.85rem;color:var(--p-nebel);opacity:.85}
+.fuss p{margin:.2rem 0}
+.fuss a{color:inherit}
+#figur{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;align-items:flex-end;gap:.5rem;pointer-events:none}
+#figur .avatar{pointer-events:auto;cursor:pointer;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:rgba(19,16,31,.62);background:color-mix(in srgb,var(--p-schwarz) 58%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.16);border-radius:16px;box-shadow:var(--shadow)}
+#figur .avatar img{width:64px;height:64px;transform:scaleX(-1)} /* gespiegelt: Kaimy schaut nach links zum Arbeitsbereich */
+#figur .bubble{pointer-events:auto;max-width:min(320px,70vw);background:#fff;border:2px solid var(--p-kontur);border-radius:14px 14px 4px 14px;padding:.6rem .85rem;font-size:1rem;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+#figur .bubble.zeigen{opacity:1;transform:none}
+#figur .bubble:not(.zeigen){pointer-events:none;visibility:hidden} /* unsichtbare Sprechblase fängt keine Klicks ab */
+.ohne-figur #figur .avatar,.ohne-figur .marke img,.ohne-figur .erkl-figur{display:none} /* Kaimy ausgeschaltet */
+.ohne-figur #figur .bubble{border-radius:14px}
+.pm-schalter{display:flex;align-items:center;gap:.5rem;font-weight:600;cursor:pointer}
+.pm-schalter input{width:1.2rem;height:1.2rem;flex:0 0 auto}
+.figur-ph{width:64px;height:64px;border:2px dashed var(--p-silber);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono);color:var(--p-schiefer)}
+.figur-ph span{font-weight:700;font-size:1.05rem;line-height:1}
+.figur-ph small{font-size:.55rem;margin-top:2px}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero{flex-direction:column;text-align:center}
+  .stats{justify-content:center}
+  #figur .avatar{width:60px;height:60px}
+  #figur .avatar img,#figur .figur-ph{width:48px;height:48px}
+  .card{padding:.95rem}
+  .slider{grid-template-columns:3.6rem 1fr 3.4rem}
+  .tabs a{padding:.42rem .7rem;font-size:.9rem}
+  .nav a{padding:.3rem .55rem;font-size:.88rem}
+}
+@media (min-width:1400px){body{font-size:19px}}
+/* Lange Namen im Sammelbuch sauber trennen (Fix 25.11.2026) */
+.mehr a{font-weight:600;color:var(--accent);text-decoration:underline}
+/* HARTE REGEL: Inhalte brechen nie das Layout – einmal hier, nicht je Modul.
+   Code und SQL brechen um (pre-wrap), Fließtext trennt lange Wörter, Tabellen und Grafiken bleiben im Kasten. */
+:where(main,.modal-box,.kopf,.buehne,.glas) :where(*){min-width:0}
+:where(.card,.glas,.aufgabe,.frage,.weg,.opt,.hilfe,.kasten,.buehne,.modal-box,li,p,summary,label,h1,h2,h3,h4){overflow-wrap:anywhere}
+:where(td,th,body){overflow-wrap:break-word}
+code,pre,kbd,samp{font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+pre{font-size:.85em;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;max-width:100%;box-sizing:border-box}
+pre code{background:none;border:0;padding:0}
+:where(img,svg,canvas,video){max-width:100%}
+:where(img){height:auto}
+main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+main,.card{min-width:0}
+/* Anzeigegruppen im Reiter „Im Unterricht“ */
+.ua-schritte{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.ua-schritt{border:2px solid var(--p-kontur);background:transparent;color:inherit;border-radius:999px;padding:.25rem .8rem;font:inherit;cursor:pointer}
+.ua-schritt.jetzt{background:var(--p-kontur);color:#fff}.ua-schritt.fertig:not(.jetzt){border-color:var(--ok)}
+.ua-schritt:disabled{opacity:.4;cursor:default}
+/* Avatar der Lernenden schaut kurz vorbei */
+#ich-av{position:fixed;left:.8rem;bottom:-90px;z-index:40;pointer-events:none;transition:bottom .45s ease}
+#ich-av canvas{width:64px;height:64px;image-rendering:pixelated}
+#ich-av.zeigen{bottom:.8rem}
+@media (prefers-reduced-motion:reduce){#ich-av{transition:none}}
+/* Karten: Kartenkopf statt Satz, Grafik zuerst, Icons und Kaimy-Posen */
+.ic{width:1.05em;height:1.05em;vertical-align:-.15em;fill:currentColor;shape-rendering:crispEdges;flex:none}
+.pose{width:32px;height:32px;image-rendering:pixelated;flex:none}
+.ua .ua-kopf{display:flex;align-items:center;gap:.5rem;flex-wrap:nowrap}
+.ua-kopf .ua-titel{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+/* Lange Kartentitel: Buchstabe, Figur und Stern behalten ihre Größe, nur der Titel bricht an Wortgrenzen um und wird am Handy etwas kleiner */
+.ua .ua-kopf>:not(.ua-titel){flex:none}
+@media (max-width:480px){.ua .ua-kopf{font-size:1.1rem;gap:.4rem}}
+.ua-kopf .ua-symbol .pose,.ua-kopf .ua-symbol .ic{width:32px;height:32px}
+.ua-marken{display:inline-flex;align-items:center;gap:.35rem;color:var(--p-schiefer)}
+.ua-marken .ic{width:1.2rem;height:1.2rem}
+.ua-marken .pose{width:28px;height:28px}
+.ua-zusatz{border-style:dashed}
+.ua-grafik{margin:.4rem 0 .8rem;text-align:center}
+.ua-grafik svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.ua-grafik table.wt{display:inline-block}
+.ua-legende{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.4rem 0 0}
+.ua-legende .pose{width:22px;height:22px}
+.ua-hinweis{margin:.7rem 0 0;padding:.45rem .7rem;border-left:4px solid var(--p-kontur);background:var(--soft);border-radius:0 8px 8px 0}
+.mit-pose{display:flex;gap:.6rem;align-items:flex-start}
+.mit-pose>div{flex:1 1 auto;min-width:0}
+.mit-pose>.pose{margin-top:.1rem}
+.btn .ic{margin-right:.25rem}
+table.wt.rw td{text-align:left} /* Rechenweg-Tabelle: Schritt · Rechnung · Ergebnis */
+.weg ol>li{margin:.35rem 0}
+.weg .schritt{display:block;margin:.15rem 0}
+/* Lösung: volle Breite für den Rechenweg, Pose klein rechts oben (Handy) */
+.mit-pose.loesung{display:block}
+.mit-pose.loesung>.pose{float:right;margin:0 0 .3rem .5rem}
+table.wt.rw{display:table;width:100%;font-size:.9rem}
+table.wt.rw td,table.wt.rw th{padding:.25rem .4rem}
+.weg .m{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:600px){.weg ol{padding-left:1rem}table.wt.rw{font-size:.82rem}}
+.ua-loesung>.info{padding:.65rem .9rem;border-radius:10px;margin:.8rem 0 0}
+.ua-k{padding:0 .55rem;border-radius:999px;white-space:nowrap;flex:none}
+/* Gezeichnete Icons (16×16) nur in ganzzahligen Stufen: 16 px in Text und Knöpfen, 32 px als Kartensymbol und Pflicht-Marke */
+img.ic{width:16px;height:16px;image-rendering:pixelated;vertical-align:-.15em}
+.ua-kopf .ua-symbol img.ic,.ua-marken img.ic{width:32px;height:32px}
+/* Themenkarten im Glas ebenfalls durchscheinend statt weiß */
+section.alle .mod{background:rgba(255,255,255,.07);background:color-mix(in srgb,var(--p-weiss) 7%,transparent);border-color:rgba(255,255,255,.16);border-color:color-mix(in srgb,var(--p-weiss) 16%,transparent);box-shadow:none;color:var(--p-nebel)}
+section.alle .mod:hover{background:color-mix(in srgb,var(--p-weiss) 12%,transparent)}
+section.alle .mod h3{color:var(--p-weiss)}
+section.alle .mod .kurz,section.alle .mod .mod-foot,section.alle .mod .bereich{color:var(--p-silber)}
+section.alle .mod .empf{color:var(--tm1,var(--p-gelb1))}
+/* Bühne = Seitenkopf aller Unterseiten: gleicher Stil wie die Tageskarte (.tagesmodul), oben die Pfadzeile */
+.tagesmodul.buehne{margin:.4rem 0 1rem}
+.buehne h1{margin:.3rem 0 .2rem;font-size:1.6rem;line-height:1.15;text-shadow:none;color:var(--p-schwarz)}
+.buehne .tm-kicker a{color:inherit;text-decoration:none;border-bottom:2px solid currentColor}
+.buehne .tm-kicker a:hover{opacity:.7}
+.buehne .tm-gruppe{margin:0 0 .4rem}
+.buehne-status{display:inline-block;margin:.45rem 0 0}
+.buehne-tipp{margin:.4rem 0 0;font-size:.9rem;color:var(--p-nacht2)}
+.buehne-tipp a{color:inherit;font-weight:600}
+.buehne .tabs{margin:.9rem 0 0;padding:0;flex-wrap:wrap;overflow:visible}
+.buehne .tabs{gap:.3rem}
+.buehne .tabs a{font-size:.9rem;background:rgba(255,255,255,.55);background:color-mix(in srgb,var(--p-weiss) 55%,transparent);border:2px solid var(--p-kontur);color:var(--p-schwarz);padding:.4rem .85rem}
+.buehne .tabs a:hover{background:var(--p-weiss)}
+.buehne .tabs a.aktiv{background:var(--p-kontur);color:var(--p-weiss);font-weight:600}
+.buehne .vorl-hinweis{margin:.5rem 0 0}
+/* Glas-Flächen der Unterseiten */
+.seite-glas,.zuletzt{padding:1rem 1.1rem;margin:0 0 1rem}
+.glas h2,.glas h3{color:var(--p-weiss);text-shadow:none;margin-top:0}
+.glas p{color:var(--p-nebel)}
+.glas .small,.speicherort{color:var(--p-silber)}
+.glas a:not(.btn){color:var(--tm1,var(--p-gelb1))}
+.glas code{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--p-nebel)}
+.weiter-leiste.glas{display:flex;flex-wrap:wrap;gap:.5rem;padding:.7rem .8rem;margin:1rem 0}
+.speicherort{padding:0 .2rem}
+.ua-kopfkarte{padding:1rem 1.1rem;margin:0 0 1rem}
+.ua-kopfkarte .ua-schritt{border-color:rgba(255,255,255,.35);color:var(--p-nebel)}
+.ua-kopfkarte .ua-schritt.jetzt{background:var(--tm2,var(--p-gelb2));border-color:var(--tm2,var(--p-gelb2));color:var(--p-schwarz)}
+.ua-kopfkarte .ua-hinweis{background:rgba(255,255,255,.08);border-left-color:var(--tm1,var(--p-gelb1));color:var(--p-nebel)}
+.ua-kopfkarte .ua-legende{color:var(--p-nebel)}
+.av-wrap{color:var(--p-nebel)}
+.glas .btn.ghost{color:var(--p-nebel);border-color:rgba(255,255,255,.35);border-color:color-mix(in srgb,var(--p-weiss) 35%,transparent)}
+.glas .btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+/* Dunkle Lernflächen als Standard: Inhaltskarten werden Glas; „Heller Modus“ (body.hell) stellt Weiß wieder her.
+   Die Variablen werden auf der Karte neu gesetzt, damit alle Bausteine darin (Merke, Achtung, Tabellen, Hilfen) mitziehen. */
+body:not(.hell) main .card:not(.mod){--card:transparent;--ink:var(--p-nebel);--muted:var(--p-silber);--line:rgba(255,255,255,.16);--soft:rgba(255,255,255,.08);
+  --info-bg:rgba(68,128,203,.22);--warn-bg:rgba(232,176,71,.16);--warn:var(--p-gelb1);
+  background:rgba(19,16,31,.62);background:color-mix(in srgb,var(--p-schwarz) 58%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:2px solid rgba(255,255,255,.16);border-radius:14px;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+body:not(.hell) main .card:not(.mod) :is(h1,h2,h3,h4,b,strong,th){color:var(--p-weiss)}
+body:not(.hell) main .card:not(.mod) a:not(.btn){color:var(--tm1,var(--p-gelb1))}
+body:not(.hell) main .card .opt,body:not(.hell) main .card .erg-liste li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:var(--p-nebel)}
+body:not(.hell) main .card .opt:hover{border-color:var(--tm1,var(--p-gelb1))}
+body:not(.hell) main .card .opt.sel{border-color:var(--tm1,var(--p-gelb1));background:rgba(255,255,255,.14)}
+/* Interaktion sofort erkennbar: Eingabefelder dunkel mit Rand in der Signalfarbe des Derivats,
+   Knöpfe wie Hilfe und Lösung als Glas statt Weiß; Rückmeldungen (richtig/falsch) als getönte Flächen mit hellem Text */
+body:not(.hell) main .card{--ok:var(--p-gruen1);--ok-bg:rgba(146,203,100,.2);--bad:var(--p-rot1);--bad-bg:rgba(214,97,92,.24)}
+body:not(.hell) main :is(.card,.glas) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select){background-color:var(--feld-bg,rgba(255,255,255,.07));color:var(--p-weiss);border:2px solid var(--feld-rand,var(--tm1,var(--p-gelb1)));border-radius:10px;caret-color:var(--tm1,var(--p-gelb1))}
+body:not(.hell) main :is(.card,.glas) :is(input,textarea)::placeholder{color:var(--p-silber);opacity:1}
+body:not(.hell) main :is(.card,.glas) :is(input,textarea,select):focus{outline:none;border-color:var(--feld-rand,var(--tm1,var(--p-gelb1)));box-shadow:0 0 0 3px color-mix(in srgb,var(--tm1,var(--p-gelb1)) 40%,transparent)}
+body:not(.hell) main .card .feld input:disabled{background-color:var(--feld-bg,rgba(255,255,255,.03));border-color:var(--feld-rand,rgba(255,255,255,.25));color:var(--p-nebel)}
+body:not(.hell) main .card .feld input:is(.teil-ok,.teil-falsch){border-width:3px}
+/* Kästen klar statt matschig: neutrale, leicht helle Glasfläche + kräftige Leiste links in der Bedeutungsfarbe;
+   nur Leiste und Überschrift tragen Farbe, der Text bleibt hell. Gilt für Rückmeldung, Hilfe, Hinweis, Merke und Achtung. */
+body:not(.hell) main .card :is(.ok,.bad,.warn,.hilfe,.info,.merke,.achtung){--leiste:var(--p-silber);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:6px solid var(--leiste);border-radius:10px;color:var(--p-nebel)}
+body:not(.hell) main .card .ok{--leiste:var(--p-gruen1)}
+body:not(.hell) main .card .bad{--leiste:var(--p-rot1)}
+body:not(.hell) main .card :is(.warn,.achtung){--leiste:var(--p-gelb2)}
+body:not(.hell) main .card .hilfe{--leiste:var(--tm1,var(--p-gelb1))}
+body:not(.hell) main .card :is(.info,.merke){--leiste:var(--p-blau1)}
+body:not(.hell) main .card :is(.ok,.bad,.warn,.hilfe,.info,.merke,.achtung)>div>b:first-child,body:not(.hell) main .card :is(.ok,.bad,.warn,.hilfe,.info,.merke,.achtung)>b:first-child,body:not(.hell) main .card :is(.ok,.bad)>p:first-child>b:first-child{color:var(--leiste)}
+body:not(.hell) main .card summary{color:var(--tm1,var(--p-gelb1));font-weight:600}
+body:not(.hell) main :is(.card,.glas) .btn:not(.primary){background:rgba(255,255,255,.08);color:var(--p-nebel);border-color:rgba(255,255,255,.35);box-shadow:0 3px 0 rgba(0,0,0,.45)}
+body:not(.hell) main :is(.card,.glas) .btn:not(.primary):hover{background:rgba(255,255,255,.16);border-color:var(--tm1,var(--p-gelb1))}
+body:not(.hell) main .card .tibox code,body:not(.hell) main .card .ti-schritte code{background:rgba(255,255,255,.12);color:var(--p-nebel)}
+/* Diagramme im dunklen Look: Zeichnungen aus kern/diagramm_bauen.py (erkennbar am Attribut font-family)
+   werden umgekehrt eingefärbt – weißer Grund wird dunkel, dunkle Linien und Schrift werden hell, Farbtöne bleiben (hue-rotate).
+   Hell-Modus, Schalter „Grafiken hell“ und Druck bleiben unverändert. Bilder (img) bleiben auf hellem Papier. */
+/* Auch Skizzen der Aufgabenkarten ohne font-family (z. B. Karton-Netz, Fläche unter dem Graphen) – sonst stand schwarze Schrift
+   auf dunklem Grund. */
+body:not(.hell):not(.grafik-hell) main :is(svg[font-family],.ua-grafik svg):not(.plot){filter:invert(.88) hue-rotate(180deg)}
+@media print{body:not(.hell):not(.grafik-hell) main :is(svg[font-family],.ua-grafik svg):not(.plot){filter:none}}
+/* Funktionsgraphen im dunklen Look: dunkler Grund, helle Achsen, Zahlen und Gitter, Kurven in hellen
+   Palettentönen; gilt für alle Module, weil PM.plot seine Farben aus diesen Variablen nimmt. Schalter „Grafiken hell“ (settings.grafikHell,
+   Klasse grafik-hell) und Heller Modus lassen sie auf weißem Papier; gedruckt wird immer hell. */
+@media screen{body:not(.hell):not(.grafik-hell) .plot{--plot-papier:var(--p-nacht2);--plot-tinte:var(--p-nebel);--plot-punkt:var(--p-weiss);
+  --f:var(--p-blau1);--f1:var(--p-gelb2);--f2:var(--p-lila1);--tan:var(--p-gruen1);border-color:rgba(255,255,255,.18)}
+body:not(.hell):not(.grafik-hell) .plot .gl{stroke:rgba(255,255,255,.13)}
+body:not(.hell):not(.grafik-hell) .plot :is(.ax){stroke:var(--p-nebel)}
+body:not(.hell):not(.grafik-hell) .plot .axp{fill:var(--p-nebel)}
+body:not(.hell):not(.grafik-hell) .plot .tk{fill:var(--p-nebel)}
+body:not(.hell):not(.grafik-hell) .plot .pl{stroke:var(--p-nacht2)}}
+body:not(.hell) main .card .ua-grafik:has(img){background:var(--p-weiss);border-radius:10px;padding:.5rem;color:var(--p-nacht2)}
+body:not(.hell) main .card .ua-grafik:has(img) :is(th,b,strong){color:var(--p-nacht2)}
+/* Sprechblase im Glas-Look, im hellen Modus weiß */
+body:not(.hell) #figur .bubble{background:rgba(19,16,31,.82);background:color-mix(in srgb,var(--p-schwarz) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.22);color:var(--p-nebel)}
+body:not(.hell) #figur .bubble :is(b,strong){color:var(--p-weiss)}
+
+/* ---------- EyeCandy: Booster, Kaimy-Bewegung, Übergänge ----------
+   Alle Bewegungen nur bei prefers-reduced-motion:no-preference; sonst steht alles still (der Booster entfällt in core.js). */
+.modal-box.booster-box{background:none;border:0;box-shadow:none;max-width:360px;padding:0;overflow:visible;max-height:none}
+.booster{position:relative;display:flex;flex-direction:column;align-items:center;color:var(--p-weiss);min-height:min(560px,92vh)}
+.bo-buehne{position:relative;width:300px;height:380px;perspective:900px}
+.bo-strahlen{position:absolute;left:50%;top:44%;width:340px;height:340px;transform:translate(-50%,-50%);pointer-events:none;image-rendering:pixelated}
+/* Karte: liegt im Booster, steigt heraus, dreht sich */
+.bo-karte{position:absolute;left:50%;top:54px;width:176px;height:246px;margin-left:-88px;transform-style:preserve-3d;transform:translateY(40px) scale(.92);opacity:0}
+.bo-rueck,.bo-vorne{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 30px rgba(19,16,31,.5)}
+.bo-vorne{transform:rotateY(180deg)}
+.bo-titel b{color:var(--p-gelb1)}
+/* Booster: Lasche oben + Körper, Folie im Derivat, Kaimy drauf */
+.bo-pack{position:absolute;left:50%;top:22px;width:210px;height:320px;margin-left:-105px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;filter:drop-shadow(0 14px 24px rgba(19,16,31,.55));-webkit-tap-highlight-color:transparent}
+.bo-pack:focus-visible{outline:none}  /* kein goldener Ring: sah wie ein Shiny-Hinweis aus; Fokus bleibt über die Pack-Helligkeit sichtbar */
+.bo-lasche,.bo-koerper{position:absolute;left:0;right:0;background:linear-gradient(115deg,var(--tm2,var(--p-lila3)),var(--tm1,var(--p-lila2)) 38%,var(--accent,var(--p-lila4)) 70%,var(--p-schwarz));overflow:hidden}
+.bo-lasche{top:0;height:44px;border-bottom:2px dashed rgba(255,255,255,.55)}
+.bo-koerper{top:44px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font-family:var(--mono);font-weight:700}
+.bo-koerper::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 14px);pointer-events:none}
+.bo-lasche::after,.bo-koerper::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);pointer-events:none}
+.bo-koerper img{width:128px;height:128px;image-rendering:pixelated;position:relative}
+.bo-titel{font-size:1.5rem;letter-spacing:.02em;text-shadow:2px 2px 0 var(--p-kontur);position:relative}
+.bo-ed,.bo-inhalt{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;background:rgba(19,16,31,.55);padding:.15rem .5rem;border-radius:4px;position:relative}
+.bo-av{position:absolute;left:-30px;bottom:-4px;width:72px;height:72px;image-rendering:pixelated}
+#modal:has(.booster-box){background:rgba(19,16,31,.86);background:color-mix(in srgb,var(--p-schwarz) 86%,transparent)}
+.bo-hinweis{font-family:var(--mono);font-size:.85rem;letter-spacing:.06em;margin:.2rem 0 0;min-height:1.3em;color:var(--p-nebel)}
+.bo-info{background:#fff;color:var(--ink);border:3px solid var(--p-kontur);border-radius:16px;padding:.8rem 1rem;width:100%;margin-top:.4rem;visibility:hidden;opacity:0}
+.bo-info h3{margin:.2rem 0}
+.bo-skip{position:absolute;right:0;top:-6px;background:rgba(19,16,31,.6);color:var(--p-nebel);border:1px solid rgba(255,255,255,.3);border-radius:8px;font:inherit;font-size:.8rem;padding:.25rem .6rem;cursor:pointer}
+/* Phasen: rein → reissen → ziehen → drehen → fertig */
+.booster[data-phase="ziehen"] .bo-karte,.booster[data-phase="drehen"] .bo-karte,.booster[data-phase="fertig"] .bo-karte{opacity:1;transform:translateY(-14px)}
+.booster[data-phase="drehen"] .bo-karte,.booster[data-phase="fertig"] .bo-karte{transform:translateY(-14px) rotateY(180deg)}
+.booster[data-phase="reissen"] .bo-lasche,.booster[data-phase="ziehen"] .bo-lasche,.booster[data-phase="drehen"] .bo-lasche,.booster[data-phase="fertig"] .bo-lasche{transform:translate(70px,-90px) rotate(28deg);opacity:0}
+.booster[data-phase="ziehen"] .bo-pack,.booster[data-phase="drehen"] .bo-pack,.booster[data-phase="fertig"] .bo-pack{transform:translateY(150px);opacity:0;pointer-events:none}
+.booster[data-phase="fertig"] .bo-info{visibility:visible;opacity:1}
+.booster[data-phase="fertig"] .bo-skip{display:none}
+.booster[data-phase="fertig"] .bo-buehne{height:300px}
+@media (prefers-reduced-motion:no-preference){
+  .bo-pack{transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .6s .15s}
+  .booster[data-phase="rein"] .bo-pack{animation:bo-fall .55s cubic-bezier(.2,.9,.3,1.2) both,bo-schweben 2.6s .55s ease-in-out infinite}
+  .booster[data-phase="reissen"] .bo-pack{animation:bo-ruetteln .4s linear}
+  .bo-lasche{transition:transform .45s cubic-bezier(.3,.6,.4,1),opacity .45s .1s}
+  .bo-lasche::after,.bo-koerper::after{animation:bo-folie 2.8s 1s ease-in-out infinite}
+  .bo-karte{transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .3s}
+  .booster[data-phase="drehen"] .bo-karte,.booster[data-phase="fertig"] .bo-karte{transition:transform .75s cubic-bezier(.4,1.6,.5,1)}
+  .bo-buehne{transition:height .4s ease}
+  .bo-info{transition:opacity .35s .1s}
+  .booster[data-phase="fertig"] .bo-vorne.shiny .k-bild::after{content:"✦  ✧  ✦";position:absolute;top:8px;left:0;right:0;text-align:center;color:var(--p-gelb2);font-size:1.2rem;animation:glitzer 1.2s infinite alternate}
+  .bo-av:not([hidden]){animation:av-jubel .9s cubic-bezier(.3,1.4,.5,1) both,av-huepf .5s .9s ease-in-out 3 alternate}
+  .bo-hinweis{animation:bo-blink 1.6s ease-in-out infinite}
+  /* Kaimy in der Ecke */
+  #figur .avatar.anim-freut img{animation:pm-huepf .55s ease-out 2}
+  #figur .avatar.anim-denkt img{animation:pm-wiegen 1.4s ease-in-out}
+  #figur .avatar.anim-staunt img{animation:pm-ruck .4s ease-out}
+  #figur .avatar.anim-winkt{animation:pm-rein .5s cubic-bezier(.2,.9,.3,1.3)}
+  #figur .avatar.anim-denkt::after{content:"";position:absolute;top:4px;left:6px;width:4px;height:4px;background:var(--p-weiss);box-shadow:6px -4px 0 var(--p-weiss),12px -9px 0 1px var(--p-weiss);animation:pm-punkte 1.4s steps(3) both}
+  #figur .avatar{position:relative}
+  .marke img{animation:pm-rein .6s .2s cubic-bezier(.2,.9,.3,1.3) both}
+  /* Posen in Rückmeldungen */
+  .ok.mit-pose .pose-freut{animation:pm-huepf .5s ease-out 2}
+  .hilfe.mit-pose:last-child .pose-denkt{animation:pm-wiegen 1.2s ease-in-out}
+  .loesung.mit-pose .pose-zeigt{animation:pm-ruck .4s ease-out}
+  .mit-pose{animation:pm-auf .28s ease-out}
+  .hilfe.mit-pose:not(:last-child){animation:none}
+  .bad{animation:pm-wackeln .35s ease-in-out}
+  /* Avatar der Lernenden: hüpft beim Auftritt */
+  #ich-av.zeigen canvas{animation:av-huepf .45s .45s ease-in-out 4 alternate}
+  /* Übergänge zwischen Ansichten und Dialogen */
+  #pm-main.rein>*{animation:pm-auf .32s ease-out both}
+  #pm-main.rein>*:nth-child(2){animation-delay:.05s}#pm-main.rein>*:nth-child(3){animation-delay:.1s}#pm-main.rein>*:nth-child(n+4){animation-delay:.14s}
+  .modal-box:not(.booster-box){animation:pm-dialog .24s cubic-bezier(.2,.9,.3,1.2)}
+}
+@keyframes bo-fall{from{transform:translateY(-120vh) rotate(-8deg)}to{transform:none}}
+@keyframes bo-schweben{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+@keyframes bo-ruetteln{0%,100%{transform:none}20%{transform:translateX(-5px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes bo-folie{0%{left:-60%}55%,100%{left:130%}}
+@keyframes bo-blink{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes av-jubel{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
+@keyframes av-huepf{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes pm-huepf{0%,100%{transform:scaleX(var(--sx,1)) translateY(0)}35%{transform:scaleX(var(--sx,1)) translateY(-9px)}70%{transform:scaleX(var(--sx,1)) translateY(0) scaleY(.92)}}
+@keyframes pm-wiegen{0%,100%{transform:scaleX(var(--sx,1)) rotate(0)}25%{transform:scaleX(var(--sx,1)) rotate(-6deg)}75%{transform:scaleX(var(--sx,1)) rotate(6deg)}}
+@keyframes pm-ruck{0%{transform:scaleX(var(--sx,1)) scale(1)}40%{transform:scaleX(var(--sx,1)) scale(1.15)}100%{transform:scaleX(var(--sx,1)) scale(1)}}
+@keyframes pm-rein{from{transform:translateY(30px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes pm-punkte{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(-20px -20px -20px -20px)}}
+@keyframes pm-auf{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pm-dialog{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes pm-wackeln{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* Animationen in der App ausgeschaltet: wirkt wie „Bewegung reduzieren“ */
+body.ohne-anim *,body.ohne-anim *::before,body.ohne-anim *::after{animation:none!important;transition:none!important}
+#figur .avatar img{--sx:-1} /* Figur in der Ecke ist gespiegelt; die Animationen behalten das bei */
+/* Übungsrunde: nicht geschaffte Aufgaben als eigener Punkt, Stand „x von 5 nötigen geschafft“ */
+.dot.verpasst{background:var(--p-rot1);border-color:var(--p-rot3)}
+.rstand{font-size:.88rem;color:var(--muted);margin-left:auto}
+/* Knopf-Anordnung: Lernhilfen links unten, Hauptaktion rechts unten – auch nach dem Umbruch am Handy */
+/* Raster statt Umbruch: links die Hilfen bzw. Nebenwege (brechen nur in ihrer Spalte um),
+   rechts genau die Hauptaktion, immer auf Höhe der untersten Zeile. Gilt für Aufgabenkästen und Weiter-Leisten. */
+.kn-leiste{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.5rem;margin:1rem 0 0}
+.weiter-leiste.kn-leiste{display:grid;margin:1rem 0}
+.kn-hilfen,.kn-haupt{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end}
+.kn-haupt{grid-column:2;justify-content:flex-end}
+.kn-leiste .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.btn .kurz{display:none}
+@media (max-width:600px){
+  .kn-leiste .btn{padding:.45rem .7rem}
+  .btn .lang{display:none}.btn .kurz{display:inline}
+}
+/* Bühne beim Üben einklappen: Streifen nur, solange eine Runde läuft */
+.buehne-streifen{display:none}
+.buehne.klappbar .buehne-streifen{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;width:100%;min-height:40px;margin:0;padding:0;background:none;border:0;font:inherit;color:var(--p-schwarz);cursor:pointer;text-align:left}
+.buehne-streifen .bs-titel{display:none;flex:1 1 auto;font-weight:700;line-height:1.2}
+.buehne-streifen .bs-menu{flex:0 0 auto;padding:.35rem .75rem;border:2px solid var(--p-kontur);border-radius:10px;background:rgba(255,255,255,.55);background:color-mix(in srgb,var(--p-weiss) 55%,transparent);font:700 .85rem var(--mono)}
+.buehne.klappbar:not(.zu) .buehne-streifen{margin:-.4rem 0 .2rem}
+.buehne.zu{padding:.35rem .6rem .35rem 1rem;margin-bottom:.6rem}
+.buehne.zu .buehne-inhalt{display:none}
+.buehne.zu .bs-titel{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .buehne.zu{animation:buehne-zu .22s ease-out}
+  .buehne.klappbar:not(.zu) .buehne-inhalt{animation:buehne-auf .22s ease-out}
+}
+@keyframes buehne-zu{from{opacity:.4;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes buehne-auf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Heller Modus auch für Glasflächen in main.
+   Kopf, Bühne, Menüleiste und Tageskarte bleiben wie sie sind; Kacheln, „Alle Themen“, Seitenflächen und Weiter-Leisten werden weiß. */
+body.hell main :is(.glas,.kachel){background:rgba(255,255,255,.94);background:color-mix(in srgb,var(--p-weiss) 94%,transparent);border-color:var(--p-kontur);color:var(--ink)}
+body.hell main :is(.glas,.kachel) :is(h2,h3,b,strong,p,.zahl),body.hell .alle-kopf h2,body.hell section.alle .gruppe h2,body.hell .av-wrap{color:var(--ink)}
+body.hell main :is(.glas,.kachel) :is(small,.small,.mini,.speicherort),body.hell .alle-kopf .anz{color:var(--muted)}
+body.hell main .glas a:not(.btn):not(.mod):not(.kachel){color:var(--ink);text-decoration:underline}
+body.hell main .glas code{background:var(--soft);border-color:var(--line);color:var(--ink)}
+body.hell main .glas .btn.ghost{color:var(--ink);border-color:var(--p-kontur)}
+body.hell section.alle .chip{border-color:var(--line);color:var(--ink)}
+body.hell section.alle .gruppe{border-top-color:var(--line)}
+body.hell details.gruppe>summary:before{color:var(--ink)}
+body.hell .kap-stand:not(.fertig){border-color:var(--line);color:var(--ink)}
+body.hell section.alle .mod{background:#fff;border-color:var(--line);color:var(--ink)}
+body.hell section.alle .mod h3{color:var(--ink)}
+body.hell section.alle .mod :is(.kurz,.mod-foot,.bereich){color:var(--muted)}
+body.hell section.alle .mod .empf{color:var(--ink)}
+body.hell .ua-kopfkarte .ua-schritt:not(.jetzt){border-color:var(--line);color:var(--ink)}
+body.hell .ua-kopfkarte :is(.ua-hinweis,.ua-legende){background:var(--soft);color:var(--ink)}
+
+/* ---------- Aufgabenvariation: Kontext-Kopf, Eingabeart „ordnen“ (O) und „schreiben“ (W) ---------- */
+details.kontext{margin:0 0 .8rem;border:1px solid var(--line);border-left:6px solid var(--tm1,var(--p-gelb1));border-radius:10px;padding:.45rem .8rem;background:var(--soft)}
+details.kontext>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+details.kontext>summary::-webkit-details-marker{display:none}
+details.kontext>summary:before{content:"▸";font-family:var(--mono)}details.kontext[open]>summary:before{content:"▾"}
+.kontext-marke{font:700 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.kontext-text>p:first-child{margin-top:.2rem}
+.kontext-text table{border-collapse:collapse;font-size:.9em;margin:.4rem 0;max-width:100%;display:block;overflow-x:auto}
+.kontext-text th,.kontext-text td{border:1px solid var(--line);padding:.2rem .5rem;text-align:left}
+.ordnen{margin:.8rem 0 0}
+.ord-titel{font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin:.7rem 0 .3rem;opacity:.8}
+.ord-ziel{min-height:48px;margin:0;padding:.4rem .4rem .4rem 2.2rem;border:2px dashed var(--p-silber);border-radius:12px;display:grid;gap:.35rem}
+.ord-ziel li{padding-left:.2rem}
+.ord-pool{display:grid;gap:.35rem}
+.ord-z{font:inherit;text-align:left;width:100%;min-height:44px;background:#fff;border:2px solid var(--p-silber);border-radius:10px;padding:.45rem .7rem;cursor:pointer;color:inherit;touch-action:manipulation}
+.ordnen.code .ord-z{font-family:var(--mono);font-size:.9em;white-space:pre;tab-size:4;overflow-x:auto}
+.ord-z:hover{border-color:var(--p-schiefer)}
+.ord-z.richtig{border-color:var(--ok);background:var(--ok-bg)}
+.ord-z.falsch{border-color:var(--bad);background:var(--bad-bg)}
+.ord-z.uebrig{opacity:.55;text-decoration:line-through}
+textarea.schreib{width:100%;box-sizing:border-box;font:.92em/1.45 var(--mono);tab-size:4;white-space:pre;overflow-x:auto;border:2px solid var(--p-silber);border-radius:10px;padding:.6rem .7rem;margin:.8rem 0 0;background:#fff;color:inherit;resize:vertical}
+textarea.schreib[readonly]{opacity:.85}
+.raster{margin:.6rem 0 0}
+.raster-z{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--line);min-height:44px;cursor:pointer}
+.raster-z input{width:22px;height:22px;flex:0 0 auto;margin:.1rem 0 0}
+.raster-z .rp{margin-left:auto;font:700 .85rem var(--mono);white-space:nowrap}
+.raster-summe{margin:.6rem 0 0}
+pre.code{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font-family:var(--mono)}
+body:not(.hell) main .card details.kontext{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);border-left-color:var(--tm1,var(--p-gelb1));color:var(--p-nebel)}
+body:not(.hell) main .card .ord-z,body:not(.hell) main .card textarea.schreib{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:var(--p-nebel)}
+body:not(.hell) main .card .ord-z.richtig{border-color:var(--ok);background:var(--ok-bg)}
+body:not(.hell) main .card .ord-z.falsch{border-color:var(--bad);background:var(--bad-bg)}
+body:not(.hell) main .card .ord-ziel{border-color:rgba(255,255,255,.3)}
+/* Code kopieren: Knopf oben rechts, ohne Hover sichtbar, Tippfläche 44 px; im Druck aus */
+.code-kopier{position:relative}
+.code-kopier>pre{padding-top:3.2rem}
+.code-kopier>.kopier-knopf{position:absolute;top:.4rem;right:.4rem;min-height:44px;padding:.3rem .8rem;font-size:.85rem;z-index:1}
+@media print{.kopier-knopf{display:none!important}.code-kopier>pre{padding-top:inherit}}
+/* Materialkasten: Grafiken passen in die Breite; antippen öffnet sie groß */
+details.material .kontext-text svg,details.material .kontext-text img{max-width:100%;height:auto;cursor:zoom-in}
+.material-gross svg,.material-gross img{width:100%;height:auto;max-height:80vh}
+
+/* Farbenblind: richtig Blau statt Grün, falsch Orange statt Rot
+   (Palettentöne, für Rot-Grün-Schwäche gut unterscheidbar) und zusätzlich ✓/✗, damit die Farbe nie allein trägt. */
+body.farbenblind{--ok:var(--p-blau2);--ok-bg:color-mix(in srgb,var(--p-blau0) 22%,white);--bad:var(--p-orange);--bad-bg:color-mix(in srgb,var(--p-gelb2) 30%,white)}
+body.farbenblind .ok{color:var(--p-blau4)}body.farbenblind .bad{color:var(--p-rost)}
+body.farbenblind:not(.hell) main .card{--ok:var(--p-blau1);--ok-bg:rgba(19,178,242,.2);--bad:var(--p-orange);--bad-bg:rgba(229,112,40,.26)}
+body.farbenblind:not(.hell) main .card .ok{--leiste:var(--p-blau1);color:var(--p-nebel)}
+body.farbenblind:not(.hell) main .card .bad{--leiste:var(--p-orange);color:var(--p-nebel)}
+body.farbenblind .feld input:is(.teil-ok,.teil-falsch){padding-right:2rem;background-repeat:no-repeat;background-position:right .5rem center;background-size:1.05rem}
+body.farbenblind .feld input.teil-ok{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%230e82ce' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body.farbenblind .feld input.teil-falsch{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9' fill='none' stroke='%23e57028' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* Prüfsymbol rechts in derselben Zeile, wenn dort Platz ist; nur ein Text, der ohnehin die volle Breite braucht, schiebt es
+   in eine eigene Zeile. Der Text wird dabei nie schmaler umbrochen als ohne Symbol. */
+body.farbenblind :is(.opt,.ord-z):is(.richtig,.teil-ok,.falsch){display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:.6rem}
+body.farbenblind :is(.opt,.ord-z):is(.richtig,.teil-ok,.falsch)>.opt-t{flex:0 1 auto;min-width:0}
+body.farbenblind :is(.opt,.ord-z):is(.richtig,.teil-ok)::after{content:"✓";font-weight:700;color:var(--ok);margin-left:auto;flex:none;align-self:center;line-height:1}
+body.farbenblind :is(.opt,.ord-z).falsch::after{content:"✗";font-weight:700;color:var(--bad);margin-left:auto;flex:none;align-self:center;line-height:1}
+
+/* Leerzustand ohne Module */
+.leer{display:grid;justify-items:center;gap:.75rem;padding:1.5rem 1rem;text-align:center}
+.leer img{image-rendering:pixelated}
+.leer-bahn{width:min(100%,320px)}
+.leer h2{margin:0}

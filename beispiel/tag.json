@@ -1,0 +1,28 @@
+{
+ "datum": "2027-01-11",
+ "titel": "Beispieltag",
+ "url": "https://schule.example/lehrerapp/",
+ "hinweis": "Beispiel: eine Stunde mit drei Phasen. Alles hier ist erfunden.",
+ "bloecke": [
+  {
+   "u": "U1", "start": "08:00", "ende": "09:30", "klasse": "11a", "fach": "Mathematik", "raum": "101",
+   "thema": "Zählstrategien: Produktregel", "derivat": "terminal", "pdf": false,
+   "app": "https://schule.example/11a-mathe/",
+   "phasen": [
+    {"t": "Einstieg: Wie viele Codes?", "min": 15, "pose": "winkt",
+     "ich": ["QR-Code der LernApp zeigen.", "Impuls: Wie viele vierstellige Codes gibt es?"],
+     "sus": "Schätzt zuerst allein, dann zu zweit: Wie viele vierstellige Ziffern-Codes gibt es?",
+     "hilfen": ["Wie viele Möglichkeiten gibt es für die erste Stelle?"],
+     "loesung": "10 · 10 · 10 · 10 = 10 000 Codes."},
+    {"t": "Arbeitsphase", "min": 50, "pose": "denkt",
+     "ich": ["Durch die Reihen gehen, Hilfen nur auf Nachfrage."],
+     "sus": "LernApp › Üben: mindestens fünf Aufgaben.",
+     "loesung": "Lösungen stehen in der LernApp."},
+    {"t": "Besprechung", "min": 25, "pose": "zeigt",
+     "ich": ["Zwei Lösungswege vorstellen lassen."],
+     "sus": "Stellt euren Lösungsweg vor.",
+     "loesung": "Produktregel: Anzahlen der Stufen multiplizieren."}
+   ]
+  }
+ ]
+}

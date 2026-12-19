@@ -1,0 +1,29 @@
+{
+ "art": "schueler",
+ "kopf": "Klasse 11a · U3 · Mathematik · Zählstrategien",
+ "seiten": [
+  {
+   "badge": "Karten<br>A–E",
+   "titel": "Prüfstand: Wie viele Möglichkeiten?",
+   "unter": "Gruppenpuzzle – jede Gruppe bearbeitet eine Karte (am iPad oder ausgedruckt); Ergebnis als eine Folie an die Lehrkraft.",
+   "html": "<div class='karte'><span class='k'>A</span><h2>Konfigurator</h2><p>Ein Schaltschrank wird bestellt. Zur Wahl stehen <b>3 Gehäuse</b>, <b>4 Netzteile</b> und <b>2 Lüfter</b>.</p><p><b>Wie viele verschiedene Varianten gibt es?</b></p><p><b>1.</b> Löst die Aufgabe erst mit <b>kleinen Zahlen</b>: alles auflisten oder ein Baumdiagramm zeichnen.<br><b>2.</b> Findet eine <b>Rechenregel</b>, die ohne Auflisten funktioniert, und haltet sie auf <b>einer Folie</b> fest.<br><b>3.</b> Prüft: Spielt die Reihenfolge eine Rolle? Darf sich etwas wiederholen?</p></div>\n<div class='karte'><span class='k'>B</span><h2>Prüfablauf</h2><p>Eine Prüfung besteht aus <b>5 Prüfschritten</b>, die in beliebiger Reihenfolge erledigt werden können.</p><p><b>Wie viele verschiedene Abläufe gibt es?</b></p><p><b>1.</b> Löst die Aufgabe erst mit <b>kleinen Zahlen</b>: alles auflisten oder ein Baumdiagramm zeichnen.<br><b>2.</b> Findet eine <b>Rechenregel</b>, die ohne Auflisten funktioniert, und haltet sie auf <b>einer Folie</b> fest.<br><b>3.</b> Prüft: Spielt die Reihenfolge eine Rolle? Darf sich etwas wiederholen?</p></div>"
+  },
+  {
+   "badge": "Karten<br>A–E",
+   "titel": "Prüfstand: Wie viele Möglichkeiten?",
+   "html": "<div class='karte'><span class='k'>C</span><h2>DIP-Schalter</h2><p>Das Steuergerät des Prüfstands hat <b>8 DIP-Schalter</b>. Jeder steht auf „an“ oder „aus“.</p><p><b>Wie viele Einstellungen gibt es?</b></p><p><b>1.</b> Löst die Aufgabe erst mit <b>kleinen Zahlen</b>: alles auflisten oder ein Baumdiagramm zeichnen.<br><b>2.</b> Findet eine <b>Rechenregel</b>, die ohne Auflisten funktioniert, und haltet sie auf <b>einer Folie</b> fest.<br><b>3.</b> Prüft: Spielt die Reihenfolge eine Rolle? Darf sich etwas wiederholen?</p></div>\n<div class='karte'><span class='k'>D</span><h2>Rollen verteilen</h2><p>Aus <b>7 Azubis</b> werden <b>Leitung, Stellvertretung und Protokoll</b> besetzt. Niemand bekommt zwei Rollen.</p><p><b>Wie viele Besetzungen gibt es?</b></p><p><b>1.</b> Löst die Aufgabe erst mit <b>kleinen Zahlen</b>: alles auflisten oder ein Baumdiagramm zeichnen.<br><b>2.</b> Findet eine <b>Rechenregel</b>, die ohne Auflisten funktioniert, und haltet sie auf <b>einer Folie</b> fest.<br><b>3.</b> Prüft: Spielt die Reihenfolge eine Rolle? Darf sich etwas wiederholen?</p></div>"
+  },
+  {
+   "badge": "Karten<br>A–E",
+   "titel": "Prüfstand: Wie viele Möglichkeiten?",
+   "html": "<div class='karte'><span class='k'>E</span><h2>Prüfteam</h2><p>Aus denselben <b>7 Azubis</b> wird ein <b>3er-Prüfteam</b> gelost – <b>ohne</b> Rollen.</p><p><b>Wie viele Teams gibt es?</b></p><p><b>1.</b> Löst die Aufgabe erst mit <b>kleinen Zahlen</b>: alles auflisten oder ein Baumdiagramm zeichnen.<br><b>2.</b> Findet eine <b>Rechenregel</b>, die ohne Auflisten funktioniert, und haltet sie auf <b>einer Folie</b> fest.<br><b>3.</b> Prüft: Spielt die Reihenfolge eine Rolle? Darf sich etwas wiederholen?</p><p class='klein'>Tipp: Vergleicht mit Gruppe D.</p></div>\n<div class='karte'><span class='k'>?</span><h2>Einstieg (Folie/Tafel)</h2><p>Der Prüfstand hat einen <b>4-stelligen Ziffern-Code</b> (0–9). Ein Versuch dauert <b>2 Sekunden</b>.</p><p><b>Wie lange dauert es höchstens, alle Codes durchzuprobieren?</b></p><p>Schätzt zuerst: Minuten – Stunden – Tage?</p></div>"
+  },
+  {
+   "badge": "Übung",
+   "titel": "Aufgabe F · Exit-Ticket",
+   "unter": "Aufgabe F am iPad bearbeiten (z. B. OneNote) oder ausgedruckt; Exit-Ticket am Ende der Stunde.",
+   "html": "<div class='karte'><h2>Aufgabe F · Wareneingang</h2><p>Eine Lieferung enthält <b>20 Sensoren</b>, davon sind <b>3 defekt</b>. Für die Kontrolle werden <b>4 Sensoren</b> zufällig entnommen (ohne Zurücklegen).</p><ol><li>Wie viele verschiedene Stichproben gibt es?</li><li>Wie groß ist die Wahrscheinlichkeit, dass <b>kein</b> defekter Sensor dabei ist?</li><li>Wie groß ist die Wahrscheinlichkeit, dass <b>genau ein</b> defekter dabei ist?</li><li>Reicht eine Stichprobe von 4, um eine schlechte Lieferung zu erkennen? Begründet.</li></ol></div><div class='karte'><h2>Exit-Ticket · Welches Modell passt?</h2><p>Beantworte die drei Fragen im Exit-Ticket in Teams (oder trage hier am iPad ein): Modell und Anzahl.</p><table><tr><th>Situation</th><th>nᵏ</th><th>n!/(n−k)!</th><th>(n über k)</th><th>Anzahl</th></tr><tr><td>1. Fahrradschloss mit 4 Ringen, je Ring Ziffern 0–9</td><td></td><td></td><td></td><td></td></tr><tr><td>2. 4 von 12 Azubis betreuen den Messestand (ohne Rollen)</td><td></td><td></td><td></td><td></td></tr><tr><td>3. 9 Roboter im Wettbewerb, Plätze 1 bis 3 werden vergeben</td><td></td><td></td><td></td><td></td></tr></table></div>"
+  }
+ ],
+ "_hinweis": "Schülerseiten: höchstens zwei Blöcke (Karten) je Seite, jede Karte füllt eine halbe Seite."
+}
