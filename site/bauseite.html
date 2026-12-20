@@ -69,7 +69,7 @@ details.gelesen summary{cursor:pointer;color:var(--g);font-style:italic}
 .rs{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.92rem;border-top:1px dashed var(--rule);padding-top:10px;cursor:pointer}.rs input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--g)}
 .ss{flex:1;display:grid;grid-auto-rows:1fr;gap:7px}
 .ss button{display:flex;gap:12px;align-items:center;padding:6px 10px;text-align:left}.ss button>b{font-size:1.7rem;width:48px;text-align:center;flex:none}
-.ss span b{display:block;font-size:1.15rem}.ss small{color:var(--mut);font-style:italic;font-size:.82rem}
+.ss span{min-width:0;flex:1}.ss span b{display:block;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ss small{color:var(--mut);font-style:italic;font-size:.82rem}
 .f-klar{font-family:kvSrc,sans-serif;font-weight:700}.f-lesbar{font-family:kvAtk,Verdana,sans-serif;font-weight:700}.f-code{font-family:kvPlex,monospace;font-weight:500}
 .f-buch{font-family:"Libre Caslon Text",serif;font-weight:400}.f-plakat{font-family:kvAnt,sans-serif;font-weight:700;text-transform:uppercase}
 .beginn{display:inline-flex;gap:6px;align-items:center;margin-left:auto;padding-bottom:4px}.beginn input{font:inherit;padding:6px 8px;border:1px solid var(--ink);min-height:40px}
@@ -1452,7 +1452,7 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     }).join('');
     $('#schriftwahl').innerHTML = K.SCHRIFTEN.map(function (x) {
       return '<button data-schrift="' + x.id + '" aria-pressed="' + (S.schrift === x.id) + '"><b class="f-' + x.id + '">Aa</b><span><b class="f-' + x.id + '">' +
-        esc(R && R.stunde.thema ? R.stunde.thema : 'Potenzregel') + '</b><small>' + esc(x.name + ' · ' + x.familie) + '</small></span></button>';
+        'Heute lernen wir' + '</b><small>' + esc(x.name + ' · ' + x.familie) + '</small></span></button>';
     }).join('');
   }
 
