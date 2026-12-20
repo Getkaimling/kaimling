@@ -17,9 +17,13 @@ const fail = (t) => { console.error('FEHLER: ' + t); fehler++; };
 if (!loesungen.length) fail('Beispielblock hat keine Lösungen zum Prüfen');
 
 const MUSTER = ['wellen', 'quadrate', 'punkte', 'ringe'];
+const SCHRIFT = ['lesbar', 'code', 'buch', 'klar'];
+// Farben: einmal die alte Einzelfarbe, einmal Haupt und Neben, einmal nur Haupt, einmal die Vorlage
+const FARBEN = [['--farbe', 'petrol'], ['--haupt', '#1f5fbf', '--neben', '#d4a017'], ['--haupt', '#8a1c4a'], []];
 for (const design of ['terminal', 'blaupause', 'atelier', 'werkstatt']) {
+  const nr = ['terminal', 'blaupause', 'atelier', 'werkstatt'].indexOf(design);
   const aus = fs.mkdtempSync(path.join(os.tmpdir(), 'stunde-'));
-  execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--farbe', 'petrol', '--muster', MUSTER[['terminal', 'blaupause', 'atelier', 'werkstatt'].indexOf(design)], '--aus', aus]);
+  execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--muster', MUSTER[nr], '--schrift', SCHRIFT[nr]].concat(FARBEN[nr], design === 'atelier' ? ['--ohne-rotstift'] : [], ['--aus', aus]));
   const dateien = fs.readdirSync(aus);
   for (const anfang of ['LehrerApp_', 'LernApp_', 'Arbeitsblatt_', 'Stundenblatt_']) {
     if (!dateien.some((d) => d.startsWith(anfang))) fail(design + ': ' + anfang + '… fehlt');
@@ -46,7 +50,12 @@ for (const design of ['terminal', 'blaupause', 'atelier', 'werkstatt']) {
     if (/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket)\s*\(/.test(t) || /<(script|link|img)[^>]+(src|href)=["']https?:/i.test(t)) fail(design + ': ' + anfang + '… lädt nach oder sendet');
     if (/api\.(openai|anthropic)|generativelanguage|chatgpt\.com/i.test(t)) fail(design + ': ' + anfang + '… ruft einen KI-Dienst');
   }
+  // gewählte Schrift steckt eingebettet in Apps und Blatt (selbst ausgeliefert, nichts von außen)
+  for (const anfang of ['LehrerApp_', 'LernApp_', 'Arbeitsblatt_']) {
+    const t = html(lies(anfang));
+    if (!/font-family:kText;[^}]*src:url\(data:font\/woff2/.test(t)) fail(design + ': ' + anfang + '… ohne eingebettete Schrift ' + SCHRIFT[nr]);
+  }
   fs.rmSync(aus, { recursive: true, force: true });
 }
 if (fehler) process.exit(1);
-console.log('OK stunde_bauen.js: vier Designs, sechs Dateien (zwei davon Word) und Stand, keine Lösung bei der Klasse, nichts nach außen');
+console.log('OK stunde_bauen.js: vier Designs mit Muster, Schrift und Farben, sechs Dateien (zwei davon Word) und Stand, keine Lösung bei der Klasse, nichts nach außen');

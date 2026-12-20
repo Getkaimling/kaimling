@@ -9,8 +9,11 @@ kaimling:
   weg: neu                    # neu | abgleich
 leitlinien: AGENTS.md         # wo deine Regeln für die KI stehen
 design: terminal              # terminal | blaupause | atelier | werkstatt
-farbe: ""                     # leer oder gruen, petrol, blau, violett, beere, rot, senf, schiefer oder #rrggbb
+haupt: ""                     # leer = Farben des Designs, sonst #rrggbb (Hauptfarbe; stunde_bauen.js --haupt)
+neben: ""                     # leer = Farben des Designs, sonst #rrggbb (Nebenfarbe; --neben)
+schrift: plakat               # klar | lesbar | code | buch | plakat (--schrift)
 muster: lowpoly               # lowpoly | wellen | quadrate | waben | punkte | ringe (Hintergrund der Apps, Streifen auf dem Blatt)
+rotstift: true                # true = LehrerApp und Stundenblatt in Rot; false = überall das Design der Klasse (stunde_bauen.js --ohne-rotstift)
 module:                       # kaimling = von kAImling verwaltet · eigen = deine Lösung, bei Updates nicht anfassen · aus · spaeter
   lehrerapp: kaimling
   lernapp: kaimling

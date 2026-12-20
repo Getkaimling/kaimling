@@ -122,18 +122,43 @@
     return p;
   }
 
-  // Theme eines Derivats, auf Wunsch umgefärbt: {css, hg, akz, funk, titel, haupt}
-  function thema(id, farbe) {
+  // ---------- Farben: Haupt- und Nebenfarbe; die vier Themes sind die Vorlagen ----------
+  // Jede Farbe eines Themes gehört zur Haupt- oder zur Nebenfarbe seiner Vorlage (näherer Farbton). Gewählte Farben
+  // drehen nur den Farbton ihrer Gruppe; die Leuchtdichte bleibt, damit alle Kontraste des Themes erhalten bleiben.
+  const VORLAGEN = { terminal: { haupt: '#1a453b', neben: '#7bcf5c' }, blaupause: { haupt: '#0f4da3', neben: '#41f3fc' },
+    atelier: { haupt: '#7f3b86', neben: '#41f3fc' }, werkstatt: { haupt: '#4e5371', neben: '#f7ac37' } };
+  // Erlaubt: '#rrggbb' (eine Farbe für beide, wie früher „farbe“), {haupt, neben} oder ein opt mit haupt/neben/farbe
+  function farbenAus(x) {
+    const ok = (c) => (hexRgb(c) ? rgbHex(hexRgb(c)) : '');
+    if (typeof x === 'string') return { haupt: ok(x), neben: ok(x) };
+    if (x && (x.haupt || x.neben)) return { haupt: ok(x.haupt), neben: ok(x.neben) };
+    if (x && x.farbe) return { haupt: ok(x.farbe), neben: ok(x.farbe) };
+    return { haupt: '', neben: '' };
+  }
+  function abstand(a, b) { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); }
+  function gruppe(id, x) {
+    const V = VORLAGEN[DESIGNS[id] ? id : STANDARD], h = rgbHsl(hexRgb(x))[0];
+    return abstand(h, rgbHsl(hexRgb(V.haupt))[0]) <= abstand(h, rgbHsl(hexRgb(V.neben))[0]) ? 'haupt' : 'neben';
+  }
+  // -> Funktion, die eine Theme-Farbe umfärbt (unverändert, wenn für ihre Gruppe nichts gewählt ist)
+  function umfaerber(id, F, leit, bg) {
+    return (x) => {
+      const ziel = F[gruppe(id, x)]; if (!ziel) return x;
+      if (leit && x.toLowerCase() === leit) return treu(ziel, bg, Math.min(4.5, kontrast(leit, bg)));
+      const [h, s] = rgbHsl(hexRgb(ziel)); return drehen(x, { h, s: Math.max(s, .35) });
+    };
+  }
+
+  // Theme eines Derivats, auf Wunsch umgefärbt: {css, hg, akz, funk, titel}
+  function thema(id, farben) {
     const T = paket().themes[DESIGNS[id] ? id : STANDARD];
     let css = T.css; let hg = T.json.hintergrund.slice();
-    const rgb = farbe && hexRgb(farbe);
-    if (rgb) {
+    const F = farbenAus(farben);
+    if (F.haupt || F.neben) {
       const p = palette();
       css = css.replace(/var\(--(p-[\w-]+)\)/g, (x, k) => p[k] || x);
-      const [h, s] = rgbHsl(rgb); const ziel = { h, s: Math.max(s, .35) };
       const bg = (/--bg:\s*(#[0-9a-fA-F]{6})/.exec(css) || [])[1] || '#141020';
-      const leit = leitfarbe(T.css), leitNeu = leit && treu(farbe, bg, Math.min(4.5, kontrast(leit, bg)));
-      const um = (x) => (x.toLowerCase() === leit ? leitNeu : drehen(x, ziel));
+      const um = umfaerber(id, F, leitfarbe(T.css), bg);
       css = css.replace(/#[0-9a-fA-F]{6}\b/g, um);
       hg = hg.map(um);
     }
@@ -220,7 +245,7 @@
   // ---------- LernApp (lernapp_html aus kern/bauen.py) ----------
   function lernApp(r, designId, opt) {
     opt = opt || {};
-    const P = paket(); const d = design(designId, opt.farbe); const th = d.thema; const mu = musterId(opt.muster);
+    const P = paket(); const d = design(designId, farbenAus(opt)); const th = d.thema; const mu = musterId(opt.muster);
     const id = modulId(r);
     const k = karten(r, !!opt.loesungen).map((c) => { delete c._nr; if (!c.pruefbar) delete c.pruefbar; return c; });
     const kopf = [r.stunde.lernziel ? '<b>Heute:</b> ' + inline(r.stunde.lernziel) : '', r.stunde.vorwissen ? '<span class="small">Das brauchst du: ' + inline(r.stunde.vorwissen) + '</span>' : '']
@@ -243,6 +268,7 @@
 <title>${esc(titel)} – ${esc(kurz)}</title>
 <style id="core-css">${P.coreCss}</style>
 <style id="tag-css">${th.css}</style>
+<style id="schrift-css">${schriftCss(opt.schrift, opt.fonts)}</style>
 </head>
 <body>
 ${P.noscript}
@@ -295,6 +321,33 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
     const re = /^var STOPS=\[[^\]]*\],AKZ=\[[^\]]*\],FUNK=\[[^\]]*\];/m;
     if (!re.test(m[1])) throw new Error('Kern geruest.html: Farben des Low-Poly-Hintergrunds nicht gefunden');
     return 'function lowpoly(TH){\n' + m[1].replace(re, 'var STOPS=TH.hg,AKZ=TH.akz,FUNK=TH.funk;') + '\n}';
+  }
+  // ---------- Schrift: fünf zur Wahl, selbst ausgeliefert (site/fonts/), eingebettet als data:-URL (opt.fonts) ----------
+  // Ohne opt.fonts (z. B. lokal ohne Schriftdateien) greifen die Ersatzschriften. Word nutzt installierte Schriften.
+  const SANS = "'Segoe UI',system-ui,-apple-system,Roboto,sans-serif";
+  const SCHRIFTEN = [
+    { id: 'klar', name: 'Klar', familie: 'Source Sans 3', text: { 400: 'source-sans-3-latin-400-normal', 700: 'source-sans-3-latin-700-normal' }, ersatz: SANS, word: ['Calibri', 'Calibri'] },
+    { id: 'lesbar', name: 'Gut lesbar', familie: 'Atkinson Hyperlegible', text: { 400: 'atkinson-hyperlegible-latin-400-normal', 700: 'atkinson-hyperlegible-latin-700-normal' }, ersatz: 'Verdana,' + SANS, word: ['Verdana', 'Verdana'] },
+    { id: 'code', name: 'Code', familie: 'IBM Plex Mono', text: { 400: 'ibm-plex-mono-latin-400-normal', 700: 'ibm-plex-mono-latin-500-normal' }, ersatz: "Consolas,'Cascadia Mono',Menlo,monospace", word: ['Consolas', 'Consolas'] },
+    { id: 'buch', name: 'Buch', familie: 'Libre Caslon Text', text: { 400: 'libre-caslon-text-latin-400-normal', 700: 'libre-caslon-text-latin-700-normal' }, ersatz: "Georgia,'Times New Roman',serif", word: ['Georgia', 'Georgia'] },
+    { id: 'plakat', name: 'Plakat', familie: 'Source Sans 3 + Antonio', text: { 400: 'source-sans-3-latin-400-normal', 700: 'source-sans-3-latin-700-normal' }, ersatz: SANS,
+      kopf: { 700: 'antonio-latin-700-normal' }, kopfErsatz: "'Arial Narrow',Impact,sans-serif", word: ['Calibri', 'Arial Narrow'] },
+  ];
+  const SCHRIFT_STANDARD = 'plakat';
+  const SCHRIFT_DATEIEN = [...new Set(SCHRIFTEN.flatMap((s) => Object.values(s.text).concat(Object.values(s.kopf || {}))))];
+  function schriftWahl(id) { return SCHRIFTEN.find((s) => s.id === id) || SCHRIFTEN.find((s) => s.id === SCHRIFT_STANDARD); }
+  // -> {css (@font-face), text, kopf}: Familien-Stapel für Fließtext und Überschriften
+  function schriftSatz(id, fonts) {
+    const S = schriftWahl(id); fonts = fonts || {};
+    const face = (fam, dateien) => Object.keys(dateien).map((g) => fonts[dateien[g]] ? '@font-face{font-family:' + fam + ';font-style:normal;font-weight:' + g +
+      ';font-display:swap;src:url(' + String(fonts[dateien[g]]).replace(/^data:[^;,]*/, 'data:font/woff2') + ') format("woff2")}' : '').join('');
+    const text = 'kText,' + S.ersatz, kopf = S.kopf ? 'kKopf,' + S.kopfErsatz : text;
+    return { css: face('kText', S.text) + (S.kopf ? face('kKopf', S.kopf) : ''), text, kopf, S };
+  }
+  // CSS für LernApp, LehrerApp und Beamer: Fließtext und Überschriften (Code-Elemente bleiben in Monospace)
+  function schriftCss(id, fonts) {
+    const x = schriftSatz(id, fonts);
+    return x.css + 'body,button,input,select,textarea{font-family:' + x.text + '}h1,h2,h3,.kopf h1{font-family:' + x.kopf + '}';
   }
   // ---------- Hintergrundmuster (eine Quelle für LernApp, LehrerApp, Beamer, Druck und Word) ----------
   // musterFormen() rechnet nur Formen (Polygone mit Farbe); gemalt wird auf Canvas (Apps), als SVG (Druck) oder als
@@ -441,6 +494,18 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
       "  if (true) { musterMalen(g, musterFormen(" + JSON.stringify(m) + ", w, h, stops, akz, funk, Math.max(70, Math.min(w, h) / 7), 20261118, true), w, h); return; }\n" +
       "  const zelle = Math.max(70, Math.min(w, h) / 7), nx = Math.ceil(w / zelle) + 2", 'Hintergrundmuster LernApp']], 'core.js');
   }
+  // Ohne Rotstift (Option der Bauseite): Die LehrerApp nimmt das Theme der Klasse. Hintergrund in dessen Farben wie
+  // LernApp und Beamer; die Rotstift-Farben der Oberfläche drehen auf den Farbton der Leitfarbe (Leuchtdichte bleibt, Kontraste auch).
+  function geruestKlasse(g, th) {
+    const leit = hexRgb(leitfarbe(th.css) || th.hg[0]); const [h, s] = rgbHsl(leit); const ziel = { h, s: Math.max(s, .35) };
+    const ende = g.indexOf('</style>'); if (ende < 0) throw new Error('Kern geruest.html: <style> nicht gefunden');
+    const css = g.slice(0, ende).replace(/#[0-9a-fA-F]{6}\b/g, (x) => drehen(x, ziel))
+      .replace(/rgba\((\d+),(\d+),(\d+),/g, (x, r, gg, b) => { const c = hexRgb(drehen(rgbHex([+r, +gg, +b]), ziel)); return 'rgba(' + c.join(',') + ','; });
+    const farben = /^var STOPS=\[[^\]]*\],AKZ=\[[^\]]*\],FUNK=\[[^\]]*\];/m.exec(g);
+    if (!farben) throw new Error('Kern geruest.html: Farben des Low-Poly-Hintergrunds nicht gefunden');
+    return flicken(css + g.slice(ende), [[farben[0], 'var STOPS=' + JSON.stringify(th.hg) + ',AKZ=' + JSON.stringify(th.akz) + ',FUNK=' + JSON.stringify(th.funk) + ';',
+      'Hintergrund der LehrerApp im Klassen-Theme']], 'geruest.html');
+  }
   function geruestMuster(g, m) {
     if (m === 'lowpoly') return g;
     const kommentar = '/* Low-Poly-Hintergrund: gleiches Verfahren wie hintergrund() im kAImling-Kern (core.js), Farben „Rotstift“ */\n(function(){\n';
@@ -488,12 +553,12 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
 
   function lehrerApp(r, designId, opt) {
     opt = opt || {};
-    const P = paket(); const d = design(designId, opt.farbe);
-    const geruest = geruestMuster(P.geruest, musterId(opt.muster));
+    const P = paket(); const d = design(designId, farbenAus(opt));
+    const geruest = geruestMuster(opt.rotstift === false ? geruestKlasse(P.geruest, d.thema) : P.geruest, musterId(opt.muster));
     const tag = tagAusBlock(r, designId, opt);
     const th = d.thema;
     const core = P.coreCss;
-    const themen = {}; themen[d.id] = { css: /:root\{[\s\S]*?\}/.exec(core)[0] + '\n' + th.css, hg: th.hg, akz: th.akz, funk: th.funk };
+    const themen = {}; themen[d.id] = { css: /:root\{[\s\S]*?\}/.exec(core)[0] + '\n' + th.css + '\n' + schriftCss(opt.schrift, opt.fonts), hg: th.hg, akz: th.akz, funk: th.funk };
     const pixel = { figur: {}, pult: '', sitzt: '', laeuft: '', themen, lowpoly: lowpolyJs(geruest) };
     // Datum: Die Stunde liegt heute zur gewählten Uhrzeit, solange sie noch nicht vorbei ist (dann zählt die LehrerApp
     // herunter und läuft zur Stunde von selbst). Ist sie heute schon vorbei, liegt sie morgen: Die LehrerApp zeigt dann
@@ -510,7 +575,7 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
     let g = geruest.replace('<span class="plakette">LEHRKRAFT</span>', '');
     const titel = 'LehrerApp – ' + (r.stunde.thema || 'Stunde');
     g = g.split('{{TITEL}}').join(esc(titel)).split('{{KOPF}}').join('LehrerApp')
-      .replace('<!--{{KOPFKNOEPFE}}-->', () => knoepfe).replace('<!--{{INHALT}}-->', '').replace('/*{{EXTRA_CSS}}*/', '').replace('<!--{{SKRIPT}}-->', () => skript);
+      .replace('<!--{{KOPFKNOEPFE}}-->', () => knoepfe).replace('<!--{{INHALT}}-->', '').replace('/*{{EXTRA_CSS}}*/', () => schriftCss(opt.schrift, opt.fonts)).replace('<!--{{SKRIPT}}-->', () => skript);
     if (/\{\{[A-Z_]+\}\}/.test(g)) throw new Error('Gerüst: Platzhalter nicht ersetzt');
     return g;
   }
@@ -532,20 +597,20 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
   };
   // Druckstreifen oben (210 × 13 mm) im gewählten Muster; Low-Poly wie bisher
   function streifenFormen(muster, V) { return musterFormen(musterId(muster), 210, 13, V[0], V[1], V[1], 7.5, 20261126, false); }
-  function druckFarben(id, farbe, lehrer) {
+  function druckFarben(id, farben, lehrer) {
     if (lehrer) return { T: DRUCK_THEMES.lehrkraft, V: VERLAUF.lehrkraft };
     const key = DESIGNS[id] ? id : STANDARD; let T = Object.assign({}, DRUCK_THEMES[key]); let V = VERLAUF[key].map((x) => x.slice());
-    const rgb = farbe && hexRgb(farbe);
-    if (rgb) { const [h, s] = rgbHsl(rgb); const ziel = { h, s: Math.max(s, .35) }; const um = (x) => drehen(x, ziel);
+    const F = farbenAus(farben);
+    if (F.haupt || F.neben) { const um = umfaerber(key, F, '', T.bg);
       ['h2', 'badge', 'btxt', 'kbg', 'lbg'].forEach((k) => { T[k] = um(T[k]); }); V = V.map((l) => l.map(um));
-      T.akz = treu(farbe, T.bg, 4.5); } // Randstreifen und Lösungskante in der gewählten Farbe (weiße Schrift am Rand)
+      const ziel = F[gruppe(key, T.akz)]; if (ziel) T.akz = treu(ziel, T.bg, 4.5); } // Randstreifen und Lösungskante in der gewählten Farbe (weiße Schrift am Rand)
     return { T, V };
   }
 
   function druck(r, designId, art, opt) {
     opt = opt || {};
     const lehrer = art === 'lehrer';
-    const { T, V } = druckFarben(designId, opt.farbe, lehrer);
+    const { T, V } = druckFarben(designId, farbenAus(opt), lehrer && opt.rotstift !== false);
     const STREIFEN = musterSvg(streifenFormen(opt.muster, V), 210, 13, 'streifen');
     const MONO = "Consolas,'DejaVu Sans Mono',monospace";
     const thema = r.stunde.thema || 'Stunde';
@@ -579,9 +644,10 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
       seiten = [{ badge: ks.length ? 'Karten<br>' + ks[0] + (ks.length > 1 ? '–' + ks[ks.length - 1] : '') : '', titel: thema, unter: r.stunde.lernziel ? inline(r.stunde.lernziel) : '',
         bloecke: alle.map((c) => kartenHtml(c, false)) }];
     }
-    const CSS = `${opt.schriften || ''}
+    const SZ = schriftSatz(opt.schrift, opt.fonts), ant = (opt.fonts || {})['antonio-latin-700-normal'];
+    const CSS = `${opt.schriften || ''}${SZ.css}${ant ? '@font-face{font-family:Antonio;font-weight:700;src:url(' + String(ant).replace(/^data:[^;,]*/, 'data:font/woff2') + ') format("woff2")}' : ''}
 @page{size:A4;margin:0}*{box-sizing:border-box}
-html{background:#d9dce4}body{margin:0;font:11pt/1.35 Source,'Source Sans 3','Segoe UI',system-ui,sans-serif;color:#1d284c}
+html{background:#d9dce4}body{margin:0;font:11pt/1.35 ${SZ.text};color:#1d284c}
 .seite{background:${T.bg};width:210mm;height:297mm;position:relative;padding:18mm 12mm 16mm;page-break-after:always;break-after:page;overflow:hidden;margin:0 auto}
 .inhalt{height:263mm;display:flex;flex-direction:column}
 .bloecke{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:3mm}
@@ -590,14 +656,14 @@ html{background:#d9dce4}body{margin:0;font:11pt/1.35 Source,'Source Sans 3','Seg
 .lang{height:auto;min-height:297mm}.lang .inhalt{height:auto}
 .streifen{position:absolute;top:0;left:0;width:210mm;height:13mm}
 .kopf{font-size:8pt;color:#8a90a8;margin:0 0 2mm;letter-spacing:.03em;font-family:${T.mono ? MONO : 'inherit'}}
-h1{font:700 21pt/1 Antonio,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 1mm;letter-spacing:.02em;max-width:160mm}
+h1{font:700 21pt/1 ${SZ.kopf};text-transform:uppercase;margin:0 0 1mm;letter-spacing:.02em;max-width:160mm}
 .unter{font-size:10pt;margin:0 0 3mm;max-width:160mm}
 h1+.linie{margin-top:4.5mm}
 .linie{height:0;border-top:1.2mm solid #1d284c;position:relative;margin:0 0 5mm;flex:none}
 .linie:after{content:"";position:absolute;left:30mm;top:-2.2mm;width:6mm;height:6mm;background:${T.bg};border-left:1.2mm solid #1d284c;border-bottom:1.2mm solid #1d284c;transform:rotate(-45deg)}
 .badge{position:absolute;right:12mm;top:15mm;width:22mm;height:22mm;border-radius:50%;background:${T.badge};color:${T.btxt};font:700 10pt/1.05 ${T.mono ? MONO : "Antonio,'Arial Narrow',sans-serif"};text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg)}
 .karte{border:.5mm dashed #1d284c;border-radius:3mm;padding:3.5mm 5mm;position:relative;font-size:10.5pt;margin:0}
-.karte h2{font:700 15pt/1 Antonio,'Arial Narrow',sans-serif;text-transform:uppercase;margin:0 0 2mm;color:${T.h2}}
+.karte h2{font:700 15pt/1 ${SZ.kopf};text-transform:uppercase;margin:0 0 2mm;color:${T.h2}}
 .karte .k{float:right;margin:-1mm 0 1mm 3mm;width:11mm;height:11mm;border-radius:50%;background:${T.kbg};color:#fff;font:700 13pt/11mm ${T.mono ? MONO : "Antonio,'Arial Narrow',sans-serif"};text-align:center}
 .karte ol,.karte ul{margin:1mm 0 0;padding-left:5mm}.karte p{margin:1.5mm 0}
 .karte pre{font:9.5pt/1.35 ${MONO};white-space:pre-wrap;background:${T.lbg};padding:2mm 3mm;border-radius:2mm;margin:1.5mm 0}
@@ -608,7 +674,7 @@ ul.wahl{list-style:none;padding-left:1mm}ul.wahl li{margin:1.2mm 0}
 .loesung{background:${T.lbg};border-left:1.2mm solid ${T.akz};padding:2mm 3mm;margin:2mm 0}.loesung p:first-of-type{margin-top:.5mm}
 .klein{font-size:9pt;color:#4a5272}
 table{border-collapse:collapse;width:100%;margin:0}td,th{border:.3mm solid #1d284c;padding:1.6mm 2mm;vertical-align:top;text-align:left;font-size:10pt}
-th{font:700 10pt Source,'Source Sans 3',sans-serif;background:${T.lbg}}
+th{font:700 10pt ${SZ.text};background:${T.lbg}}
 .rand{position:absolute;left:0;top:13mm;bottom:0;width:5mm;background:${T.akz};color:#fff;font:700 8pt/5mm Antonio,sans-serif;letter-spacing:.3em;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
 .fuss{position:absolute;left:12mm;right:12mm;bottom:5mm;display:flex;justify-content:space-between;font-size:8pt;color:#8a90a8}
 .namen{display:flex;gap:6mm;font-size:9pt;color:#4a5272;margin:0 0 3mm;max-width:160mm}.namen span{flex:1;border-bottom:.3mm solid #1d284c;padding-bottom:4mm}
@@ -688,11 +754,11 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
   function word(r, designId, art, opt) {
     opt = opt || {};
     const lehrer = art === 'lehrer';
-    const { T, V } = druckFarben(designId, opt.farbe, lehrer); // dieselben Farben wie druck(): Papier ist hell
+    const { T, V } = druckFarben(designId, farbenAus(opt), lehrer && opt.rotstift !== false); // dieselben Farben wie druck(): Papier ist hell
     const streifen = musterPng(streifenFormen(opt.muster, V), 210, 13, 992, 61); // derselbe Streifen wie im Druck, als Bild in der Kopfzeile
     const hx = (c) => c.replace('#', '').toUpperCase();
     const akz = hx(T.akz), titelFarbe = hx(T.h2), mut = '5A5F6E';
-    const schrift = 'Calibri'; // Antonio/Source Sans 3 sind in Word meist nicht installiert
+    const [wText, kopfSchrift] = schriftWahl(opt.schrift).word; const schrift = wText; // installierte Schriften: die eigenen sind in Word meist nicht da
     const titel = r.stunde.thema || 'Stunde';
     const linien = (n) => Array.from({ length: n }, () => wAbs('', 'Linie')).join(''); // Schreiblinien, löschbar
     const rand = '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="' + akz + '"/></w:pBdr><w:ind w:left="200"/>';
@@ -726,8 +792,8 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + schrift + '" w:hAnsi="' + schrift + '" w:eastAsia="' + schrift + '" w:cs="' + schrift + '"/>' +
       '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="de-DE"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
       '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
-      stil('Title', 'Title', '<w:b/><w:color w:val="' + titelFarbe + '"/><w:sz w:val="40"/>', '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="' + akz + '"/></w:pBdr><w:spacing w:after="80"/>') +
-      stil('Heading2', 'heading 2', '<w:b/><w:sz w:val="26"/>', '<w:keepNext/><w:spacing w:before="240" w:after="60"/><w:outlineLvl w:val="1"/>') +
+      stil('Title', 'Title', '<w:rFonts w:ascii="' + kopfSchrift + '" w:hAnsi="' + kopfSchrift + '"/><w:b/><w:color w:val="' + titelFarbe + '"/><w:sz w:val="40"/>', '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="' + akz + '"/></w:pBdr><w:spacing w:after="80"/>') +
+      stil('Heading2', 'heading 2', '<w:rFonts w:ascii="' + kopfSchrift + '" w:hAnsi="' + kopfSchrift + '"/><w:b/><w:sz w:val="26"/>', '<w:keepNext/><w:spacing w:before="240" w:after="60"/><w:outlineLvl w:val="1"/>') +
       stil('Linie', 'Schreiblinie', '<w:sz w:val="24"/>', '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="BBBBBB"/><w:between w:val="single" w:sz="4" w:space="1" w:color="BBBBBB"/></w:pBdr><w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="exact"/>') +
       '<w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/></w:style></w:styles>';
     // Kopfzeile: Streifen über die ganze Seitenbreite am oberen Rand, hinter dem Text (lässt sich in Word anklicken und löschen)
@@ -770,7 +836,7 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     return z.join('\n');
   }
 
-  const api = { VERSION, DESIGNS, FARBEN, STANDARD, MUSTER, MUSTER_STANDARD, musterFormen, musterSvg, musterPng, design, thema, kontrast, lum, leitfarbe, lehrerApp, lernApp, druck, word, standBlock, slug, zuordnen, karten,
+  const api = { VERSION, DESIGNS, FARBEN, STANDARD, VORLAGEN, farbenAus, SCHRIFTEN, SCHRIFT_STANDARD, SCHRIFT_DATEIEN, schriftCss, MUSTER, MUSTER_STANDARD, musterFormen, musterSvg, musterPng, design, thema, kontrast, lum, leitfarbe, lehrerApp, lernApp, druck, word, standBlock, slug, zuordnen, karten,
     kernPaketAusOrdner, FLICKEN_CORE, FLICKEN_LEHRER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.kaimlingBaukern = api;

@@ -31,8 +31,12 @@ in die Datei `stunde.txt`. Zeig ihr den Block nicht im Chat, außer sie will ihn
 **Weg A (Node):**
 
 ```
-node werkzeuge/stunde_bauen.js stunde.txt --design blaupause --farbe petrol --aus ausgabe
+node werkzeuge/stunde_bauen.js stunde.txt --design blaupause --muster wellen --schrift lesbar --aus ausgabe
 ```
+
+Wahlen wie auf der Bauseite (stehen auch in `kaimling.yaml`): `--design` (Vorlage: terminal, blaupause, atelier, werkstatt),
+`--haupt #rrggbb` und `--neben #rrggbb` (eigene Farben, Helligkeit bleibt), `--muster` (lowpoly, wellen, quadrate, waben, punkte, ringe),
+`--schrift` (klar, lesbar, code, buch, plakat) und `--ohne-rotstift` (LehrerApp und Stundenblatt in den Farben der Klasse).
 
 Das Skript nutzt denselben Leser und Baukern wie die Bauseite. Meldet es „Es fehlt etwas“, ergänze den Block und bau neu.
 Meldet es eine WARNUNG (E-Mail, Telefonnummer, Noten), nimm das aus dem Block heraus und bau neu.
