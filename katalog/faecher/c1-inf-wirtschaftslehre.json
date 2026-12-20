@@ -1,0 +1,68 @@
+{
+ "id": "c1-inf-wirtschaftslehre",
+ "name": "Wirtschaftslehre (Berufsfachschule C 1, Informatik)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "C 1",
+ "land": "NRW",
+ "fachbereich": "Informatik",
+ "plan": "Bildungsplan 2024 (endgültig ab 01.08.2024)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "240 (dreijährig)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Geschäftsidee und Businessplan eines IT-Dienstleisters",
+   "stunden": 40,
+   "titel_eigen": true
+  },
+  {
+   "nr": "2",
+   "titel": "Beschaffung",
+   "stunden": 30,
+   "titel_eigen": true
+  },
+  {
+   "nr": "3",
+   "titel": "Leistungserstellung",
+   "stunden": 45,
+   "titel_eigen": true
+  },
+  {
+   "nr": "4",
+   "titel": "Markt, Preis und Marketing",
+   "stunden": 40,
+   "titel_eigen": true
+  },
+  {
+   "nr": "5",
+   "titel": "Personal",
+   "stunden": 30,
+   "titel_eigen": true
+  },
+  {
+   "nr": "6",
+   "titel": "Investition und Finanzierung",
+   "stunden": 25,
+   "titel_eigen": true
+  },
+  {
+   "nr": "7",
+   "titel": "Globalisierung, Digitalisierung und Gesamtwirtschaft",
+   "stunden": 30,
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Berufsfachschule Anlage C 1, Fachbereich Informatik, Wirtschaftslehre",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_inf_wirtschaftslehre_2024.pdf"
+  }
+ ],
+ "hinweise": [
+  "Gilt für den dreijährigen Bildungsgang mit Fachhochschulreife (11–13); keine AS ist einem Jahrgang zugeordnet.",
+  "Zeitrichtwerte sind Bruttowerte über drei Jahre.",
+  "Der Plan hat keine Kurztitel; die Titel hier sind eigene Stichworte (titel_eigen).",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

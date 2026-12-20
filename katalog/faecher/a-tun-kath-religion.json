@@ -1,0 +1,62 @@
+{
+ "id": "a-tun-kath-religion",
+ "name": "Katholische Religionslehre (Fachklassen, Technik/Naturwissenschaften)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "A",
+ "land": "NRW",
+ "fachbereich": "Technik/Naturwissenschaften",
+ "heft": "41523",
+ "plan": "Bildungsplan 2019 (endgültig)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "40 je Jahr (APO-BK A 1.1)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Berufseinstieg und Menschenwürde",
+   "stunden": "10–15",
+   "titel_eigen": true
+  },
+  {
+   "nr": "2",
+   "titel": "Glück, Unglück und christliche Heilszusage",
+   "stunden": "15–25",
+   "titel_eigen": true
+  },
+  {
+   "nr": "3",
+   "titel": "Schöpfung, Technik und Umwelt",
+   "stunden": "15–20",
+   "titel_eigen": true
+  },
+  {
+   "nr": "4",
+   "titel": "Religiöse Vielfalt und interreligiöser Dialog",
+   "stunden": "15–25",
+   "titel_eigen": true
+  },
+  {
+   "nr": "5",
+   "titel": "Konflikte und Nächstenliebe",
+   "stunden": "10–15",
+   "titel_eigen": true
+  },
+  {
+   "nr": "6",
+   "titel": "Frieden, Gerechtigkeit und Katholische Soziallehre",
+   "stunden": "15–20",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Fachklassen Technik, Katholische Religionslehre",
+   "url": "https://www.berufsbildung.nrw.de/cms/upload/_lehrplaene/a_faecher_technik-nw/bp_fachklassen_tun_kath-religion.pdf"
+  }
+ ],
+ "hinweise": [
+  "Keine AS ist einem Ausbildungsjahr zugeordnet; die Reihenfolge legt die Bildungsgangkonferenz in der DJP fest.",
+  "Der Plan hat keine Kurztitel; die Titel hier sind eigene Stichworte (titel_eigen).",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

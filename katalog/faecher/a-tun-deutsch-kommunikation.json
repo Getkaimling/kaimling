@@ -1,0 +1,61 @@
+{
+ "id": "a-tun-deutsch-kommunikation",
+ "name": "Deutsch/Kommunikation (Fachklassen, Technik/Naturwissenschaften)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "A",
+ "land": "NRW",
+ "fachbereich": "Technik/Naturwissenschaften",
+ "heft": "41520",
+ "plan": "Bildungsplan 2019 (endgültig, Runderlass 16.01.2019)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "40 je Jahr (APO-BK A 1.1)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Sprechen und Zuhören",
+   "stunden": "15–20"
+  },
+  {
+   "nr": "2",
+   "titel": "Lesen – mit Texten umgehen",
+   "stunden": "5–10"
+  },
+  {
+   "nr": "3",
+   "titel": "Schreiben",
+   "stunden": "15–20"
+  },
+  {
+   "nr": "4",
+   "titel": "Expositorische Texte verstehen und nutzen",
+   "stunden": "5–15"
+  },
+  {
+   "nr": "5",
+   "titel": "Fiktionale Texte verstehen und nutzen",
+   "stunden": "15–20"
+  },
+  {
+   "nr": "6",
+   "titel": "Medien verstehen und nutzen",
+   "stunden": "15–20"
+  },
+  {
+   "nr": "7",
+   "titel": "Sprache und Sprachgebrauch untersuchen",
+   "stunden": "10–15"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Fachklassen Technik, Deutsch/Kommunikation",
+   "url": "https://www.berufsbildung.nrw.de/cms/upload/_lehrplaene/a_faecher_technik-nw/bp_fachklassen_tun_deutsch-kommunikation_for.pdf"
+  }
+ ],
+ "hinweise": [
+  "Keine AS ist einem Ausbildungsjahr zugeordnet; die Reihenfolge legt die Bildungsgangkonferenz in der DJP fest.",
+  "Wirtschaft und Verwaltung (Heft 41500) hat dieselben AS; für die Fachhochschulreife gibt es eigene Hefte (Technik 41530).",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

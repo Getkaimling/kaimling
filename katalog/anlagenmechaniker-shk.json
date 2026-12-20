@@ -32,27 +32,43 @@
   },
   {
    "name": "Fremdsprachliche Kommunikation (Englisch)",
-   "bereich": "berufsbezogen"
+   "bereich": "berufsbezogen",
+   "plaene": [
+    "a-inf-englisch"
+   ]
   },
   {
    "name": "Deutsch/Kommunikation",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-deutsch-kommunikation"
+   ]
   },
   {
    "name": "Religionslehre",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-kath-religion",
+    "a-wuv-ev-religion"
+   ]
   },
   {
    "name": "Sport/Gesundheitsförderung",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-sport-gesundheitsfoerderung"
+   ]
   },
   {
    "name": "Politik/Gesellschaftslehre",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-politik-gesellschaftslehre"
+   ]
   },
   {
    "name": "Differenzierungsbereich",

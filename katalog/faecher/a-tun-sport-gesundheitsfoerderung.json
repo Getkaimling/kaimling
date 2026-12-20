@@ -1,0 +1,62 @@
+{
+ "id": "a-tun-sport-gesundheitsfoerderung",
+ "name": "Sport/Gesundheitsförderung (Fachklassen, Technik/Naturwissenschaften)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "A",
+ "land": "NRW",
+ "fachbereich": "Technik/Naturwissenschaften",
+ "heft": "41525",
+ "plan": "Bildungsplan 2019 (endgültig)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "40 je Jahr (APO-BK A 1.1)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Körper-, Selbst- und Fremdwahrnehmung",
+   "stunden": "10–15",
+   "titel_eigen": true
+  },
+  {
+   "nr": "2",
+   "titel": "Berufsbezogene Belastungen und Ausgleich",
+   "stunden": "20–25",
+   "titel_eigen": true
+  },
+  {
+   "nr": "3",
+   "titel": "Bewegung gestalten",
+   "stunden": "5–15",
+   "titel_eigen": true
+  },
+  {
+   "nr": "4",
+   "titel": "Wagnis und Verantwortung",
+   "stunden": "20–25",
+   "titel_eigen": true
+  },
+  {
+   "nr": "5",
+   "titel": "Leistungsentwicklung",
+   "stunden": "10–15",
+   "titel_eigen": true
+  },
+  {
+   "nr": "6",
+   "titel": "Kooperation im Team",
+   "stunden": "15–25",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Fachklassen Technik, Sport/Gesundheitsförderung",
+   "url": "https://www.berufsbildung.nrw.de/cms/upload/_lehrplaene/a_faecher_technik-nw/bp_fachklassen_tun_sport-gesundheitsfoerderung.pdf"
+  }
+ ],
+ "hinweise": [
+  "Keine AS ist einem Ausbildungsjahr zugeordnet; die Reihenfolge legt die Bildungsgangkonferenz in der DJP fest.",
+  "Der Plan hat keine Kurztitel; die Titel hier sind eigene Stichworte (titel_eigen).",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

@@ -1,0 +1,62 @@
+{
+ "id": "c1-inf-kath-religion",
+ "name": "Katholische Religionslehre (Berufsfachschule C 1, Informatik)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "C 1",
+ "land": "NRW",
+ "fachbereich": "Informatik",
+ "plan": "Bildungsplan 2024 (endgültig ab 01.08.2024)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "240 (dreijährig)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Berufsfindung und Menschenwürde",
+   "stunden": 10,
+   "titel_eigen": true
+  },
+  {
+   "nr": "2",
+   "titel": "Glück, Unglück und Heilszusage",
+   "stunden": 50,
+   "titel_eigen": true
+  },
+  {
+   "nr": "3",
+   "titel": "Schöpfungsverantwortung",
+   "stunden": 40,
+   "titel_eigen": true
+  },
+  {
+   "nr": "4",
+   "titel": "Interreligiöser Dialog",
+   "stunden": 55,
+   "titel_eigen": true
+  },
+  {
+   "nr": "5",
+   "titel": "Verantwortliches Handeln",
+   "stunden": 40,
+   "titel_eigen": true
+  },
+  {
+   "nr": "6",
+   "titel": "Gerechtigkeit und Soziallehre",
+   "stunden": 45,
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Berufsfachschule Anlage C 1, Fachbereich Informatik, Katholische Religionslehre",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_inf_kath-religion_2024.pdf"
+  }
+ ],
+ "hinweise": [
+  "Gilt für den dreijährigen Bildungsgang mit Fachhochschulreife (11–13); keine AS ist einem Jahrgang zugeordnet.",
+  "Zeitrichtwerte sind Bruttowerte über drei Jahre.",
+  "Der Plan hat keine Kurztitel; die Titel hier sind eigene Stichworte (titel_eigen).",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

@@ -5,6 +5,10 @@ Der Katalog enthält nur Struktur (Fächer, Lernfelder bzw. Anforderungssituatio
 weil Bildungs- und Rahmenlehrpläne fremde Texte sind. Deshalb prüft das Skript neben dem Format auch, dass kein
 Textfeld länger als eine Überschrift ist.
 
+Neben den Bildungsgängen liegen unter faecher/ die Fachpläne der allgemeinen Fächer (Deutsch, Englisch, Politik,
+Religion, Sport, Mathematik, Wirtschaftslehre), je Anlage und Fachbereich eine Datei. Ein Fach in einem Bildungsgang
+verweist mit "plaene" auf diese Dateien (ids ohne .json); das Skript prüft, dass jeder Verweis existiert.
+
 Aufruf:
     python3 pruefen.py            prüft alle Bildungsgang-Dateien und ob index.json passt (Exitcode 1 bei Befund)
     python3 pruefen.py --index    schreibt index.json neu und prüft danach
@@ -14,6 +18,8 @@ import json, os, re, sys
 
 ORDNER = os.path.dirname(os.path.abspath(__file__))
 PFLICHT = ["id", "name", "art", "anlage", "land", "dauer_jahre", "abschluesse", "planart", "faecher", "einheiten", "quellen", "stand"]
+PFLICHT_FACH = ["id", "name", "art", "anlage", "land", "fachbereich", "plan", "planart", "einheiten", "quellen", "stand"]
+FAECHER = os.path.join(ORDNER, "faecher")
 BEREICHE = ("berufsbezogen", "berufsuebergreifend", "differenzierung")
 MAX_TITEL = 120   # länger = vermutlich Plantext statt Überschrift
 MAX_HINWEIS = 240
@@ -23,10 +29,14 @@ def dateien():
     return sorted(n for n in os.listdir(ORDNER) if n.endswith(".json") and n != "index.json")
 
 
-def pruefe(name, d, fehler):
+def fachplaene():
+    return sorted(n for n in os.listdir(FAECHER) if n.endswith(".json")) if os.path.isdir(FAECHER) else []
+
+
+def pruefe(name, d, fehler, pflicht=PFLICHT, plan_ids=None):
     def f(msg):
         fehler.append(f"{name}: {msg}")
-    for k in PFLICHT:
+    for k in pflicht:
         if k not in d:
             f(f"Feld '{k}' fehlt")
     if d.get("id") + ".json" != name:
@@ -37,6 +47,9 @@ def pruefe(name, d, fehler):
     for x in d.get("faecher", []):
         if not str(x.get("bereich", "")).startswith(BEREICHE):
             f(f"Fach '{x.get('name')}': bereich muss mit {BEREICHE} beginnen")
+        for pid in x.get("plaene", []):
+            if plan_ids is not None and pid not in plan_ids:
+                f(f"Fach '{x.get('name')}': Fachplan '{pid}' fehlt in faecher/")
     fr = d.get("fachrichtungen", {})
     gesehen = set()
     for e in d.get("einheiten", []):
@@ -62,23 +75,38 @@ def pruefe(name, d, fehler):
             f("Hinweis zu lang (eigene kurze Sätze, kein Plantext)")
 
 
-def index_aus(alle):
-    return {"beschreibung": "kAImling-Katalog: Bildungsgänge an Berufskollegs (NRW), nur Struktur. Eine Datei je Bildungsgang.",
+def index_aus(alle, plaene):
+    return {"beschreibung": "kAImling-Katalog: Bildungsgänge an Berufskollegs (NRW), nur Struktur. Eine Datei je Bildungsgang, Fachpläne der allgemeinen Fächer unter faecher/.",
             "bildungsgaenge": [{"id": d["id"], "name": d["name"], "anlage": d["anlage"], "art": d["art"],
-                                "datei": d["id"] + ".json", "stand": d["stand"]} for d in alle]}
+                                "datei": d["id"] + ".json", "stand": d["stand"]} for d in alle],
+            "fachplaene": [{"id": d["id"], "name": d["name"], "anlage": d["anlage"], "fachbereich": d["fachbereich"],
+                            "datei": "faecher/" + d["id"] + ".json", "stand": d["stand"]} for d in plaene]}
+
+
+def laden(pfad, n, fehler):
+    with open(pfad, encoding="utf-8") as fh:
+        try:
+            return json.load(fh)
+        except json.JSONDecodeError as e:
+            fehler.append(f"{n}: kein gültiges JSON ({e})")
 
 
 def main():
-    fehler, alle = [], []
+    fehler, alle, plaene = [], [], []
+    for n in fachplaene():
+        d = laden(os.path.join(FAECHER, n), "faecher/" + n, fehler)
+        if d is None:
+            continue
+        pruefe(n, d, fehler, PFLICHT_FACH); plaene.append(d)
+    plan_ids = {d.get("id") for d in plaene}
     for n in dateien():
-        with open(os.path.join(ORDNER, n), encoding="utf-8") as fh:
-            try:
-                d = json.load(fh)
-            except json.JSONDecodeError as e:
-                fehler.append(f"{n}: kein gültiges JSON ({e})"); continue
-        pruefe(n, d, fehler); alle.append(d)
+        d = laden(os.path.join(ORDNER, n), n, fehler)
+        if d is None:
+            continue
+        pruefe(n, d, fehler, PFLICHT, plan_ids); alle.append(d)
     alle.sort(key=lambda d: (d.get("anlage", ""), d.get("name", "")))
-    soll = index_aus(alle)
+    plaene.sort(key=lambda d: (d.get("anlage", ""), d.get("id", "")))
+    soll = index_aus(alle, plaene)
     pfad = os.path.join(ORDNER, "index.json")
     if "--index" in sys.argv:
         with open(pfad, "w", encoding="utf-8") as fh:
@@ -91,7 +119,7 @@ def main():
         fehler.append("index.json fehlt (python3 pruefen.py --index)")
     for x in fehler:
         print("FEHLER", x)
-    print("OK" if not fehler else f"{len(fehler)} Befund(e)", f"– {len(alle)} Bildungsgänge")
+    print("OK" if not fehler else f"{len(fehler)} Befund(e)", f"– {len(alle)} Bildungsgänge, {len(plaene)} Fachpläne")
     return 1 if fehler else 0
 
 

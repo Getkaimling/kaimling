@@ -1,5 +1,5 @@
 {
- "beschreibung": "kAImling-Katalog: Bildungsgänge an Berufskollegs (NRW), nur Struktur. Eine Datei je Bildungsgang.",
+ "beschreibung": "kAImling-Katalog: Bildungsgänge an Berufskollegs (NRW), nur Struktur. Eine Datei je Bildungsgang, Fachpläne der allgemeinen Fächer unter faecher/.",
  "bildungsgaenge": [
   {
    "id": "anlagenmechaniker-shk",
@@ -7,6 +7,14 @@
    "anlage": "A",
    "art": "Berufsschule (duale Ausbildung)",
    "datei": "anlagenmechaniker-shk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "elektroniker-betriebstechnik",
+   "name": "Elektroniker:in für Betriebstechnik (Industrie)",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "elektroniker-betriebstechnik.json",
    "stand": "2026-12-20"
   },
   {
@@ -87,6 +95,120 @@
    "anlage": "D 3a",
    "art": "Berufliches Gymnasium",
    "datei": "it-assistenz-d3a.json",
+   "stand": "2026-12-20"
+  }
+ ],
+ "fachplaene": [
+  {
+   "id": "a-inf-englisch",
+   "name": "Fremdsprachliche Kommunikation Englisch (Fachklassen, Informatik)",
+   "anlage": "A",
+   "fachbereich": "Informatik",
+   "datei": "faecher/a-inf-englisch.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "a-tun-deutsch-kommunikation",
+   "name": "Deutsch/Kommunikation (Fachklassen, Technik/Naturwissenschaften)",
+   "anlage": "A",
+   "fachbereich": "Technik/Naturwissenschaften",
+   "datei": "faecher/a-tun-deutsch-kommunikation.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "a-tun-kath-religion",
+   "name": "Katholische Religionslehre (Fachklassen, Technik/Naturwissenschaften)",
+   "anlage": "A",
+   "fachbereich": "Technik/Naturwissenschaften",
+   "datei": "faecher/a-tun-kath-religion.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "a-tun-politik-gesellschaftslehre",
+   "name": "Politik/Gesellschaftslehre (Fachklassen, Technik/Naturwissenschaften)",
+   "anlage": "A",
+   "fachbereich": "Technik/Naturwissenschaften",
+   "datei": "faecher/a-tun-politik-gesellschaftslehre.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "a-tun-sport-gesundheitsfoerderung",
+   "name": "Sport/Gesundheitsförderung (Fachklassen, Technik/Naturwissenschaften)",
+   "anlage": "A",
+   "fachbereich": "Technik/Naturwissenschaften",
+   "datei": "faecher/a-tun-sport-gesundheitsfoerderung.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "a-wuv-ev-religion",
+   "name": "Evangelische Religionslehre (Fachklassen, Wirtschaft und Verwaltung)",
+   "anlage": "A",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/a-wuv-ev-religion.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-deutsch-kommunikation",
+   "name": "Deutsch/Kommunikation (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-deutsch-kommunikation.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-englisch",
+   "name": "Englisch (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-englisch.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-ev-religion",
+   "name": "Evangelische Religionslehre (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-ev-religion.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-kath-religion",
+   "name": "Katholische Religionslehre (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-kath-religion.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-mathematik",
+   "name": "Mathematik (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-mathematik.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-politik-gesellschaftslehre",
+   "name": "Politik/Gesellschaftslehre (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-politik-gesellschaftslehre.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-sport-gesundheitsfoerderung",
+   "name": "Sport/Gesundheitsförderung (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-sport-gesundheitsfoerderung.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "c1-inf-wirtschaftslehre",
+   "name": "Wirtschaftslehre (Berufsfachschule C 1, Informatik)",
+   "anlage": "C 1",
+   "fachbereich": "Informatik",
+   "datei": "faecher/c1-inf-wirtschaftslehre.json",
    "stand": "2026-12-20"
   }
  ]

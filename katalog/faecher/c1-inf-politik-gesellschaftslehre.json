@@ -1,0 +1,76 @@
+{
+ "id": "c1-inf-politik-gesellschaftslehre",
+ "name": "Politik/Gesellschaftslehre (Berufsfachschule C 1, Informatik)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "C 1",
+ "land": "NRW",
+ "fachbereich": "Informatik",
+ "plan": "Bildungsplan 2024 (endgültig ab 01.08.2024)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "240 (dreijährig)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Freiheit und Verantwortung",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "2",
+   "titel": "Berufsorientierung und Arbeitsplatzsicherung",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "3",
+   "titel": "Demokratie und Partizipation",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "4",
+   "titel": "Soziale Gerechtigkeit",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "5",
+   "titel": "Globale Vernetzung",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "6",
+   "titel": "Umwelt und Nachhaltigkeit",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "7",
+   "titel": "Europas Zukunft",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "8",
+   "titel": "Friedenssicherung und Globalisierung",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "9",
+   "titel": "Migration",
+   "stunden": "20–30"
+  },
+  {
+   "nr": "10",
+   "titel": "Energie im 21. Jahrhundert",
+   "stunden": "20–30"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Berufsfachschule Anlage C 1, Fachbereich Informatik, Politik/Gesellschaftslehre",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_inf_politik_2024.pdf"
+  }
+ ],
+ "hinweise": [
+  "Gilt für den dreijährigen Bildungsgang mit Fachhochschulreife (11–13); keine AS ist einem Jahrgang zugeordnet.",
+  "Zeitrichtwerte sind Bruttowerte über drei Jahre.",
+  "Zehn AS mit zusammen mehr als 240 Stunden; vermutlich wählt die Schule aus.",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

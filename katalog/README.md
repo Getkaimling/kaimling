@@ -1,6 +1,6 @@
 # kAImling-Katalog der Bildungsgänge
 
-Stand: 2026-12-20 · erster Drop: technische Bildungsgänge an Berufskollegs in NRW
+Stand: 2026-12-20 · technische Bildungsgänge an Berufskollegs in NRW und die Fachpläne ihrer allgemeinen Fächer
 
 Der Katalog sagt einer KI und der Bauseite, welche Fächer und Lernfelder es in einem Bildungsgang gibt, damit
 Themenvorschläge aus festen Daten kommen statt aus dem Gedächtnis eines Sprachmodells. Er ist nach Bildungsgängen
@@ -18,12 +18,21 @@ Formulierungen aus den Plänen. Wer Inhalte einer Anforderungssituation oder ein
 |---|---|
 | `index.json` | Liste aller Bildungsgänge mit Datei, Anlage und Stand (wird von `pruefen.py --index` erzeugt) |
 | `<id>.json` | ein Bildungsgang, z. B. `fachinformatiker.json`, `it-assistenz-c1.json` |
-| `pruefen.py` | prüft Format, Titellängen, Fach- und Fachrichtungsbezüge und ob `index.json` passt |
+| `faecher/<id>.json` | Fachplan eines allgemeinen Fachs je Anlage und Fachbereich, z. B. `a-tun-deutsch-kommunikation.json`, `c1-inf-mathematik.json` |
+| `pruefen.py` | prüft Format, Titellängen, Fach-, Fachrichtungs- und Fachplanbezüge und ob `index.json` passt |
 
 Enthalten sind: Informationstechnische Assistent:in mit Fachhochschulreife (Anlage C 1) und mit Abitur (Anlage D 3a);
 Fachinformatiker:in; Metallbauer:in, Konstruktionsmechaniker:in, Kraftfahrzeugmechatroniker:in,
 Land- und Baumaschinenmechatroniker:in; Anlagenmechaniker:in SHK; Elektroniker:in Energie- und Gebäudetechnik;
-Maurer:in; Maler:in und Lackierer:in.
+Maurer:in; Maler:in und Lackierer:in; Elektroniker:in für Betriebstechnik.
+
+Fachpläne der allgemeinen Fächer: Anlage A (Fachklassen, Fachbereich Technik/Naturwissenschaften; Englisch aus dem
+Heft Informatik, evangelische Religionslehre aus Wirtschaft und Verwaltung, weil die Technik-Hefte online fehlen):
+Deutsch/Kommunikation, Politik/Gesellschaftslehre, katholische und evangelische Religionslehre,
+Sport/Gesundheitsförderung, Englisch. Anlage C 1 (Fachbereich Informatik, Pläne 2024): Mathematik, Deutsch/Kommunikation,
+Englisch, Politik/Gesellschaftslehre, Sport/Gesundheitsförderung, Wirtschaftslehre, katholische und evangelische
+Religionslehre. Noch offen: Wirtschafts- und Betriebslehre (Anlage A), Praktische Philosophie, islamische
+Religionslehre, die Kurspläne der Anlage D.
 
 ## Format einer Bildungsgang-Datei
 
@@ -37,6 +46,15 @@ Maurer:in; Maler:in und Lackierer:in.
   `fach` (bei dualen Berufen das NRW-Bündelungsfach) und, wenn sie nur für eine Fachrichtung gilt, `fachrichtung`
   (Kürzel aus `fachrichtungen`, mehrere mit `/` getrennt). Einheiten ohne `fachrichtung` gelten für alle.
 - `quellen` (Titel und https-Link), `hinweise` (kurze eigene Sätze zu Lücken und Unsicherheiten).
+- Ein Fach kann mit `plaene` auf Fachpläne unter `faecher/` verweisen (ids ohne `.json`, bei Religion katholisch
+  und evangelisch).
+
+## Format eines Fachplans (`faecher/`)
+
+- `id` (Anlage, Fachbereich, Fach), `name`, `art`, `anlage`, `land`, `fachbereich`, `heft` (wenn bekannt), `plan`
+  (Jahr und Status), `planart`, `stunden` (laut Stundentafel), `einheiten`, `quellen`, `hinweise`, `stand`.
+- `einheiten`: je Anforderungssituation `nr`, `titel`, `stunden` (Zeitrichtwert, oft als Spanne). Hat der Plan keine
+  Kurztitel, steht ein eigenes Stichwort im Titel und `titel_eigen: true` dabei.
 
 ## So nutzen Startnachricht und Bauseite den Katalog
 
@@ -44,7 +62,7 @@ Maurer:in; Maler:in und Lackierer:in.
    eine Datei, damit auch kleine Kontextfenster reichen.
 2. Sie nennt ihr Fach; vorgeschlagen werden die Einheiten mit diesem `fach` (bei dualen Berufen das Bündelungsfach,
    bei Anlage C das Profilfach), gefiltert nach Jahr und Fachrichtung.
-3. Für Fächer ohne erfasste Einheiten (zum Beispiel Deutsch oder Politik) fällt der Vorschlag auf freie Eingabe
+3. Für allgemeine Fächer lädt sie den Fachplan aus `plaene`. Für Fächer ohne Fachplan fällt der Vorschlag auf freie Eingabe
    zurück; der Katalog kennt dann nur Fachname und Stunden.
 4. Die gewählte Einheit landet als Reihentitel bzw. erste Zeile im Block (`KLASSE` → `Bildungsgang`, `Fach`).
 

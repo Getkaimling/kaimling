@@ -1,0 +1,60 @@
+{
+ "id": "c1-inf-deutsch-kommunikation",
+ "name": "Deutsch/Kommunikation (Berufsfachschule C 1, Informatik)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "C 1",
+ "land": "NRW",
+ "fachbereich": "Informatik",
+ "plan": "Bildungsplan 2024 (endgültig ab 01.08.2024)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "240 (dreijährig)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Sprechen und Zuhören",
+   "stunden": 30
+  },
+  {
+   "nr": "2",
+   "titel": "Lesen – mit Texten umgehen",
+   "stunden": 30
+  },
+  {
+   "nr": "3",
+   "titel": "Schreiben",
+   "stunden": 30
+  },
+  {
+   "nr": "4",
+   "titel": "Expositorische Texte",
+   "stunden": 40
+  },
+  {
+   "nr": "5",
+   "titel": "Fiktionale Texte",
+   "stunden": 40
+  },
+  {
+   "nr": "6",
+   "titel": "Medienprodukte",
+   "stunden": 40
+  },
+  {
+   "nr": "7",
+   "titel": "Sprache und Sprachgebrauch reflektieren",
+   "stunden": 30
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Berufsfachschule Anlage C 1, Fachbereich Informatik, Deutsch/Kommunikation",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_inf_deutsch_2024.pdf"
+  }
+ ],
+ "hinweise": [
+  "Gilt für den dreijährigen Bildungsgang mit Fachhochschulreife (11–13); keine AS ist einem Jahrgang zugeordnet.",
+  "Zeitrichtwerte sind Bruttowerte über drei Jahre.",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

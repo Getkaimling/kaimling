@@ -1,0 +1,194 @@
+{
+ "id": "elektroniker-betriebstechnik",
+ "name": "Elektroniker:in für Betriebstechnik (Industrie)",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3.5,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 16.05.2003, Fassung 23.02.2018",
+ "bildungsplan_nrw": "Bildungsplan 2019 (Heft 4174-02)",
+ "faecher": [
+  {
+   "name": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Errichten und Betreiben automatisierter Anlagen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40/40/40/20"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen",
+   "stunden": "0–40 je Jahr",
+   "plaene": [
+    "a-inf-englisch"
+   ]
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-deutsch-kommunikation"
+   ]
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-kath-religion",
+    "a-wuv-ev-religion"
+   ]
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-sport-gesundheitsfoerderung"
+   ]
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-politik-gesellschaftslehre"
+   ]
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Elektrotechnische Systeme analysieren und Funktionen prüfen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen"
+  },
+  {
+   "nr": "2",
+   "titel": "Elektrische Installationen planen und ausführen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen"
+  },
+  {
+   "nr": "3",
+   "titel": "Steuerungen analysieren und anpassen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Errichten und Betreiben automatisierter Anlagen"
+  },
+  {
+   "nr": "4",
+   "titel": "Informationstechnische Systeme bereitstellen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Errichten und Betreiben automatisierter Anlagen"
+  },
+  {
+   "nr": "5",
+   "titel": "Elektroenergieversorgung und Sicherheit von Betriebsmitteln gewährleisten",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen"
+  },
+  {
+   "nr": "6",
+   "titel": "Geräte und Baugruppen in Anlagen analysieren und prüfen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen"
+  },
+  {
+   "nr": "7",
+   "titel": "Steuerungen für Anlagen programmieren und realisieren",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Errichten und Betreiben automatisierter Anlagen"
+  },
+  {
+   "nr": "8",
+   "titel": "Antriebssysteme auswählen und integrieren",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Errichten und Betreiben automatisierter Anlagen"
+  },
+  {
+   "nr": "9",
+   "titel": "Gebäudetechnische Anlagen ausführen und in Betrieb nehmen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen"
+  },
+  {
+   "nr": "10",
+   "titel": "Energietechnische Anlagen errichten und in Stand halten",
+   "stunden": 100,
+   "jahr": "3",
+   "fach": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen"
+  },
+  {
+   "nr": "11",
+   "titel": "Automatisierte Anlagen in Betrieb nehmen und in Stand halten",
+   "stunden": 100,
+   "jahr": "3",
+   "fach": "Errichten und Betreiben automatisierter Anlagen"
+  },
+  {
+   "nr": "12",
+   "titel": "Elektrotechnische Anlagen planen und realisieren",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Errichten und Betreiben von Energieverteilungs- und Gebäudeanlagen"
+  },
+  {
+   "nr": "13",
+   "titel": "Elektrotechnische Anlagen in Stand halten und ändern",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Errichten und Betreiben automatisierter Anlagen"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan NRW Elektroniker:in für Betriebstechnik (2019)",
+   "url": "https://www.berufsbildung.nrw.de/cms/upload/_lehrplaene/a/elektroniker-betriebstechnik.pdf"
+  },
+  {
+   "titel": "KMK, Downloadbereich Rahmenlehrpläne",
+   "url": "https://www.kmk.org/themen/berufliche-schulen/duale-berufsausbildung/downloadbereich-rahmenlehrplaene.html"
+  },
+  {
+   "titel": "BIBB, Berufsprofil",
+   "url": "https://www.bibb.de/dienst/berufesuche/profile/apprenticeship/544554"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Lernfelder 1–4 entsprechen den Lernfeldern 1–4 der anderen Elektroberufe; gemeinsame Beschulung im ersten Jahr ist möglich.",
+  "Viertes Jahr = nur das 7. Halbjahr. Je 40 Stunden Englisch und WBL sind zusätzlich in die Lernfelder integriert.",
+  "Namen der Bündelungsfächer aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

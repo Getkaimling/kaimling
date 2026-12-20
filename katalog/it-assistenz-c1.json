@@ -54,37 +54,59 @@
   {
    "name": "Wirtschaftslehre",
    "bereich": "berufsbezogen",
-   "stunden": "240"
+   "stunden": "240",
+   "plaene": [
+    "c1-inf-wirtschaftslehre"
+   ]
   },
   {
    "name": "Mathematik",
    "bereich": "berufsbezogen",
-   "stunden": "240"
+   "stunden": "240",
+   "plaene": [
+    "c1-inf-mathematik"
+   ]
   },
   {
    "name": "Englisch",
    "bereich": "berufsbezogen",
-   "stunden": "240"
+   "stunden": "240",
+   "plaene": [
+    "c1-inf-englisch"
+   ]
   },
   {
    "name": "Deutsch/Kommunikation",
    "bereich": "berufsuebergreifend",
-   "stunden": "240"
+   "stunden": "240",
+   "plaene": [
+    "c1-inf-deutsch-kommunikation"
+   ]
   },
   {
    "name": "Religionslehre / Praktische Philosophie",
    "bereich": "berufsuebergreifend",
-   "stunden": "240"
+   "stunden": "240",
+   "plaene": [
+    "c1-inf-kath-religion",
+    "c1-inf-ev-religion"
+   ]
   },
   {
    "name": "Sport/Gesundheitsförderung",
    "bereich": "berufsuebergreifend",
-   "stunden": "240"
+   "stunden": "240",
+   "plaene": [
+    "c1-inf-sport-gesundheitsfoerderung"
+   ]
   },
   {
    "name": "Politik/Gesellschaftslehre",
    "bereich": "berufsuebergreifend",
-   "stunden": "240"
+   "stunden": "240",
+   "plaene": [
+    "c1-inf-politik-gesellschaftslehre"
+   ]
   },
   {
    "name": "Differenzierungsbereich",
@@ -351,8 +373,8 @@
   "Stunden sind Jahresstunden über alle drei Jahre (dreijährige Form).",
   "Die AS haben im Plan keine Kurztitel; die Titel hier sind eigene Kurzbezeichnungen.",
   "Jahrgang bei Betriebssysteme/Netzwerke ist ein Vorschlag des Plans, sonst legt die Schule die Verteilung fest.",
-  "Allgemeine Fächer (Mathematik, Englisch, Deutsch, Politik, Sport, Religion, Wirtschaftslehre) haben eigene Pläne von 2024 mit AS; noch nicht erfasst.",
-  "Betriebspraktika in Klasse 12 und 13 zusammen mindestens 8 Wochen."
+  "Betriebspraktika in Klasse 12 und 13 zusammen mindestens 8 Wochen.",
+  "Allgemeine Fächer: Pläne von 2024 unter faecher/ (plaene); Islamische Religionslehre und Praktische Philosophie noch nicht erfasst."
  ],
  "stand": "2026-12-20"
 }

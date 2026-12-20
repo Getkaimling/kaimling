@@ -41,27 +41,43 @@
   },
   {
    "name": "Fremdsprachliche Kommunikation (Englisch)",
-   "bereich": "berufsbezogen"
+   "bereich": "berufsbezogen",
+   "plaene": [
+    "a-inf-englisch"
+   ]
   },
   {
    "name": "Deutsch/Kommunikation",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-deutsch-kommunikation"
+   ]
   },
   {
    "name": "Religionslehre",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-kath-religion",
+    "a-wuv-ev-religion"
+   ]
   },
   {
    "name": "Sport/Gesundheitsförderung",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-sport-gesundheitsfoerderung"
+   ]
   },
   {
    "name": "Politik/Gesellschaftslehre",
    "bereich": "berufsuebergreifend",
-   "stunden": "40 je Jahr"
+   "stunden": "40 je Jahr",
+   "plaene": [
+    "a-tun-politik-gesellschaftslehre"
+   ]
   },
   {
    "name": "Differenzierungsbereich",
@@ -247,7 +263,8 @@
  "hinweise": [
   "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
   "Zuordnung Lernfelder zu Bündelungsfächern aus einer QUA-LiS-Folie (Entwurf 2020); gegen den geltenden Bildungsplan noch nicht geprüft.",
-  "Fremdsprachliche Kommunikation 0–40 Std. je Jahr."
+  "Fremdsprachliche Kommunikation 0–40 Std. je Jahr.",
+  "Berufsübergreifende Fächer verweisen auf die Hefte für Technik; dieser Beruf hat ggf. eigene Hefte seines Fachbereichs, Gliederung vermutlich gleich."
  ],
  "stand": "2026-12-20"
 }

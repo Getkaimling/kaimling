@@ -1,0 +1,56 @@
+{
+ "id": "a-tun-politik-gesellschaftslehre",
+ "name": "Politik/Gesellschaftslehre (Fachklassen, Technik/Naturwissenschaften)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "A",
+ "land": "NRW",
+ "fachbereich": "Technik/Naturwissenschaften",
+ "heft": "41524",
+ "plan": "Bildungsplan 2023 (endgültig, Runderlass 31.07.2023)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "40 je Jahr (APO-BK A 1.1)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Spannungsfeld von individueller Freiheit und gesellschaftlicher Verantwortung",
+   "stunden": "10–20"
+  },
+  {
+   "nr": "2",
+   "titel": "Sicherung und Weiterentwicklung der Demokratie durch Partizipation",
+   "stunden": "10–20"
+  },
+  {
+   "nr": "3",
+   "titel": "Soziale Gerechtigkeit und Ungleichheit – Wert der Arbeit",
+   "stunden": "10–20"
+  },
+  {
+   "nr": "4",
+   "titel": "Chancen und Risiken globaler Vernetzung",
+   "stunden": "10–20"
+  },
+  {
+   "nr": "5",
+   "titel": "Schutz von Natur und Umwelt",
+   "stunden": "10–20"
+  },
+  {
+   "nr": "6",
+   "titel": "Europas Zukunft zwischen Kontinuität und Krise",
+   "stunden": "10–20"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Fachklassen Technik, Politik/Gesellschaftslehre",
+   "url": "https://www.berufsbildung.nrw.de/cms/upload/_lehrplaene/a_faecher_technik-nw/fachklassen_tun_politik-gesellschaftslehre_bp2023.pdf"
+  }
+ ],
+ "hinweise": [
+  "Keine AS ist einem Ausbildungsjahr zugeordnet; die Reihenfolge legt die Bildungsgangkonferenz in der DJP fest.",
+  "Rahmentitel; jede AS hat im Plan zusätzlich einen Untertitel für den Fachbereich Technik.",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

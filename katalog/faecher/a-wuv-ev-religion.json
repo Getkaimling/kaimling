@@ -1,0 +1,56 @@
+{
+ "id": "a-wuv-ev-religion",
+ "name": "Evangelische Religionslehre (Fachklassen, Wirtschaft und Verwaltung)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "A",
+ "land": "NRW",
+ "fachbereich": "Wirtschaft und Verwaltung",
+ "heft": "41502",
+ "plan": "Bildungsplan 2019 (endgültig)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "40 je Jahr (APO-BK A 1.1)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Selbstreflexion",
+   "stunden": "10–20"
+  },
+  {
+   "nr": "2",
+   "titel": "Verständigung",
+   "stunden": "15–20"
+  },
+  {
+   "nr": "3",
+   "titel": "Hermeneutik",
+   "stunden": "10–20"
+  },
+  {
+   "nr": "4",
+   "titel": "Ästhetik",
+   "stunden": "15–20"
+  },
+  {
+   "nr": "5",
+   "titel": "Weltdeutung",
+   "stunden": "15–20"
+  },
+  {
+   "nr": "6",
+   "titel": "Ethisch begründetes Handeln",
+   "stunden": "15–20"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Fachklassen Wirtschaft und Verwaltung, Evangelische Religionslehre",
+   "url": "https://www.berufsbildung.nrw.de/cms/upload/_lehrplaene/a_faecher_wuv/bp_fachklassen_wuv_ev-religion.pdf"
+  }
+ ],
+ "hinweise": [
+  "Keine AS ist einem Ausbildungsjahr zugeordnet; die Reihenfolge legt die Bildungsgangkonferenz in der DJP fest.",
+  "Das Heft für Technik (41522) war online nicht auffindbar; dieses Heft dient als Ersatz, Gliederung vermutlich gleich.",
+  "Titel und Zeitrichtwerte aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal mit dem Plan abgleichen."
+ ],
+ "stand": "2026-12-20"
+}
