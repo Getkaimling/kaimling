@@ -4,7 +4,7 @@
 //                                  [--baukern <eigene Kopie von baukern/baukern.js>]   (Stufe 2, Individualisieren)
 // Ergebnis im Ausgabeordner (Standard: ausgabe/): LehrerApp_<thema>.html (mit Lösungen, nur für die Lehrkraft),
 // LernApp_<thema>.html (ohne Lösungen, für die Klasse), Arbeitsblatt_<thema>.html und Stundenblatt_<thema>.html
-// (im Browser als PDF drucken), dazu stand.txt (Stand-Block für die nächste Stunde).
+// (im Browser als PDF drucken), dieselben beiden als .docx (zum Weiterbearbeiten in Word), dazu stand.txt (Stand-Block für die nächste Stunde).
 // Liest den Block mit baukern/block_lesen.js und baut mit baukern/baukern.js, also genau wie die Bauseite.
 // Nur Node, keine Pakete, kein Netz, keine KI. Exitcode 1, wenn Pflichtangaben fehlen; dann steht der Satz für die KI da.
 'use strict';
@@ -65,6 +65,8 @@ function main() {
     ['LernApp_' + t + '.html', K.lernApp(r, o.design, opt), 'für die Klasse, ohne Lösungen'],
     ['Arbeitsblatt_' + t + '.html', K.druck(r, o.design, 'schueler', opt), 'zum Drucken, ohne Lösungen'],
     ['Stundenblatt_' + t + '.html', K.druck(r, o.design, 'lehrer', opt), 'zum Drucken, mit Lösungen'],
+    ['Arbeitsblatt_' + t + '.docx', K.word(r, o.design, 'schueler', opt), 'Arbeitsblatt als Word, zum Weiterbearbeiten'],
+    ['Stundenblatt_' + t + '.docx', K.word(r, o.design, 'lehrer', opt), 'Stundenblatt als Word, zum Weiterbearbeiten'],
     ['stand.txt', K.standBlock(r) + '\n', 'für die nächste Stunde unter die Startnachricht setzen'],
   ];
   for (const [name, inhalt, wozu] of dateien) {

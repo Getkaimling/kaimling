@@ -68,6 +68,7 @@ Gib ihr die Dateien zum Herunterladen und sag in je einem Satz, wofür sie sind:
 | `LernApp_<thema>.html` | Aufgaben mit Hilfen, Auswahlaufgaben mit Rückmeldung, ohne Lösungen; läuft offline und auf iPads | an die Klasse, z. B. über Teams |
 | `Arbeitsblatt_<thema>.html` | zum Drucken; im Browser öffnen und „Als PDF sichern“ | an die Klasse |
 | `Stundenblatt_<thema>.html` | Stundenverlauf mit Lösungen zum Drucken | nur für sie |
+| `Arbeitsblatt_<thema>.docx`, `Stundenblatt_<thema>.docx` | dieselben Blätter als Word, wenn sie sie selbst weiterbearbeiten will | wie oben |
 | `stand.txt` | Stand für die nächste Stunde (Klasse, Reihe, nächste Zeile) | für sie aufheben |
 
 Sag ihr, was du getestet hast (z. B. „Das Skript lief ohne Fehler; geöffnet habe ich die Dateien nicht“). Wenn du die Dateien selbst in

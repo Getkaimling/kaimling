@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '0.1.0';
+  const VERSION = '0.2.0';
 
   // Designs: dieselben Bausteine, nur andere Farben und Schrift. Kontraste auf der jeweiligen Kartenfarbe
   // gerechnet (WCAG): Text ≥ 7:1, gedämpfter Text ≥ 4,5:1.
@@ -389,6 +389,101 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
 </div><script>window.addEventListener('load',function(){setTimeout(function(){try{window.print()}catch(e){}},400)});</script></body></html>`;
   }
 
+  // ---------- Druck als Word (.docx), gleicher Inhalt wie druck(), zum Weiterbearbeiten ----------
+  // Ohne Bibliothek: ein .docx ist ein ZIP mit vier XML-Dateien; gespeichert wird unkomprimiert (Word liest das).
+  // Überschriften nutzen die Word-Formatvorlagen „Überschrift 1/2“, damit die Lehrkraft das Blatt normal bearbeiten kann.
+  const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  function utf8(s) { return typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(s) : Uint8Array.from(Buffer.from(s, 'utf8')); }
+  function zip(dateien) { // [[name, text]] -> Uint8Array (ZIP, Methode „gespeichert“)
+    const teile = [], verz = []; let pos = 0;
+    const u16 = (v) => [v & 255, v >>> 8 & 255], u32 = (v) => [v & 255, v >>> 8 & 255, v >>> 16 & 255, v >>> 24 & 255];
+    dateien.forEach(([name, text]) => {
+      const n = utf8(name), d = utf8(text), c = crc32(d);
+      const gemeinsam = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0)];
+      const kopf = Uint8Array.from([...u32(0x04034b50), ...gemeinsam]);
+      verz.push(Uint8Array.from([...u32(0x02014b50), ...u16(20), ...gemeinsam, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(pos)]), n);
+      teile.push(kopf, n, d); pos += kopf.length + n.length + d.length;
+    });
+    const vl = verz.reduce((s, x) => s + x.length, 0);
+    const ende = Uint8Array.from([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(dateien.length), ...u16(dateien.length), ...u32(vl), ...u32(pos), ...u16(0)]);
+    const alle = teile.concat(verz, [ende]), aus = new Uint8Array(alle.reduce((s, x) => s + x.length, 0));
+    let o = 0; alle.forEach((x) => { aus.set(x, o); o += x.length; });
+    return aus;
+  }
+  function xesc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Text wie txt(): Zeilen bleiben, `code` und **fett** werden hervorgehoben
+  function wLaeufe(s, fett) {
+    return String(s == null ? '' : s).split('\n').map((zeile, i) => (i ? '<w:r><w:br/></w:r>' : '') +
+      zeile.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*)/).filter(Boolean).map((t) => {
+        let rpr = fett ? '<w:b/>' : '';
+        if (/^`.*`$/.test(t)) { t = t.slice(1, -1); rpr += '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>'; }
+        else if (/^\*\*.*\*\*$/.test(t)) { t = t.slice(2, -2); rpr = '<w:b/>'; }
+        return '<w:r>' + (rpr ? '<w:rPr>' + rpr + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>';
+      }).join('')).join('');
+  }
+  function wAbs(inhalt, stil, ppr) { return '<w:p>' + (stil || ppr ? '<w:pPr>' + (stil ? '<w:pStyle w:val="' + stil + '"/>' : '') + (ppr || '') + '</w:pPr>' : '') + inhalt + '</w:p>'; }
+  function wTabelle(zeilen, breiten, akz) {
+    const zelle = (t, i, kopf) => '<w:tc><w:tcPr><w:tcW w:w="' + breiten[i] + '" w:type="dxa"/>' + (kopf ? '<w:shd w:val="clear" w:color="auto" w:fill="' + akz + '"/>' : '') +
+      '</w:tcPr>' + wAbs(kopf ? '<w:r><w:rPr><w:b/><w:color w:val="FFFFFF"/></w:rPr><w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>' : wLaeufe(t), '', '<w:spacing w:after="0"/>') + '</w:tc>';
+    return '<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="0" w:type="auto"/><w:tblBorders>' +
+      ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map((k) => '<w:' + k + ' w:val="single" w:sz="4" w:space="0" w:color="BBBBBB"/>').join('') +
+      '</w:tblBorders><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+      breiten.map((b) => '<w:gridCol w:w="' + b + '"/>').join('') + '</w:tblGrid>' +
+      zeilen.map((z, j) => '<w:tr>' + (j === 0 ? '<w:trPr><w:tblHeader/></w:trPr>' : '') + z.map((t, i) => zelle(t, i, j === 0)).join('') + '</w:tr>').join('') + '</w:tbl>' + wAbs('');
+  }
+  function word(r, designId, art, opt) {
+    opt = opt || {};
+    const d = design(designId === 'tafel' ? 'klar' : designId, opt.farbe); // wie druck(): Papier ist hell
+    const akz = d.akz.replace('#', '').toUpperCase(), mut = d.mut.replace('#', '').toUpperCase();
+    const schrift = d.caslon ? 'Georgia' : 'Calibri';
+    const lehrer = art === 'lehrer';
+    const titel = r.stunde.thema || 'Stunde';
+    const linien = (n) => Array.from({ length: n }, () => wAbs('', 'Linie')).join(''); // Schreiblinien, löschbar
+    const rand = '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="' + akz + '"/></w:pBdr><w:ind w:left="200"/>';
+    const k = [];
+    k.push(wAbs(wLaeufe(titel), 'Title'));
+    if (r.klasse.fach) k.push(wAbs('<w:r><w:rPr><w:color w:val="' + mut + '"/></w:rPr><w:t xml:space="preserve">' + xesc(r.klasse.fach) + '</w:t></w:r>'));
+    if (!lehrer) k.push(wAbs('<w:r><w:t xml:space="preserve">Name: ______________________________    Datum: ______________</w:t></w:r>', '', '<w:spacing w:before="120" w:after="240"/>'));
+    k.push(wAbs('<w:r><w:rPr><w:b/><w:color w:val="' + akz + '"/></w:rPr><w:t xml:space="preserve">' + (lehrer ? 'Lernziel: ' : 'Heute: ') + '</w:t></w:r>' + wLaeufe(r.stunde.lernziel), '', rand + '<w:spacing w:after="240"/>'));
+    if (lehrer) {
+      const zeilen = [['Phase', 'Min.', 'Was passiert']].concat(zuordnen(r).map((p) => [p.name, String(p.minuten == null ? '' : p.minuten),
+        (p.was || '') + (p.aufgaben.length ? ' (Aufgabe ' + p.aufgaben.map((a) => a.nr).join(', ') + ')' : '')]));
+      k.push(wTabelle(zeilen, [2100, 900, 6600], akz));
+    }
+    r.aufgaben.forEach((a) => {
+      k.push(wAbs(wLaeufe(a.nr + '. ' + (a.titel || '')), 'Heading2'));
+      if (a.text) k.push(wAbs(wLaeufe(a.text)));
+      if (a.auswahl.length) a.auswahl.forEach((x) => k.push(wAbs(wLaeufe((lehrer && x.richtig ? '☒ ' : '☐ ') + x.text), '', '<w:ind w:left="300"/><w:spacing w:after="60"/>')));
+      else if (!lehrer) k.push(linien(4));
+      if (lehrer && a.hilfe) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Hilfe: </w:t></w:r>' + wLaeufe(a.hilfe), '', '<w:rPr><w:color w:val="' + mut + '"/></w:rPr>'));
+      if (lehrer && a.loesung) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Lösung</w:t></w:r><w:r><w:br/></w:r>' + wLaeufe(a.loesung), '', rand + '<w:shd w:val="clear" w:color="auto" w:fill="' + d.flaeche.replace('#', '').toUpperCase() + '"/>'));
+    });
+    if (r.abschluss.exit_ticket) { k.push(wAbs(wLaeufe('Zum Schluss'), 'Heading2'), wAbs(wLaeufe(r.abschluss.exit_ticket))); if (!lehrer) k.push(linien(3)); }
+    if (lehrer && r.abschluss.plan_b) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Plan B: </w:t></w:r>' + wLaeufe(r.abschluss.plan_b)));
+    if (lehrer && r.notizen) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Notizen: </w:t></w:r>' + wLaeufe(r.notizen)));
+    const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + '><w:body>' + k.join('') +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    const stil = (id, name, rpr, ppr) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>' +
+      (ppr ? '<w:pPr>' + ppr + '</w:pPr>' : '') + '<w:rPr>' + rpr + '</w:rPr></w:style>';
+    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + schrift + '" w:hAnsi="' + schrift + '" w:eastAsia="' + schrift + '" w:cs="' + schrift + '"/>' +
+      '<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="de-DE"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+      stil('Title', 'Title', '<w:b/><w:color w:val="' + akz + '"/><w:sz w:val="40"/>', '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="' + akz + '"/></w:pBdr><w:spacing w:after="80"/>') +
+      stil('Heading2', 'heading 2', '<w:b/><w:sz w:val="26"/>', '<w:keepNext/><w:spacing w:before="240" w:after="60"/><w:outlineLvl w:val="1"/>') +
+      stil('Linie', 'Schreiblinie', '<w:sz w:val="24"/>', '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="BBBBBB"/><w:between w:val="single" w:sz="4" w:space="1" w:color="BBBBBB"/></w:pBdr><w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="exact"/>') +
+      '<w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/></w:style></w:styles>';
+    return zip([
+      ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+      ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['word/document.xml', doc],
+      ['word/styles.xml', styles],
+    ]);
+  }
+
   // ---------- Stand-Block für „Nächste Stunde“ (BLOCKFORMAT.md 6) ----------
   function standBlock(r) {
     const z = ['KAIMLING-STAND v1', '## STAND', 'Version: ' + (r.stand.version || '0.1'), 'KI-Stufe: ' + (r.stand.ki_stufe || 1)];
@@ -404,7 +499,7 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
     return z.join('\n');
   }
 
-  const api = { VERSION, DESIGNS, FARBEN, design, kontrast, lehrerApp, lernApp, druck, standBlock, slug, zuordnen };
+  const api = { VERSION, DESIGNS, FARBEN, design, kontrast, lehrerApp, lernApp, druck, word, standBlock, slug, zuordnen };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.kaimlingBaukern = api;
 })(typeof window !== 'undefined' ? window : this);
