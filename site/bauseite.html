@@ -312,6 +312,10 @@ footer a{color:var(--ink)}
       r.bitte_an_ki = 'Bitte gib den kAImling-Block vollständig in einem einzigen Codeblock aus.';
       return r;
     }
+    // Sicherheit: Ein Block ist fremder Text (KI, Kollegium). Damit daraus nie HTML oder Skript in den Apps wird,
+    // bekommt jedes „<“ vor einem Buchstaben, „/“, „!“ oder „?“ ein unsichtbares Leerzeichen (U+200B).
+    // So bleibt „x < 5“ unverändert, „<b>“ oder „<\/script>“ ist aber kein Tag mehr.
+    text = text.replace(/<(?=[A-Za-z\/!?])/g, '<\u200B');
     const zeilen = text.replace(/\r\n?/g, '\n').split('\n');
     let start = zeilen.findIndex((z) => ANFANG.test(z) && !ENDE.test(z));
     if (start < 0) {
