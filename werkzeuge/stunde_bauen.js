@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // stunde_bauen.js – Stufe 2 und 3: baut aus einem kAImling-Block dieselben Dateien wie die Bauseite, nur ohne Browser.
-//   node werkzeuge/stunde_bauen.js <block.txt> [--design herbarium|klar|tafel] [--farbe <Ton oder #rrggbb>] [--aus <ordner>]
+//   node werkzeuge/stunde_bauen.js <block.txt> [--design terminal|blaupause|atelier|werkstatt] [--farbe <Ton oder #rrggbb>] [--aus <ordner>]
 //                                  [--baukern <eigene Kopie von baukern/baukern.js>]   (Stufe 2, Individualisieren)
 // Ergebnis im Ausgabeordner (Standard: ausgabe/): LehrerApp_<thema>.html (mit Lösungen, nur für die Lehrkraft),
 // LernApp_<thema>.html (ohne Lösungen, für die Klasse), Arbeitsblatt_<thema>.html und Stundenblatt_<thema>.html
@@ -15,7 +15,7 @@ const WURZEL = path.join(__dirname, '..');
 const L = require(path.join(WURZEL, 'baukern', 'block_lesen.js'));
 
 function argumente(a) {
-  const o = { design: 'herbarium', farbe: '', aus: 'ausgabe', block: '', baukern: path.join(WURZEL, 'baukern', 'baukern.js') };
+  const o = { design: 'terminal', farbe: '', aus: 'ausgabe', block: '', baukern: path.join(WURZEL, 'baukern', 'baukern.js') };
   for (let i = 0; i < a.length; i++) {
     if (a[i] === '--design') o.design = a[++i];
     else if (a[i] === '--farbe') o.farbe = a[++i];
@@ -27,13 +27,14 @@ function argumente(a) {
   return o;
 }
 
-// Schrift für das Design Herbarium einbetten (liegt selbst ausgeliefert in site/fonts/); fehlt sie, nehmen die Apps Georgia.
+// Druckschriften (Antonio, Source Sans 3) für Arbeitsblatt und Stundenblatt einbetten (liegen selbst ausgeliefert in site/fonts/);
+// fehlen sie, nimmt der Druck Systemschriften. Die Apps selbst nutzen Systemschriften.
 function schriften() {
-  const teile = [['400-normal', 'normal', 400], ['400-italic', 'italic', 400], ['700-normal', 'normal', 700]];
-  return teile.map(([d, stil, gew]) => {
-    const f = path.join(WURZEL, 'site', 'fonts', 'libre-caslon-text-latin-' + d + '.woff2');
+  const teile = [['antonio-latin-700-normal', 'Antonio', 700], ['source-sans-3-latin-400-normal', 'Source', 400], ['source-sans-3-latin-700-normal', 'Source', 700]];
+  return teile.map(([d, fam, gew]) => {
+    const f = path.join(WURZEL, 'site', 'fonts', d + '.woff2');
     if (!fs.existsSync(f)) return '';
-    return '@font-face{font-family:"Libre Caslon Text";font-style:' + stil + ';font-weight:' + gew +
+    return '@font-face{font-family:' + fam + ';font-style:normal;font-weight:' + gew +
       ';src:url(data:font/woff2;base64,' + fs.readFileSync(f).toString('base64') + ') format("woff2")}';
   }).join('\n');
 }
@@ -42,7 +43,7 @@ function main() {
   const o = argumente(process.argv.slice(2));
   const K = require(o.baukern);
   if (o.hilfe || !o.block) {
-    console.log('Aufruf: node werkzeuge/stunde_bauen.js <block.txt> [--design herbarium|klar|tafel] [--farbe <Ton oder #rrggbb>] [--aus <ordner>] [--baukern <datei>]');
+    console.log('Aufruf: node werkzeuge/stunde_bauen.js <block.txt> [--design terminal|blaupause|atelier|werkstatt] [--farbe <Ton oder #rrggbb>] [--aus <ordner>] [--baukern <datei>]');
     console.log('Designs: ' + Object.keys(K.DESIGNS).join(', ') + ' · Farbtöne: ' + K.FARBEN.map((f) => f.id || f.name || f).join(', '));
     process.exit(o.hilfe ? 0 : 1);
   }
@@ -57,7 +58,7 @@ function main() {
   }
   r.hinweise.forEach((h) => console.log('Hinweis: ' + h));
   const farbe = (K.FARBEN.find((f) => [f.id, f.name].includes(o.farbe)) || {}).hex || (/^#[0-9a-f]{3,6}$/i.test(o.farbe) ? o.farbe : '');
-  const opt = { schriften: o.design === 'herbarium' ? schriften() : '', farbe };
+  const opt = { schriften: schriften(), farbe };
   const t = K.slug(r.stunde.thema || 'Stunde');
   fs.mkdirSync(o.aus, { recursive: true });
   const dateien = [

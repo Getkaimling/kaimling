@@ -6,4 +6,4 @@
 
 **Woran du merkst, dass du es schon hast:** Du wechselst das Aussehen, ohne Inhalte anzufassen.
 
-**Status:** läuft im Ursprungsprojekt. **In kAImling:** Drei Designs im Baukern, vier in `kern/themes/`.
+**Status:** läuft im Ursprungsprojekt. **In kAImling:** Vier Designs (terminal, blaupause, atelier, werkstatt), dieselben in Baukern und `kern/themes/`; jede Farbe lässt sich per Farbton-Drehung mit gleicher Leuchtdichte einstellen.

@@ -8,7 +8,7 @@ kaimling:
   ki: ""                      # z. B. Claude Code, Codex, Copilot-Agent
   weg: neu                    # neu | abgleich
 leitlinien: AGENTS.md         # wo deine Regeln für die KI stehen
-design: klar                  # herbarium | klar | tafel
+design: terminal              # terminal | blaupause | atelier | werkstatt
 farbe: ""                     # leer oder gruen, petrol, blau, violett, beere, rot, senf, schiefer oder #rrggbb
 module:                       # kaimling = von kAImling verwaltet · eigen = deine Lösung, bei Updates nicht anfassen · aus · spaeter
   lehrerapp: kaimling

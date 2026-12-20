@@ -16,7 +16,7 @@ let fehler = 0;
 const fail = (t) => { console.error('FEHLER: ' + t); fehler++; };
 if (!loesungen.length) fail('Beispielblock hat keine Lösungen zum Prüfen');
 
-for (const design of ['herbarium', 'klar', 'tafel']) {
+for (const design of ['terminal', 'blaupause', 'atelier', 'werkstatt']) {
   const aus = fs.mkdtempSync(path.join(os.tmpdir(), 'stunde-'));
   execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--farbe', 'petrol', '--aus', aus]);
   const dateien = fs.readdirSync(aus);
@@ -48,4 +48,4 @@ for (const design of ['herbarium', 'klar', 'tafel']) {
   fs.rmSync(aus, { recursive: true, force: true });
 }
 if (fehler) process.exit(1);
-console.log('OK stunde_bauen.js: drei Designs, sechs Dateien (zwei davon Word) und Stand, keine Lösung bei der Klasse, nichts nach außen');
+console.log('OK stunde_bauen.js: vier Designs, sechs Dateien (zwei davon Word) und Stand, keine Lösung bei der Klasse, nichts nach außen');

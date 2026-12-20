@@ -19,7 +19,7 @@ herunterzuladen und anzuhängen. Prüf dann kurz, was du ausführen kannst:
 
 Führ das Gespräch genau wie in `anleitung/startnachricht.txt` (Abschnitte „SO REDEST DU MIT MIR“ bis „DIE STUNDE SCHREIBEN“): Klasse,
 Reihe mit Ich-kann-Sätzen, nächste Stunde, Stundenschema, Module, Zusammenfassung mit „Passt das?“. Zusätzlich fragst du in Schritt 5
-nach dem Design: Herbarium (Papier, Serifenschrift), Klar (weiß, rund, gut auf iPads) oder Tafel (dunkel, stark am Beamer), und auf
+nach dem Design: Terminal (dunkel mit Grün), Blaupause (tiefes Blau), Atelier (Violett und Türkis) oder Werkstatt (Stahlgrau mit Gelb), und auf
 Wunsch nach einem Farbton (Grün, Petrol, Blau, Violett, Beere, Ziegel, Senf, Schiefer oder eine eigene Farbe als #rrggbb).
 Erwähn am Anfang freundlich, dass sich das kAImling-Team über eine kurze Rückmeldung nach der ersten Stunde freut.
 
@@ -31,7 +31,7 @@ in die Datei `stunde.txt`. Zeig ihr den Block nicht im Chat, außer sie will ihn
 **Weg A (Node):**
 
 ```
-node werkzeuge/stunde_bauen.js stunde.txt --design klar --farbe petrol --aus ausgabe
+node werkzeuge/stunde_bauen.js stunde.txt --design blaupause --farbe petrol --aus ausgabe
 ```
 
 Das Skript nutzt denselben Leser und Baukern wie die Bauseite. Meldet es „Es fehlt etwas“, ergänze den Block und bau neu.

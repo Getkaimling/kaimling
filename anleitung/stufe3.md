@@ -16,8 +16,8 @@ Frag zuerst: „Hast du schon eine eigene Lösung (Skripte, Apps, eine Vorlagens
 ## 1. Einrichtungs-Interview (kurz, höchstens drei Fragen pro Nachricht)
 
 Klassen und Fächer, für die sie planen will (nur Kürzel wie „11a“ oder „FI-1“, nie Namen); Bildungsgang (Hilfe: `katalog/index.json`);
-wo das Repo liegen soll (GitHub, GitLab oder nur lokal); ob sie später eine Klassen-App im Netz will; welches Design (Herbarium, Klar,
-Tafel); welche Bausteine sie will (Übersicht mit Nutzen: `wdb/README.md`). Empfiehl für den Anfang Router, Pflegeregeln, LehrerApp, LernApp
+wo das Repo liegen soll (GitHub, GitLab oder nur lokal); ob sie später eine Klassen-App im Netz will; welches Design (Terminal, Blaupause,
+Atelier, Werkstatt); welche Bausteine sie will (Übersicht mit Nutzen: `wdb/README.md`). Empfiehl für den Anfang Router, Pflegeregeln, LehrerApp, LernApp
 und Druck; Beiräte, Morgenaufgabe, Klassen-App und Server erst, wenn die ersten Stunden laufen, weil eine WDB mit dem Alltag wachsen soll.
 
 ## 2. Eigenes Repo anlegen (nach ihrem Ja)
