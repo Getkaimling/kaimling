@@ -32,7 +32,8 @@
     AUFGABE: { phase: 'phase', titel: 'titel', text: 'text', aufgabe: 'text', aufgabentext: 'text',
       auswahl: 'auswahl', antworten: 'auswahl', optionen: 'auswahl', hilfe: 'hilfe', tipp: 'hilfe',
       hinweis: 'hilfe', loesung: 'loesung', musterloesung: 'loesung',
-      erwartungshorizont: 'loesung', musterantwort: 'loesung', erwartung: 'loesung' },
+      erwartungshorizont: 'loesung', musterantwort: 'loesung', erwartung: 'loesung',
+      ergebnis: 'ergebnis', ergebnisse: 'ergebnis', zahlergebnis: 'ergebnis', reihenfolge: 'reihenfolge', ordnen: 'reihenfolge' },
     ABSCHLUSS: { exitticket: 'exit_ticket', exit: 'exit_ticket', planb: 'plan_b' },
   };
 
@@ -140,7 +141,7 @@
       if (a) {
         abschnitt = a.name; feld = null;
         if (a.name === 'AUFGABE') {
-          aufgabe = { nr: r.aufgaben.length + 1, phase: '', titel: a.titel || '', text: '', auswahl: [], hilfe: '', loesung: '' };
+          aufgabe = { nr: r.aufgaben.length + 1, phase: '', titel: a.titel || '', text: '', auswahl: [], hilfe: '', loesung: '', ergebnis: '', reihenfolge: '' };
           r.aufgaben.push(aufgabe);
         }
         ziel = { STAND: r.stand, KLASSE: r.klasse, REIHE: r.reihe, STUNDE: r.stunde, ABSCHLUSS: r.abschluss,
@@ -247,6 +248,20 @@
         if (n === 0) r.hinweise.push(`Aufgabe ${a.nr}: keine Antwort als richtig markiert, die LernApp zeigt sie ohne Prüfung.`);
       }
       if (!a.loesung) r.hinweise.push(`Aufgabe ${a.nr}: keine Lösung.`);
+      // Ergebnis: a) 12 | b) 3,5  →  Eingabefelder, die die App prüft (nur Zahlen)
+      const erg = String(a.ergebnis || '').trim();
+      a.ergebnis = [];
+      if (erg && !a.auswahl.length) {
+        const teile = erg.split(/\s*[|;\n]\s*/).map((x) => x.replace(/^[-*•]\s*/, '').trim()).filter(Boolean);
+        const felder = teile.map(ergebnisFeld);
+        if (felder.length && felder.every(Boolean)) a.ergebnis = felder;
+        else r.hinweise.push(`Aufgabe ${a.nr}: Ergebnis ist keine Zahl, die Karte bleibt offen.`);
+      }
+      // Reihenfolge: Zeilen in der richtigen Reihenfolge  →  „in die richtige Reihenfolge tippen“
+      const rf = String(a.reihenfolge || '').split('\n').map((x) => x.replace(/^\s*([-*•]|\d+[.)])\s*/, '').trim()).filter(Boolean);
+      a.reihenfolge = [];
+      if (rf.length >= 2 && !a.auswahl.length && !a.ergebnis.length) a.reihenfolge = rf;
+      else if (rf.length) r.hinweise.push(`Aufgabe ${a.nr}: Reihenfolge braucht mindestens zwei Zeilen und keine Auswahl, die Karte bleibt offen.`);
     });
 
     if (!r.klasse.fach) r.fehlt.push('Fach');
@@ -254,6 +269,15 @@
     if (!r.aufgaben.length) r.fehlt.push('mindestens eine Aufgabe mit Text');
     r.ok = r.fehlt.length === 0;
     return abschliessen(r, text);
+  }
+
+  // „a) f'(2) = 12“, „12,5 %“, „-3“ → { label, wert, einheit }; null, wenn es keine Zahl ist
+  function ergebnisFeld(t) {
+    const m = t.match(/^(.*?)(?:=\s*)?([-−+]?\d+(?:[.,]\d+)?)\s*(%|[A-Za-zÄÖÜäöüµ°€$²³\/]{1,8})?\.?$/);
+    if (!m) return null;
+    const label = m[1].replace(/=\s*$/, '').trim();
+    if (/[\d/^]$/.test(label)) return null; // „1/2“, „2^3“ oder „3 4“: lieber offen lassen
+    return { label: label.replace(/:$/, ''), wert: parseFloat(m[2].replace('−', '-').replace(',', '.')), einheit: m[3] || '' };
   }
 
   function abschliessen(r, text) {

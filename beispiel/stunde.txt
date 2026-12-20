@@ -29,7 +29,7 @@ Vorwissen: Steigung und Differenzenquotient sind bekannt, Potenzgesetze in Grund
 ## PHASEN
 - Einstieg | 8 | Muster erkennen: Ein Ableitungsprogramm liefert Ergebnisse für x^2, x^3, x^4, die Klasse vermutet die Regel (Aufgabe 1).
 - Neues | 10 | Potenzregel gemeinsam festhalten: (x^n)' = n · x^(n-1). Eine Aufgabe zum Mitrechnen (Aufgabe 2).
-- Üben | 20 | Selbstständig üben: Steigung berechnen, Fehler finden, Potenzgesetze einbauen (Aufgaben 3 bis 5).
+- Üben | 20 | Selbstständig üben: Steigung berechnen, Schritte ordnen, Fehler finden, Potenzgesetze einbauen (Aufgaben 3 bis 6).
 - Abschluss | 7 | Exit-Ticket, kurze Sicherung.
 ## AUFGABE 1
 Phase: Einstieg
@@ -51,32 +51,44 @@ Lösung: a) f'(x) = 3x^2. b) g'(x) = 8x^7. c) h(x) = x^1, also h'(x) = 1 · x^0 
 ## AUFGABE 3
 Phase: Üben
 Titel: Steigung berechnen
-Text: Gegeben ist f(x) = x^3. a) Bestimme f'(x). b) Berechne die Steigung des Graphen an der Stelle x = 2. c) Berechne die Steigung an der Stelle x = -1.
+Text: Gegeben ist f(x) = x^3. Bestimme f'(x) und berechne damit die Steigung des Graphen a) an der Stelle x = 2, b) an der Stelle x = -1.
+Ergebnis: a) f'(2) = 12 | b) f'(-1) = 3
 Hilfe: Erst ableiten, dann die Stelle in f'(x) einsetzen. Achte bei c) auf die Klammer beim Quadrieren von -1.
-Lösung: a) f'(x) = 3x^2. b) f'(2) = 3 · 4 = 12. c) f'(-1) = 3 · (-1)^2 = 3 · 1 = 3.
+Lösung: f'(x) = 3x^2. a) f'(2) = 3 · 2^2 = 12. b) f'(-1) = 3 · (-1)^2 = 3 · 1 = 3.
 ## AUFGABE 4
+Phase: Üben
+Titel: Schritt für Schritt
+Text: Du sollst f(x) = (1)/(x^3) ableiten. Bring die Schritte in die richtige Reihenfolge.
+Reihenfolge:
+- Als Potenz schreiben: f(x) = x^(-3)
+- Exponent als Faktor nach vorn: -3 · x^(-3)
+- Exponent um 1 verkleinern: f'(x) = -3 · x^(-4)
+- Wieder als Bruch schreiben: f'(x) = (-3)/(x^4)
+Hilfe: Die Potenzregel gilt nur für Potenzen. Was muss also als Erstes passieren?
+Lösung: Erst als Potenz x^(-3) schreiben, dann Exponent nach vorn, dann Exponent um 1 verkleinern, zum Schluss wieder als Bruch: f'(x) = (-3)/(x^4).
+## AUFGABE 5
 Phase: Üben
 Titel: Fehler finden
 Text: Ein Mitschüler leitet f(x) = x^5 ab und schreibt f'(x) = 5x^5. Was ist falsch? Schreib die richtige Ableitung auf und erkläre in einem Satz, welchen Schritt er vergessen hat.
 Hilfe: Vergleiche den Exponenten im Ergebnis mit der Regel: Was soll bei n minus 1 herauskommen?
 Lösung: Richtig ist f'(x) = 5x^4. Er hat den Exponenten nicht um 1 verkleinert, sondern den alten Exponenten behalten.
-## AUFGABE 5
+## AUFGABE 6
 Phase: Üben
 Titel: Mit Bruch und Wurzel
-Text: Schreibe zuerst als Potenz um und leite dann ab: a) f(x) = 1/x^2, b) g(x) = Wurzel aus x.
-Hilfe: Nutze die Potenzgesetze: 1/x^n = x^(-n) und Wurzel aus x = x^(1/2). Die Potenzregel gilt auch für negative und gebrochene Exponenten.
-Lösung: a) f(x) = x^(-2), also f'(x) = -2x^(-3) = -2/x^3. b) g(x) = x^(1/2), also g'(x) = (1/2) · x^(-1/2) = 1/(2 · Wurzel aus x).
+Text: Schreibe zuerst als Potenz um und leite dann ab: a) f(x) = (1)/(x^2), b) g(x) = sqrt(x).
+Hilfe: Nutze die Potenzgesetze: (1)/(x^n) = x^(-n) und sqrt(x) = x^(1/2). Die Potenzregel gilt auch für negative und gebrochene Exponenten.
+Lösung: a) f(x) = x^(-2), also f'(x) = -2x^(-3) = (-2)/(x^3). b) g(x) = x^(1/2), also g'(x) = (1)/(2) · x^(-1/2) = (1)/(2 · sqrt(x)).
 ## ABSCHLUSS
-Exit-Ticket: Leite ab: f(x) = x^6 und g(x) = 1/x^3. Erwartung: f'(x) = 6x^5 und g'(x) = -3x^(-4) = -3/x^4.
+Exit-Ticket: Leite ab: f(x) = x^6 und g(x) = (1)/(x^3). Erwartung: f'(x) = 6x^5 und g'(x) = -3x^(-4) = (-3)/(x^4).
 Plan B: Reicht die Zeit nicht, wird das Exit-Ticket der Einstieg der nächsten Stunde, keine Hausaufgabe.
 ## NOTIZEN
-Vorwissen (Potenzgesetze, negative und gebrochene Exponenten) wurde angenommen, bitte prüfen. Aufgabe 5 ist für Schnelle gedacht und kann entfallen, wenn die Zeit knapp ist. Alle Lösungen wurden nachgerechnet, fachlich bin ich sicher.
+Vorwissen (Potenzgesetze, negative und gebrochene Exponenten) wurde angenommen, bitte prüfen. Aufgabe 6 ist für Schnelle gedacht und kann entfallen, wenn die Zeit knapp ist. Alle Lösungen wurden nachgerechnet, fachlich bin ich sicher.
 ENDE KAIMLING-BLOCK
 ```
 
 **Was du jetzt tust:** Kopier den Block mit dem Kopierknopf und füg ihn auf der kAImling-Bauseite ein. Dort siehst du die Vorschau, wählst dein Design und lädst LernApp und PDF herunter.
 
 **Ideen zum Anpassen:**
-- Eine Differenzierung für Schnelle: Aufgabe 5 ausbauen, z. B. mit x^(-3/2) oder allgemeinem n.
+- Eine Differenzierung für Schnelle: Aufgabe 6 ausbauen, z. B. mit x^(-3/2) oder allgemeinem n.
 - Ein anderes Schema für Stunde 2, z. B. „Beispiel mit Lücken“ für Faktor- und Summenregel, weil dort mehrere Schritte zusammenkommen.
 - Eine Aufgabe aus dem Alltag deiner Klasse: Da die Klasse im Gestaltungsbereich arbeitet, könnte die Steigung einer Kurve (z. B. Bézierkurve im Grafikprogramm) als Anwendung dienen.

@@ -23,7 +23,7 @@ const FARBEN = [['--farbe', 'petrol'], ['--haupt', '#1f5fbf', '--neben', '#d4a01
 for (const design of ['terminal', 'blaupause', 'atelier', 'werkstatt']) {
   const nr = ['terminal', 'blaupause', 'atelier', 'werkstatt'].indexOf(design);
   const aus = fs.mkdtempSync(path.join(os.tmpdir(), 'stunde-'));
-  execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--muster', MUSTER[nr], '--schrift', SCHRIFT[nr]].concat(FARBEN[nr], design === 'atelier' ? ['--ohne-rotstift'] : [], ['--aus', aus]));
+  execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--muster', MUSTER[nr], '--schrift', SCHRIFT[nr]].concat(FARBEN[nr], design === 'atelier' ? ['--ohne-rotstift'] : [], design === 'blaupause' ? ['--hell'] : [], ['--aus', aus]));
   const dateien = fs.readdirSync(aus);
   for (const anfang of ['LehrerApp_', 'LernApp_', 'Arbeitsblatt_', 'Stundenblatt_']) {
     if (!dateien.some((d) => d.startsWith(anfang))) fail(design + ': ' + anfang + '… fehlt');

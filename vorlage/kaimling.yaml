@@ -12,6 +12,7 @@ design: terminal              # terminal | blaupause | atelier | werkstatt
 haupt: ""                     # leer = Farben des Designs, sonst #rrggbb (Hauptfarbe; stunde_bauen.js --haupt)
 neben: ""                     # leer = Farben des Designs, sonst #rrggbb (Nebenfarbe; --neben)
 schrift: plakat               # klar | lesbar | code | buch | plakat (--schrift)
+grundton: dunkel              # dunkel | hell (heller Grund in der Hauptfarbe, Karten weiß; --hell)
 muster: lowpoly               # lowpoly | wellen | quadrate | waben | punkte | ringe (Hintergrund der Apps, Streifen auf dem Blatt)
 rotstift: true                # true = LehrerApp und Stundenblatt in Rot; false = überall das Design der Klasse (stunde_bauen.js --ohne-rotstift)
 module:                       # kaimling = von kAImling verwaltet · eigen = deine Lösung, bei Updates nicht anfassen · aus · spaeter

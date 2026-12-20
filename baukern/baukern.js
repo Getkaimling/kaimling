@@ -11,7 +11,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '0.2.0';
+  const VERSION = '0.3.0';
 
   // ---------- Kern holen ----------
   let PAKET = null;
@@ -71,7 +71,104 @@
       return '<p>' + z.map(inline).join('<br>') + '</p>';
     }).join('');
   }
-  function inline(s) { return esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>'); }
+  // Zeile → HTML: `code` bleibt roh, sonst Formelsatz, dann **fett**
+  function inline(s) {
+    return String(s == null ? '' : s).split(/(`[^`\n]+`)/).map((t, i) => (i % 2 ? '<code>' + esc(t.slice(1, -1)) + '</code>' : formelHtml(t)))
+      .join('').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  }
+
+  // ---------- Formelsatz ohne Bibliothek (eine Quelle für LernApp, LehrerApp, Beamer, Druck und Word) ----------
+  // Einfache Schreibweise wie in der Startnachricht: x^2, x^(n-1), x_1, x_(max), sqrt(x), √x, (Zähler)/(Nenner).
+  // Dazu die LaTeX-Befehle, die KIs gern von sich aus schreiben ($…$, \frac, \sqrt, \cdot, ^{…}, griechische Buchstaben).
+  // formel() liefert Knoten { t: text | hoch | tief | bruch | wurzel }, formelHtml() und wFormel() zeichnen sie.
+  const LATEX = { cdot: '·', times: '×', div: ':', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', approx: '≈',
+    infty: '∞', to: '→', rightarrow: '→', Rightarrow: '⇒', Leftrightarrow: '⇔', leftarrow: '←', cdots: '⋯', ldots: '…', dots: '…', degree: '°',
+    alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', lambda: 'λ', mu: 'μ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ',
+    phi: 'φ', varphi: 'φ', omega: 'ω', Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Pi: 'Π', Phi: 'Φ', in: '∈', notin: '∉', cup: '∪', cap: '∩', subset: '⊂',
+    subseteq: '⊆', emptyset: '∅', mathbb: '', percent: '%', sum: 'Σ', prod: 'Π', int: '∫', sin: 'sin', cos: 'cos', tan: 'tan', ln: 'ln', log: 'log', lim: 'lim',
+    ',': ' ', ';': ' ', ':': ' ', '!': '', ' ': ' ', quad: ' ', qquad: ' ', '{': '{', '}': '}', '%': '%', '$': '$', '_': '_', '&': '&', '#': '#' };
+  const FORMEL_BASIS = /[A-Za-z0-9′'')\]}α-ωΑ-Ω]$/;
+  function klammerEnde(s, i, auf, zu) { // s[i] === auf → Index der passenden schließenden Klammer oder -1
+    for (let n = 0, j = i; j < s.length; j++) { if (s[j] === auf) n++; else if (s[j] === zu && --n === 0) return j; }
+    return -1;
+  }
+  function formel(s, latex) {
+    s = String(s == null ? '' : s);
+    const out = []; let buf = '';
+    const text = (x) => { buf += x; };
+    const knoten = (k) => { if (buf) out.push({ t: 'text', s: buf }); buf = ''; out.push(k); };
+    const gruppe = (i) => { // Argument ab i: {…}, sonst ein Zeichen; liefert [inhalt, neues i]
+      while (s[i] === ' ') i++;
+      if (s[i] === '{') { const j = klammerEnde(s, i, '{', '}'); if (j > 0) return [s.slice(i + 1, j), j + 1]; }
+      if (s[i] === '\\') { const m = /^\\([A-Za-z]+|.)/.exec(s.slice(i)); if (m) return [m[0], i + m[0].length]; }
+      return [s[i] || '', i + 1];
+    };
+    let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (!latex) { // LaTeX-Abschnitte $…$, $$…$$, \(…\)
+        const m = /^(\$\$([^$]+)\$\$|\$([^$\n]+?)\$|\\\((.+?)\\\))/.exec(s.slice(i));
+        if (m && /\\|\^|_|\{/.test(m[2] || m[3] || m[4])) { knoten({ t: 'liste', k: formel(m[2] || m[3] || m[4], true) }); i += m[0].length; continue; }
+      }
+      if (latex && c === '\\') {
+        const m = /^\\([A-Za-z]+|.)/.exec(s.slice(i)); if (!m) { i++; continue; }
+        const name = m[1]; i += m[0].length;
+        if (/^[dt]?frac$/.test(name)) { const [a, j] = gruppe(i); const [b, k] = gruppe(j); knoten({ t: 'bruch', z: formel(a, true), n: formel(b, true) }); i = k; continue; }
+        if (name === 'sqrt') {
+          let wo = '';
+          if (s[i] === '[') { const j = s.indexOf(']', i); if (j > 0) { wo = s.slice(i + 1, j); i = j + 1; } }
+          const [a, j] = gruppe(i); knoten({ t: 'wurzel', x: formel(a, true), wo }); i = j; continue;
+        }
+        if (/^(text|textrm|mathrm|mathbf|mathit|operatorname|boldsymbol|mathbb)$/.test(name)) { const [a, j] = gruppe(i); knoten({ t: 'liste', k: formel(a, true) }); i = j; continue; }
+        if (name === 'left' || name === 'right' || name === 'big' || name === 'Big') { if (s[i] === '.') i++; continue; }
+        text(Object.prototype.hasOwnProperty.call(LATEX, name) ? LATEX[name] : name); continue;
+      }
+      if (latex && (c === '{' || c === '}')) { i++; continue; }
+      if ((c === '^' || c === '_') && (latex || FORMEL_BASIS.test(buf) || (!buf && out.length))) {
+        const t = c === '^' ? 'hoch' : 'tief'; let inhalt = null, j = i + 1;
+        if (s[j] === '{') { const e = klammerEnde(s, j, '{', '}'); if (e > 0) { inhalt = s.slice(j + 1, e); j = e + 1; } }
+        else if (s[j] === '(' && !latex) { const e = klammerEnde(s, j, '(', ')'); if (e > 0) { inhalt = s.slice(j + 1, e); j = e + 1; } }
+        else if (latex) { const [a, e] = gruppe(j); inhalt = a; j = e; }
+        else {
+          const m = (t === 'hoch' ? /^[-+−]?(\d+(?:[.,]\d+)?|[A-Za-z](?![A-Za-z0-9_]))/ : /^(\d+|[A-Za-z])(?![A-Za-z0-9_])/).exec(s.slice(j));
+          if (m) { inhalt = m[0]; j += m[0].length; }
+        }
+        if (inhalt != null && inhalt !== '') { knoten({ t, k: formel(inhalt, latex) }); i = j; continue; }
+      }
+      if (!latex) {
+        const w = /^(sqrt|√)\(/.exec(s.slice(i));
+        if (w && (w[1] === '√' || !/[A-Za-z]$/.test(buf))) {
+          const a = i + w[0].length - 1, e = klammerEnde(s, a, '(', ')');
+          if (e > 0) { knoten({ t: 'wurzel', x: formel(s.slice(a + 1, e)), wo: '' }); i = e + 1; continue; }
+        }
+        if (c === '√') { const m = /^√([A-Za-z0-9]+)/.exec(s.slice(i)); if (m) { knoten({ t: 'wurzel', x: formel(m[1]), wo: '' }); i += m[0].length; continue; } }
+        if (c === '(') { // (Zähler)/(Nenner) → gestapelter Bruch
+          const e = klammerEnde(s, i, '(', ')');
+          if (e > 0 && s[e + 1] === '/' && s[e + 2] === '(') {
+            const e2 = klammerEnde(s, e + 2, '(', ')');
+            if (e2 > 0) { knoten({ t: 'bruch', z: formel(s.slice(i + 1, e)), n: formel(s.slice(e + 3, e2)) }); i = e2 + 1; continue; }
+          }
+        }
+      }
+      text(c); i++;
+    }
+    if (buf) out.push({ t: 'text', s: buf });
+    return out;
+  }
+  function formelHtml(s) {
+    const zeichnen = (ks) => ks.map((k) => {
+      if (k.t === 'text') return esc(k.s);
+      if (k.t === 'liste') return zeichnen(k.k);
+      if (k.t === 'hoch') return '<sup>' + zeichnen(k.k) + '</sup>';
+      if (k.t === 'tief') return '<sub>' + zeichnen(k.k) + '</sub>';
+      if (k.t === 'bruch') return '<span class="kf-b"><span>' + zeichnen(k.z) + '</span><span>' + zeichnen(k.n) + '</span></span>';
+      return '<span class="kf-w">' + (k.wo ? '<sup>' + esc(k.wo) + '</sup>' : '') + '√<span>' + zeichnen(k.x) + '</span></span>';
+    }).join('');
+    return zeichnen(formel(s));
+  }
+  const FORMEL_CSS = '.kf-b{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;margin:0 .12em;line-height:1.15}' +
+    '.kf-b>span{display:block;padding:0 .15em}.kf-b>span:first-child{border-bottom:.08em solid currentColor}' +
+    '.kf-w{white-space:nowrap}.kf-w>span{border-top:.08em solid currentColor;padding:.05em .08em 0 .1em;margin-left:-.06em}.kf-w>sup{margin-right:-.35em;font-size:.6em}';
   function norm(s) {
     return String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
       .replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
@@ -221,6 +318,14 @@
         const optionen = a.auswahl.map((x) => inline(x.text));
         c.aufgabe = ri.length > 1 ? { typ: 'mehrfach', frage: '', optionen, richtig: ri } : { typ: 'auswahl', frage: '', optionen, richtig: ri[0] };
         c.pruefbar = true;
+      } else if (a.ergebnis && a.ergebnis.length) {
+        c.aufgabe = { typ: 'zahl', frage: '', felder: a.ergebnis.map((f) => ({ label: (f.label ? inline(f.label) : '') + (f.einheit && f.einheit !== '%' ? ' (in ' + esc(f.einheit) + ')' : ''),
+          loesung: f.wert, prozent: f.einheit === '%' ? true : undefined })) };
+        c.pruefbar = true;
+      } else if (a.reihenfolge && a.reihenfolge.length) {
+        const zeilen = a.reihenfolge.map((z) => inline(z));
+        c.aufgabe = { typ: 'ordnen', frage: '', zeilen, html: true, code: a.reihenfolge.some((z) => /`|[;{}]|^\s*(def|for|if|while|print|return|SELECT|int|var|let|const|public)\b/.test(z)) };
+        c.pruefbar = true;
       }
       if (mitLoesung && a.loesung) c.loesung = html(a.loesung);
       c._nr = a.nr;
@@ -228,6 +333,29 @@
     });
     if (r.abschluss.exit_ticket) k.push({ k: BUCHST[k.length] || String(k.length + 1), gruppe: 'Exit-Ticket', titel: 'Exit-Ticket', text: html(r.abschluss.exit_ticket), hilfen: [], pflicht: true });
     return k;
+  }
+  // Was zur prüfbaren Aufgabe gehört, für LehrerApp und Druck (die LernApp zeichnet der Kern):
+  // Auswahl als Kästchen, Ergebnis nur für die Lehrkraft, Reihenfolge gemischt (Lernende) bzw. richtig (Lehrkraft).
+  function aufgabeExtra(t, mitL, kasten) {
+    if (!t) return '';
+    if (t.typ === 'auswahl' || t.typ === 'mehrfach') {
+      const r = [].concat(t.richtig);
+      return kasten ? '<ul class="wahl">' + t.optionen.map((x, j) => `<li>${mitL && r.includes(j) ? '☒' : '☐'} ${x}</li>`).join('') + '</ul>'
+        : '<ul>' + t.optionen.map((x, j) => '<li>' + (r.includes(j) ? '<b>' + x + ' ✓</b>' : x) + '</li>').join('') + '</ul>';
+    }
+    if (t.typ === 'zahl') return mitL ? '<p><b>Ergebnis:</b> ' + t.felder.map((f) => (f.label ? f.label + ' ' : '') + String(f.loesung).replace('.', ',') + (f.prozent ? ' %' : '')).join(' · ') + '</p>' : '';
+    if (t.typ === 'ordnen') {
+      if (mitL) return '<p><b>Richtige Reihenfolge:</b></p><ol>' + t.zeilen.map((z) => '<li>' + z + '</li>').join('') + '</ol>';
+      return '<p class="klein">Nummeriere in der richtigen Reihenfolge.</p><ul class="wahl">' + gemischt(t.zeilen).map((z) => '<li>☐ ' + z + '</li>').join('') + '</ul>';
+    }
+    return '';
+  }
+  // feste Mischung (gleiches Blatt bei jedem Bau), nie die richtige Reihenfolge
+  function gemischt(l) {
+    const h = (x) => [...x].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
+    let m = l.map((x, i) => [h(x + i), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    if (m.every((x, i) => x === l[i])) m = l.slice(1).concat(l[0]);
+    return m;
   }
   const fachName = (r) => r.klasse.fach || 'Unterricht';
   const modulId = (r) => 'stunde.' + slug(r.stunde.thema);
@@ -404,6 +532,7 @@
 <style id="core-css">${P.coreCss}</style>
 <style id="tag-css">${th.css}</style>
 <style id="schrift-css">${schriftCss(opt.schrift, opt.fonts)}</style>
+<style id="formel-css">${FORMEL_CSS}</style>
 <style id="glas-css">body:not(.hell) main .card:not(.mod),body:not(.hell) main .glas{background:rgba(19,16,31,.86);background:color-mix(in srgb,var(--bg) 86%,transparent)}#pm-nav a[data-nav="start"]{display:none}</style>
 </head>
 <body>
@@ -671,7 +800,7 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
       const sus = ks.length ? 'Bearbeitet ' + (ks.length > 1 ? 'die Karten ' + ks.map((c) => c.k).join(', ') : 'Karte ' + ks[0].k) + ' in der LernApp.' : inline(p.was || p.name);
       const o = { t: p.name || ('Phase ' + (i + 1)), min: p.minuten || 5, ich, sus, loesung: '' };
       if (ks.length) o.aufgaben = { modul: thema, id: modulId(r), karten: ks.map((c) => ({ k: c.k, gruppe: c.gruppe, titel: c.titel, pflicht: true, partner: false, rechner: false,
-        pruefbar: !!c.pruefbar, grafik: '', text: c.text + (c.aufgabe ? '<ul>' + c.aufgabe.optionen.map((x, j) => '<li>' + ([].concat(c.aufgabe.richtig).includes(j) ? '<b>' + x + ' ✓</b>' : x) + '</li>').join('') + '</ul>' : ''),
+        pruefbar: !!c.pruefbar, grafik: '', text: c.text + aufgabeExtra(c.aufgabe, true, false),
         hilfen: c.hilfen, loesung: c.loesung || '', fehler: [] })) };
       return o;
     });
@@ -694,7 +823,7 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
     const tag = tagAusBlock(r, designId, opt);
     const th = d.thema;
     const core = P.coreCss;
-    const themen = {}; themen[d.id] = { css: /:root\{[\s\S]*?\}/.exec(core)[0] + '\n' + th.css + '\n' + schriftCss(opt.schrift, opt.fonts), hg: th.hg, akz: th.akz, funk: th.funk };
+    const themen = {}; themen[d.id] = { css: /:root\{[\s\S]*?\}/.exec(core)[0] + '\n' + th.css + '\n' + schriftCss(opt.schrift, opt.fonts) + '\n' + FORMEL_CSS, hg: th.hg, akz: th.akz, funk: th.funk };
     const pixel = { figur: {}, pult: '', sitzt: '', laeuft: '', themen, lowpoly: lowpolyJs(geruest) };
     // Datum: Die Stunde liegt heute zur gewählten Uhrzeit, solange sie noch nicht vorbei ist (dann zählt die LehrerApp
     // herunter und läuft zur Stunde von selbst). Ist sie heute schon vorbei, liegt sie morgen: Die LehrerApp zeigt dann
@@ -712,7 +841,7 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
     let g = geruest.replace('<span class="plakette">LEHRKRAFT</span>', '');
     const titel = 'LehrerApp – ' + (r.stunde.thema || 'Stunde');
     g = g.split('{{TITEL}}').join(esc(titel)).split('{{KOPF}}').join('LehrerApp')
-      .replace('<!--{{KOPFKNOEPFE}}-->', () => knoepfe).replace('<!--{{INHALT}}-->', '').replace('/*{{EXTRA_CSS}}*/', () => schriftCss(opt.schrift, opt.fonts)).replace('<!--{{SKRIPT}}-->', () => skript);
+      .replace('<!--{{KOPFKNOEPFE}}-->', () => knoepfe).replace('<!--{{INHALT}}-->', '').replace('/*{{EXTRA_CSS}}*/', () => schriftCss(opt.schrift, opt.fonts) + FORMEL_CSS).replace('<!--{{SKRIPT}}-->', () => skript);
     if (/\{\{[A-Z_]+\}\}/.test(g)) throw new Error('Gerüst: Platzhalter nicht ersetzt');
     return g;
   }
@@ -757,8 +886,8 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<scr
     const ph = zuordnen(r);
     const kartenHtml = (c, mitL) => {
       let h = `<div class="karte"><h2><span class="k">${esc(c.k)}</span>${esc(c.titel)}</h2>${c.text}`;
-      if (c.aufgabe) h += '<ul class="wahl">' + c.aufgabe.optionen.map((x, j) => `<li>${mitL && [].concat(c.aufgabe.richtig).includes(j) ? '☒' : '☐'} ${x}</li>`).join('') + '</ul>';
-      else if (!mitL) h += '<div class="linien"></div>';
+      h += aufgabeExtra(c.aufgabe, mitL, true);
+      if (!mitL && (!c.aufgabe || c.aufgabe.typ === 'zahl')) h += '<div class="linien"></div>';
       if (mitL && c.hilfen.length) h += '<p class="klein"><b>Hilfe:</b> ' + c.hilfen.join(' ').replace(/<\/?p>/g, '') + '</p>';
       if (mitL && c.loesung) h += '<div class="loesung"><b>Lösung:</b>' + c.loesung + '</div>';
       return h + '</div>';
@@ -817,7 +946,8 @@ th{font:700 10pt ${SZ.text};background:${T.lbg}}
 .namen{display:flex;gap:6mm;font-size:9pt;color:#4a5272;margin:0 0 3mm;max-width:160mm}.namen span{flex:1;border-bottom:.3mm solid #1d284c;padding-bottom:4mm}
 .druckknopf{position:fixed;top:12px;right:12px;z-index:5;font:700 14px system-ui,sans-serif;background:#1d284c;color:#fff;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;min-height:44px}
 @media screen{body{padding:16px 0}.seite{margin:0 auto 16px;box-shadow:0 4px 20px rgba(0,0,0,.18)}}
-@media print{html{background:none}.druckknopf{display:none}.seite{margin:0;box-shadow:none}}`;
+@media print{html{background:none}.druckknopf{display:none}.seite{margin:0;box-shadow:none}}
+${FORMEL_CSS}`;
     const daten = { lehrer, kopf: kopfzeile, fuss: [klasse, fachName(r)].filter(Boolean).join(' · ') + (lehrer ? ' · Nur für die Lehrkraft' : ''), seiten };
     // Seiten füllen: Schülerseiten höchstens zwei Blöcke, jeder bekommt die halbe Fläche (wie druck_bauen.py);
     // passt ein Block nicht in seine Hälfte, kommt er allein auf eine Seite. Lehrkraft: so viele Blöcke, wie passen.
@@ -875,8 +1005,44 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
         let rpr = fett ? '<w:b/>' : '';
         if (/^`.*`$/.test(t)) { t = t.slice(1, -1); rpr += '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>'; }
         else if (/^\*\*.*\*\*$/.test(t)) { t = t.slice(2, -2); rpr = '<w:b/>'; }
-        return '<w:r>' + (rpr ? '<w:rPr>' + rpr + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>';
+        if (rpr.includes('Consolas')) return '<w:r><w:rPr>' + rpr + '</w:rPr><w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>';
+        return wFormel(formel(t), rpr);
       }).join('')).join('');
+  }
+  // Formelsatz im Word: Hoch- und Tiefzahlen als normale Läufe, Brüche und Wurzeln als Word-Formel (OMML)
+  function wFormel(ks, rpr) {
+    const lauf = (t, extra) => '<w:r>' + (rpr || extra ? '<w:rPr>' + (rpr || '') + (extra || '') + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + xesc(t) + '</w:t></w:r>';
+    const flach = (ks2) => ks2.map((k) => (k.t === 'text' ? k.s : k.t === 'liste' ? flach(k.k) : k.t === 'hoch' ? '^' + flach(k.k) : k.t === 'tief' ? '_' + flach(k.k) :
+      k.t === 'bruch' ? '(' + flach(k.z) + ')/(' + flach(k.n) + ')' : '√(' + flach(k.x) + ')')).join('');
+    const mr = (t) => (t ? '<m:r><m:t xml:space="preserve">' + xesc(t) + '</m:t></m:r>' : '');
+    const mathe = (ks2) => { // Knotenliste → OMML; Hoch/Tief nehmen das letzte Zeichen (oder die letzte Klammer) davor als Basis
+      const teile = [];
+      ks2.forEach((k) => {
+        if (k.t === 'text') teile.push(mr(k.s));
+        else if (k.t === 'liste') teile.push(mathe(k.k));
+        else if (k.t === 'bruch') teile.push('<m:f><m:num>' + mathe(k.z) + '</m:num><m:den>' + mathe(k.n) + '</m:den></m:f>');
+        else if (k.t === 'wurzel') teile.push('<m:rad><m:radPr>' + (k.wo ? '' : '<m:degHide m:val="1"/>') + '</m:radPr><m:deg>' + mr(k.wo) + '</m:deg><m:e>' + mathe(k.x) + '</m:e></m:rad>');
+        else {
+          let basis = '';
+          const letzt = teile.length ? teile[teile.length - 1] : '';
+          const m = /<m:r><m:t xml:space="preserve">([\s\S]*)<\/m:t><\/m:r>$/.exec(letzt);
+          if (m && m[1]) { const roh = m[1]; teile[teile.length - 1] = letzt.slice(0, letzt.length - m[0].length) + mr(roh.slice(0, -1)); basis = mr(roh.slice(-1)); }
+          else if (letzt) { teile.pop(); basis = letzt; }
+          const tag = k.t === 'hoch' ? 'sSup' : 'sSub', arg = k.t === 'hoch' ? 'sup' : 'sub';
+          teile.push('<m:' + tag + '><m:e>' + basis + '</m:e><m:' + arg + '>' + mathe(k.k) + '</m:' + arg + '></m:' + tag + '>');
+        }
+      });
+      return teile.join('');
+    };
+    return ks.map((k) => {
+      if (k.t === 'text') return lauf(k.s);
+      if (k.t === 'hoch' || k.t === 'tief') {
+        const innen = k.k.some((x) => x.t === 'bruch' || x.t === 'wurzel');
+        return innen ? lauf((k.t === 'hoch' ? '^(' : '_(') + flach(k.k) + ')') : lauf(flach(k.k), '<w:vertAlign w:val="' + (k.t === 'hoch' ? 'superscript' : 'subscript') + '"/>');
+      }
+      if (k.t === 'liste') return wFormel(k.k, rpr);
+      return '<m:oMath>' + mathe([k]) + '</m:oMath>';
+    }).join('');
   }
   function wAbs(inhalt, stil, ppr) { return '<w:p>' + (stil || ppr ? '<w:pPr>' + (stil ? '<w:pStyle w:val="' + stil + '"/>' : '') + (ppr || '') + '</w:pPr>' : '') + inhalt + '</w:p>'; }
   function wTabelle(zeilen, breiten, akz) {
@@ -912,8 +1078,14 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     r.aufgaben.forEach((a) => {
       k.push(wAbs(wLaeufe(a.nr + '. ' + (a.titel || '')), 'Heading2'));
       if (a.text) k.push(wAbs(wLaeufe(a.text)));
-      if (a.auswahl.length) a.auswahl.forEach((x) => k.push(wAbs(wLaeufe((lehrer && x.richtig ? '☒ ' : '☐ ') + x.text), '', '<w:ind w:left="300"/><w:spacing w:after="60"/>')));
-      else if (!lehrer) k.push(linien(4));
+      const einzug = '<w:ind w:left="300"/><w:spacing w:after="60"/>';
+      if (a.auswahl.length) a.auswahl.forEach((x) => k.push(wAbs(wLaeufe((lehrer && x.richtig ? '☒ ' : '☐ ') + x.text), '', einzug)));
+      else if (a.reihenfolge && a.reihenfolge.length) {
+        if (!lehrer) k.push(wAbs(wLaeufe('Nummeriere in der richtigen Reihenfolge.'), '', '<w:rPr><w:color w:val="' + mut + '"/></w:rPr>'));
+        (lehrer ? a.reihenfolge : gemischt(a.reihenfolge)).forEach((z, i) => k.push(wAbs(wLaeufe((lehrer ? (i + 1) + '. ' : '☐ ') + z), '', einzug)));
+      } else if (!lehrer) k.push(linien(4));
+      if (lehrer && a.ergebnis && a.ergebnis.length) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Ergebnis: </w:t></w:r>' +
+        wLaeufe(a.ergebnis.map((f) => (f.label ? f.label + ' ' : '') + String(f.wert).replace('.', ',') + (f.einheit ? ' ' + f.einheit : '')).join(' · '))));
       if (lehrer && a.hilfe) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Hilfe: </w:t></w:r>' + wLaeufe(a.hilfe), '', '<w:rPr><w:color w:val="' + mut + '"/></w:rPr>'));
       if (lehrer && a.loesung) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Lösung</w:t></w:r><w:r><w:br/></w:r>' + wLaeufe(a.loesung), '', rand + '<w:shd w:val="clear" w:color="auto" w:fill="' + hx(T.lbg) + '"/>'));
     });
@@ -921,7 +1093,7 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     if (lehrer && r.abschluss.plan_b) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Plan B: </w:t></w:r>' + wLaeufe(r.abschluss.plan_b)));
     if (lehrer && r.notizen) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Notizen: </w:t></w:r>' + wLaeufe(r.notizen)));
     const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-    const RN = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    const RN = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"';
     const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + ' ' + RN + '><w:body>' + k.join('') +
       '<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
     const stil = (id, name, rpr, ppr) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>' +
@@ -973,7 +1145,7 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     return z.join('\n');
   }
 
-  const api = { VERSION, DESIGNS, FARBEN, STANDARD, VORLAGEN, farbenAus, SCHRIFTEN, SCHRIFT_STANDARD, SCHRIFT_DATEIEN, schriftCss, MUSTER, MUSTER_STANDARD, musterFormen, musterSvg, musterPng, design, thema, kontrast, lum, leitfarbe, lehrerApp, lernApp, druck, word, standBlock, slug, zuordnen, karten,
+  const api = { VERSION, formel, formelHtml, FORMEL_CSS, DESIGNS, FARBEN, STANDARD, VORLAGEN, farbenAus, SCHRIFTEN, SCHRIFT_STANDARD, SCHRIFT_DATEIEN, schriftCss, MUSTER, MUSTER_STANDARD, musterFormen, musterSvg, musterPng, design, thema, kontrast, lum, leitfarbe, lehrerApp, lernApp, druck, word, standBlock, slug, zuordnen, karten,
     kernPaketAusOrdner, FLICKEN_CORE, FLICKEN_LEHRER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.kaimlingBaukern = api;
