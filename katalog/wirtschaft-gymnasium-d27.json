@@ -1,0 +1,147 @@
+{
+ "id": "wirtschaft-gymnasium-d27",
+ "name": "Allgemeine Hochschulreife, Berufliches Gymnasium Wirtschaft und Verwaltung (Schwerpunkt Betriebswirtschaftslehre)",
+ "art": "Berufliches Gymnasium",
+ "anlage": "D 27",
+ "land": "NRW",
+ "dauer_jahre": 3,
+ "abschluesse": [
+  "Allgemeine Hochschulreife"
+ ],
+ "planart": "Kursthemen je Halbjahr",
+ "faecher": [
+  {
+   "name": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "bereich": "berufsbezogen (Leistungskurs, profilbildend)"
+  },
+  {
+   "name": "Mathematik",
+   "bereich": "berufsbezogen",
+   "hinweis": "Leistungs- oder Grundkurs",
+   "plaene": [
+    "d-wuv-mathematik-lk",
+    "d-wuv-mathematik-gk"
+   ]
+  },
+  {
+   "name": "Englisch",
+   "bereich": "berufsbezogen",
+   "hinweis": "Leistungs- oder Grundkurs",
+   "plaene": [
+    "d-wuv-englisch-lk",
+    "d-wuv-englisch-gk"
+   ]
+  },
+  {
+   "name": "Volkswirtschaftslehre",
+   "bereich": "berufsbezogen",
+   "plaene": [
+    "d-wuv-vwl-gk"
+   ]
+  },
+  {
+   "name": "Wirtschaftsinformatik",
+   "bereich": "berufsbezogen",
+   "plaene": [
+    "d-wuv-wirtschaftsinformatik-gk"
+   ]
+  },
+  {
+   "name": "Biologie",
+   "bereich": "berufsbezogen",
+   "plaene": [
+    "d-wuv-biologie-gk"
+   ]
+  },
+  {
+   "name": "Zweite Fremdsprache (Französisch, Spanisch, Niederländisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch",
+   "bereich": "berufsuebergreifend",
+   "hinweis": "Leistungs- oder Grundkurs",
+   "plaene": [
+    "d-wuv-deutsch-lk",
+    "d-wuv-deutsch-gk"
+   ]
+  },
+  {
+   "name": "Gesellschaftslehre mit Geschichte",
+   "bereich": "berufsuebergreifend",
+   "plaene": [
+    "d-wuv-glg-gk"
+   ]
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend"
+  },
+  {
+   "name": "Sport",
+   "bereich": "berufsuebergreifend"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Das Unternehmen als System",
+   "jahr": "11",
+   "fach": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "titel_eigen": true
+  },
+  {
+   "nr": "11.2",
+   "titel": "Einen Kundenauftrag abwickeln",
+   "jahr": "11",
+   "fach": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.1",
+   "titel": "Leistungserstellung, Kosten- und Leistungsrechnung",
+   "jahr": "12",
+   "fach": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.2",
+   "titel": "Absatz und Investition",
+   "jahr": "12",
+   "fach": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.1",
+   "titel": "Finanzierung und Jahresabschluss",
+   "jahr": "13",
+   "fach": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.2",
+   "titel": "Veränderungsprozesse im Unternehmen",
+   "jahr": "13",
+   "fach": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungspläne Berufliches Gymnasium Wirtschaft und Verwaltung (D 27, D 28)",
+   "url": "https://berufsbildung.nrw.de/bildungsgaenge-bildungsplaene/bildungsplaene-berufliches-gymnasium-und-fachoberschule-anlage-d-12"
+  },
+  {
+   "titel": "Lehrplan Betriebswirtschaftslehre (Heft 45602)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/lp_betriebswirtschaftslehre.pdf"
+  }
+ ],
+ "hinweise": [
+  "Alle Pläne sind Bildungspläne zur Erprobung (2006–2014). Ab 2027/28 wird daraus D 8 der neuen Anlage D mit neuen Plänen.",
+  "BWL ist immer Leistungskurs; der zweite Leistungskurs ist Mathematik, Englisch oder Deutsch (je nach Schule).",
+  "Stundentafel nicht geprüft; Fächer aus der Planseite.",
+  "Kursthemen BWL als gekürzte Stichworte (titel_eigen); im Plan je Halbjahr 4 bis 10 Unterthemen.",
+  "Plan Sport (Heft 45005, 2006) ist nach Kompetenzbereichen gegliedert, ohne Halbjahresthemen."
+ ],
+ "stand": "2026-12-20"
+}

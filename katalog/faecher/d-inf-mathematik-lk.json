@@ -1,0 +1,61 @@
+{
+ "id": "d-inf-mathematik-lk",
+ "name": "Mathematik, 1. Leistungskurs (Berufliches Gymnasium, Informatik)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "D",
+ "land": "NRW",
+ "fachbereich": "Informatik",
+ "heft": "45204",
+ "plan": "2007",
+ "planart": "Kursthemen je Halbjahr",
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Von Daten zu Funktionen",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "11.2",
+   "titel": "Folgen; mittlere und lokale Änderungsrate; Eigenschaften von Funktionen I",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.1",
+   "titel": "Eigenschaften von Funktionen II; Funktionsgleichungen; Integration I",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.2",
+   "titel": "Integration II; Wahrscheinlichkeit; Binomial- und Normalverteilung; Hypothesentests",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.1",
+   "titel": "Zahlentheorie und Kryptologie; Objekte im Raum; affine Abbildungen mit Matrizen",
+   "jahr": "13",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.2",
+   "titel": "Vernetzende Wiederholung",
+   "jahr": "13",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Mathematik, 1. Leistungskurs (Berufliches Gymnasium, Informatik)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/mathe_1lk_inf_lp_2.pdf"
+  }
+ ],
+ "hinweise": [
+  "Bildungsplan zur Erprobung; ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8), dann kommen neue Pläne.",
+  "Titel sind gekürzte Stichworte (titel_eigen).",
+  "Aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

@@ -1,0 +1,62 @@
+{
+ "id": "d-tun-glg-gk",
+ "name": "Gesellschaftslehre mit Geschichte, Grundkurs (Berufliches Gymnasium, Technik)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "D",
+ "land": "NRW",
+ "fachbereich": "Technik",
+ "heft": "45417",
+ "plan": "2012",
+ "planart": "Kursthemen je Halbjahr",
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Demokratie",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "11.2",
+   "titel": "Technikentwicklung und Industrialisierung",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.1",
+   "titel": "Soziale Gerechtigkeit",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.2",
+   "titel": "Arbeit und Beruf",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.1",
+   "titel": "Globalisierung nach 1945",
+   "jahr": "13",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.2",
+   "titel": "Ressourcenknappheit",
+   "jahr": "13",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Gesellschaftslehre mit Geschichte, Grundkurs (Berufliches Gymnasium, Technik)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/teil3_glg_technik_gk.pdf"
+  }
+ ],
+ "hinweise": [
+  "Bildungsplan zur Erprobung; ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8), dann kommen neue Pläne.",
+  "Plan nennt nur Technik-Bildungsgänge; für Informatik vermutlich ebenso genutzt.",
+  "Titel sind gekürzte Stichworte (titel_eigen).",
+  "Aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

@@ -20,7 +20,10 @@
   {
    "name": "Mathematik",
    "bereich": "berufsbezogen (Leistungskurs)",
-   "stunden": "3/3/5/5/5/5 Wochenstunden"
+   "stunden": "3/3/5/5/5/5 Wochenstunden",
+   "plaene": [
+    "d-inf-mathematik-lk"
+   ]
   },
   {
    "name": "Technische Informatik",
@@ -45,12 +48,18 @@
   {
    "name": "Wirtschaftslehre",
    "bereich": "berufsbezogen",
-   "stunden": "2 Wochenstunden, Stufe 14: 4"
+   "stunden": "2 Wochenstunden, Stufe 14: 4",
+   "plaene": [
+    "d-tun-wirtschaftslehre-gk"
+   ]
   },
   {
    "name": "Englisch",
    "bereich": "berufsbezogen",
-   "stunden": "3 Wochenstunden"
+   "stunden": "3 Wochenstunden",
+   "plaene": [
+    "d-inf-englisch-gk"
+   ]
   },
   {
    "name": "Zweite Fremdsprache",
@@ -65,12 +74,18 @@
   {
    "name": "Deutsch",
    "bereich": "berufsuebergreifend",
-   "stunden": "3 Wochenstunden"
+   "stunden": "3 Wochenstunden",
+   "plaene": [
+    "d-inf-deutsch-gk"
+   ]
   },
   {
    "name": "Gesellschaftslehre mit Geschichte",
    "bereich": "berufsuebergreifend",
-   "stunden": "2 Wochenstunden"
+   "stunden": "2 Wochenstunden",
+   "plaene": [
+    "d-tun-glg-gk"
+   ]
   },
   {
    "name": "Religionslehre",
@@ -149,7 +164,7 @@
  "hinweise": [
   "Wochenstunden je Halbjahr 11.1 bis 13.2; Abitur am Ende von 13, danach 12 Wochen Betriebspraktikum (Stufe 14) mit zweiter Teilprüfung.",
   "Abiturfächer: Mathematik (LK), Technische Informatik (LK), Deutsch oder Englisch, Gesellschaftslehre oder Religionslehre.",
-  "Lehrplan Technische Informatik ist ein Erprobungsplan von 2010; die übrigen Fächer haben eigene Kurspläne, noch nicht erfasst.",
+  "Lehrplan Technische Informatik ist ein Erprobungsplan von 2010; Mathematik, Deutsch, Englisch, Gesellschaftslehre und Wirtschaftslehre unter faecher/.",
   "Ab 2027/28 wird Anlage D zu Basis-Bildungsgängen zusammengefasst (8. Änderungsverordnung, Entwurf); neue Informatik-Pläne erst ab 2030 angekündigt."
  ],
  "stand": "2026-12-20"

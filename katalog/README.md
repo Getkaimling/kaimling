@@ -24,15 +24,19 @@ Formulierungen aus den Plänen. Wer Inhalte einer Anforderungssituation oder ein
 Enthalten sind: Informationstechnische Assistent:in mit Fachhochschulreife (Anlage C 1) und mit Abitur (Anlage D 3a);
 Fachinformatiker:in; Metallbauer:in, Konstruktionsmechaniker:in, Kraftfahrzeugmechatroniker:in,
 Land- und Baumaschinenmechatroniker:in; Anlagenmechaniker:in SHK; Elektroniker:in Energie- und Gebäudetechnik;
-Maurer:in; Maler:in und Lackierer:in; Elektroniker:in für Betriebstechnik.
+Maurer:in; Maler:in und Lackierer:in; Elektroniker:in für Betriebstechnik; Berufliches Gymnasium Informatik (D 21)
+und Wirtschaft und Verwaltung mit BWL (D 27).
 
 Fachpläne der allgemeinen Fächer: Anlage A (Fachklassen, Fachbereich Technik/Naturwissenschaften; Englisch aus dem
 Heft Informatik, evangelische Religionslehre aus Wirtschaft und Verwaltung, weil die Technik-Hefte online fehlen):
 Deutsch/Kommunikation, Politik/Gesellschaftslehre, katholische und evangelische Religionslehre,
-Sport/Gesundheitsförderung, Englisch. Anlage C 1 (Fachbereich Informatik, Pläne 2024): Mathematik, Deutsch/Kommunikation,
+Sport/Gesundheitsförderung, Englisch, Wirtschafts- und Betriebslehre. Anlage C 1 (Fachbereich Informatik, Pläne 2024): Mathematik, Deutsch/Kommunikation,
 Englisch, Politik/Gesellschaftslehre, Sport/Gesundheitsförderung, Wirtschaftslehre, katholische und evangelische
-Religionslehre. Noch offen: Wirtschafts- und Betriebslehre (Anlage A), Praktische Philosophie, islamische
-Religionslehre, die Kurspläne der Anlage D.
+Religionslehre. Anlage D (Berufliches Gymnasium, Erprobungspläne 2006–2012, Kursthemen je Halbjahr): Mathematik, Deutsch, Englisch
+als Leistungs- bzw. Grundkurs, Gesellschaftslehre mit Geschichte, Wirtschaftslehre, VWL, Wirtschaftsinformatik und
+Biologie. Ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8) mit neuen Plänen; dann wird der Teil neu erfasst.
+Praktische Philosophie und islamische Religionslehre nimmt kAImling bewusst nicht auf; diese Pläne bringen die
+Kolleg:innen, die das Fach unterrichten, selbst mit (Fach dann mit freier Eingabe).
 
 ## Format einer Bildungsgang-Datei
 

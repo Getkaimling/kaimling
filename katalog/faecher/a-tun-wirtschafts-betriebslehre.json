@@ -1,0 +1,69 @@
+{
+ "id": "a-tun-wirtschafts-betriebslehre",
+ "name": "Wirtschafts- und Betriebslehre (Fachklassen, Technik/Naturwissenschaften)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "A",
+ "land": "NRW",
+ "fachbereich": "Technik/Naturwissenschaften",
+ "heft": "41526",
+ "plan": "Bildungsplan 2023 (endgültig, Runderlass 31.07.2023)",
+ "planart": "Anforderungssituationen (AS)",
+ "stunden": "je Beruf laut Stundentafel (z. B. 40 je Jahr)",
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Geschäftsidee, Gründung, Rechtsform und Standort",
+   "stunden": 15,
+   "titel_eigen": true
+  },
+  {
+   "nr": "2",
+   "titel": "Beschaffung, Leistungserstellung und Kalkulation",
+   "stunden": 25,
+   "titel_eigen": true
+  },
+  {
+   "nr": "3",
+   "titel": "Marketing und Absatzmarkt",
+   "stunden": 10,
+   "titel_eigen": true
+  },
+  {
+   "nr": "4",
+   "titel": "Rolle in der Arbeitswelt und soziale Sicherung",
+   "stunden": 20,
+   "titel_eigen": true
+  },
+  {
+   "nr": "5",
+   "titel": "Mitbestimmung und Interessenvertretung",
+   "stunden": 25,
+   "titel_eigen": true
+  },
+  {
+   "nr": "6",
+   "titel": "Investition und Finanzierung",
+   "stunden": 15,
+   "titel_eigen": true
+  },
+  {
+   "nr": "7",
+   "titel": "Europa und Weltwirtschaft",
+   "stunden": 10,
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungsplan Fachklassen Technik, Wirtschafts- und Betriebslehre",
+   "url": "https://www.qua-lis.nrw.de/system/files/media/document/file/fachklassen_tun_wirtschafts-betriebslehre_bp2023.pdf"
+  }
+ ],
+ "hinweise": [
+  "Gilt für die Stundentafeln A 1.1 bis A 1.4 (auch mit Fachhochschulreife), nicht für Anlage C; dort gilt der eigene Plan Wirtschaftslehre.",
+  "Keine AS ist einem Ausbildungsjahr zugeordnet; die Reihenfolge legt die Bildungsgangkonferenz in der DJP fest.",
+  "Der Plan hat keine Kurztitel; die Titel hier sind eigene Stichworte (titel_eigen).",
+  "Zeitrichtwerte (Bruttowerte) ergeben zusammen 120 Stunden; aus einer Auswertung des Plan-PDFs, vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

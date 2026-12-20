@@ -1,0 +1,54 @@
+{
+ "id": "d-wuv-biologie-gk",
+ "name": "Biologie, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "D",
+ "land": "NRW",
+ "fachbereich": "Wirtschaft und Verwaltung",
+ "heft": "45609",
+ "plan": "2010",
+ "planart": "Kursthemen je Halbjahr",
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Organisationseinheit Zelle",
+   "jahr": "11"
+  },
+  {
+   "nr": "11.2",
+   "titel": "Energiegewinnung und -nutzung",
+   "jahr": "11"
+  },
+  {
+   "nr": "12.1",
+   "titel": "Genetik – Code, Programmierung und Anwendung",
+   "jahr": "12"
+  },
+  {
+   "nr": "12.2",
+   "titel": "Ökologie – Leben im Netzwerk",
+   "jahr": "12"
+  },
+  {
+   "nr": "13.1",
+   "titel": "Herkunft und Zukunft des Lebens",
+   "jahr": "13"
+  },
+  {
+   "nr": "13.2",
+   "titel": "Verarbeitung von Informationen (Wahlthema: Informationsverarbeitung oder Verhalten)",
+   "jahr": "13"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Biologie, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/teil3_biologie_gk.pdf"
+  }
+ ],
+ "hinweise": [
+  "Bildungsplan zur Erprobung; ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8), dann kommen neue Pläne.",
+  "Aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

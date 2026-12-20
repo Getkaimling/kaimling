@@ -90,6 +90,22 @@
    "stand": "2026-12-20"
   },
   {
+   "id": "informatik-gymnasium-d21",
+   "name": "Allgemeine Hochschulreife, Berufliches Gymnasium Informatik (LK Mathematik und Informatik)",
+   "anlage": "D 21",
+   "art": "Berufliches Gymnasium",
+   "datei": "informatik-gymnasium-d21.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "wirtschaft-gymnasium-d27",
+   "name": "Allgemeine Hochschulreife, Berufliches Gymnasium Wirtschaft und Verwaltung (Schwerpunkt Betriebswirtschaftslehre)",
+   "anlage": "D 27",
+   "art": "Berufliches Gymnasium",
+   "datei": "wirtschaft-gymnasium-d27.json",
+   "stand": "2026-12-20"
+  },
+  {
    "id": "it-assistenz-d3a",
    "name": "Informationstechnische:r Assistent:in und Allgemeine Hochschulreife (Berufliches Gymnasium)",
    "anlage": "D 3a",
@@ -137,6 +153,14 @@
    "anlage": "A",
    "fachbereich": "Technik/Naturwissenschaften",
    "datei": "faecher/a-tun-sport-gesundheitsfoerderung.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "a-tun-wirtschafts-betriebslehre",
+   "name": "Wirtschafts- und Betriebslehre (Fachklassen, Technik/Naturwissenschaften)",
+   "anlage": "A",
+   "fachbereich": "Technik/Naturwissenschaften",
+   "datei": "faecher/a-tun-wirtschafts-betriebslehre.json",
    "stand": "2026-12-20"
   },
   {
@@ -209,6 +233,126 @@
    "anlage": "C 1",
    "fachbereich": "Informatik",
    "datei": "faecher/c1-inf-wirtschaftslehre.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-inf-deutsch-gk",
+   "name": "Deutsch, Grundkurs (Berufliches Gymnasium, Informatik)",
+   "anlage": "D",
+   "fachbereich": "Informatik",
+   "datei": "faecher/d-inf-deutsch-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-inf-englisch-gk",
+   "name": "Englisch, Grundkurs (Berufliches Gymnasium, Informatik)",
+   "anlage": "D",
+   "fachbereich": "Informatik",
+   "datei": "faecher/d-inf-englisch-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-inf-mathematik-lk",
+   "name": "Mathematik, 1. Leistungskurs (Berufliches Gymnasium, Informatik)",
+   "anlage": "D",
+   "fachbereich": "Informatik",
+   "datei": "faecher/d-inf-mathematik-lk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-tun-glg-gk",
+   "name": "Gesellschaftslehre mit Geschichte, Grundkurs (Berufliches Gymnasium, Technik)",
+   "anlage": "D",
+   "fachbereich": "Technik",
+   "datei": "faecher/d-tun-glg-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-tun-wirtschaftslehre-gk",
+   "name": "Wirtschaftslehre, Grundkurs (Berufliches Gymnasium, Technik und Informatik)",
+   "anlage": "D",
+   "fachbereich": "Technik",
+   "datei": "faecher/d-tun-wirtschaftslehre-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-biologie-gk",
+   "name": "Biologie, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-biologie-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-deutsch-gk",
+   "name": "Deutsch, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-deutsch-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-deutsch-lk",
+   "name": "Deutsch, 1. Leistungskurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-deutsch-lk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-englisch-gk",
+   "name": "Englisch, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-englisch-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-englisch-lk",
+   "name": "Englisch, 1. Leistungskurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-englisch-lk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-glg-gk",
+   "name": "Gesellschaftslehre mit Geschichte, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-glg-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-mathematik-gk",
+   "name": "Mathematik, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-mathematik-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-mathematik-lk",
+   "name": "Mathematik, 1. Leistungskurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-mathematik-lk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-vwl-gk",
+   "name": "Volkswirtschaftslehre, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-vwl-gk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "d-wuv-wirtschaftsinformatik-gk",
+   "name": "Wirtschaftsinformatik, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "anlage": "D",
+   "fachbereich": "Wirtschaft und Verwaltung",
+   "datei": "faecher/d-wuv-wirtschaftsinformatik-gk.json",
    "stand": "2026-12-20"
   }
  ]

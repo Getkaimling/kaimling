@@ -1,0 +1,126 @@
+{
+ "id": "informatik-gymnasium-d21",
+ "name": "Allgemeine Hochschulreife, Berufliches Gymnasium Informatik (LK Mathematik und Informatik)",
+ "art": "Berufliches Gymnasium",
+ "anlage": "D 21",
+ "land": "NRW",
+ "dauer_jahre": 3,
+ "abschluesse": [
+  "Allgemeine Hochschulreife"
+ ],
+ "planart": "Kursthemen je Halbjahr",
+ "faecher": [
+  {
+   "name": "Informatik",
+   "bereich": "berufsbezogen (2. Leistungskurs, profilbildend)"
+  },
+  {
+   "name": "Mathematik",
+   "bereich": "berufsbezogen (1. Leistungskurs)",
+   "plaene": [
+    "d-inf-mathematik-lk"
+   ]
+  },
+  {
+   "name": "Englisch",
+   "bereich": "berufsbezogen",
+   "plaene": [
+    "d-inf-englisch-gk"
+   ]
+  },
+  {
+   "name": "Betriebswirtschaftslehre mit Rechnungswesen und Controlling",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Wirtschaftslehre",
+   "bereich": "berufsbezogen",
+   "plaene": [
+    "d-tun-wirtschaftslehre-gk"
+   ]
+  },
+  {
+   "name": "Deutsch",
+   "bereich": "berufsuebergreifend",
+   "plaene": [
+    "d-inf-deutsch-gk"
+   ]
+  },
+  {
+   "name": "Gesellschaftslehre mit Geschichte",
+   "bereich": "berufsuebergreifend",
+   "plaene": [
+    "d-tun-glg-gk"
+   ]
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend"
+  },
+  {
+   "name": "Sport",
+   "bereich": "berufsuebergreifend"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Grundlagen und Programmierung",
+   "jahr": "11",
+   "fach": "Informatik",
+   "titel_eigen": true
+  },
+  {
+   "nr": "11.2",
+   "titel": "Algorithmen und Objekte",
+   "jahr": "11",
+   "fach": "Informatik",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.1",
+   "titel": "Sortieren, objektorientierte Programmierung, dynamische Datenstrukturen",
+   "jahr": "12",
+   "fach": "Informatik",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.2",
+   "titel": "Theoretische Informatik, Software Engineering, Netzwerke",
+   "jahr": "12",
+   "fach": "Informatik",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.1",
+   "titel": "Datenbanken, Projekte, Kryptologie",
+   "jahr": "13",
+   "fach": "Informatik",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.2",
+   "titel": "Auswirkungen der Informatik",
+   "jahr": "13",
+   "fach": "Informatik",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungspläne Berufliches Gymnasium Informatik (D 21)",
+   "url": "https://berufsbildung.nrw.de/bildungsgaenge-bildungsplaene/bildungsplaene-berufliches-gymnasium-und-fachoberschule-anlage-d-10"
+  },
+  {
+   "titel": "Lehrplan Informatik (Heft 45202, 2006)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/lp_informatik.pdf"
+  }
+ ],
+ "hinweise": [
+  "Alle Pläne sind Bildungspläne zur Erprobung (2006–2012). Ab 2027/28 wird daraus D 5 der neuen Anlage D mit neuen Plänen.",
+  "Stundentafel nicht geprüft; Fächer aus der Planseite, Religion und Gesellschaftslehre nach dem Muster der übrigen Anlage D.",
+  "Kursthemen Informatik als gekürzte Stichworte (titel_eigen).",
+  "Plan Sport (Heft 45005, 2006) ist nach Kompetenzbereichen gegliedert, ohne Halbjahresthemen."
+ ],
+ "stand": "2026-12-20"
+}

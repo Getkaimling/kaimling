@@ -1,0 +1,62 @@
+{
+ "id": "d-wuv-mathematik-gk",
+ "name": "Mathematik, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "D",
+ "land": "NRW",
+ "fachbereich": "Wirtschaft und Verwaltung",
+ "heft": "45608",
+ "plan": "2008",
+ "planart": "Kursthemen je Halbjahr",
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Von Daten zu Funktionen I",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "11.2",
+   "titel": "Von Daten zu Funktionen II; von der mittleren zur lokalen Änderungsrate",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.1",
+   "titel": "Globale und lokale Eigenschaften von Funktionen",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.2",
+   "titel": "Integration; Umgang mit Wahrscheinlichkeiten",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.1",
+   "titel": "Hypothesentests; Matrizen; lineare Gleichungssysteme; lineare Optimierung",
+   "jahr": "13",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.2",
+   "titel": "Vernetzende und vertiefende Wiederholung",
+   "jahr": "13",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Mathematik, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/lp_mathe_grundkurs_wuv.pdf"
+  }
+ ],
+ "hinweise": [
+  "Bildungsplan zur Erprobung; ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8), dann kommen neue Pläne.",
+  "Verteilung auf die Halbjahre aus einer schwer lesbaren Tabelle; im Plan nachprüfen.",
+  "Titel sind gekürzte Stichworte (titel_eigen).",
+  "Aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

@@ -24,7 +24,10 @@
   {
    "name": "Wirtschafts- und Betriebslehre",
    "bereich": "berufsbezogen",
-   "stunden": "40/40/40/20"
+   "stunden": "40/40/40/20",
+   "plaene": [
+    "a-tun-wirtschafts-betriebslehre"
+   ]
   },
   {
    "name": "Fremdsprachliche Kommunikation (Englisch)",

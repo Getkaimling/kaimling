@@ -1,0 +1,54 @@
+{
+ "id": "d-wuv-englisch-gk",
+ "name": "Englisch, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "D",
+ "land": "NRW",
+ "fachbereich": "Wirtschaft und Verwaltung",
+ "heft": "45607",
+ "plan": "2008",
+ "planart": "Kursthemen je Halbjahr",
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Getting started – Being young: Life at home and abroad",
+   "jahr": "11"
+  },
+  {
+   "nr": "11.2",
+   "titel": "The experience of work",
+   "jahr": "11"
+  },
+  {
+   "nr": "12.1",
+   "titel": "Communication in business",
+   "jahr": "12"
+  },
+  {
+   "nr": "12.2",
+   "titel": "Aspects of mobility and migration",
+   "jahr": "12"
+  },
+  {
+   "nr": "13.1",
+   "titel": "Progress and responsibility",
+   "jahr": "13"
+  },
+  {
+   "nr": "13.2",
+   "titel": "The global challenge",
+   "jahr": "13"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Englisch, Grundkurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/lp_englisch_wuv.pdf"
+  }
+ ],
+ "hinweise": [
+  "Bildungsplan zur Erprobung; ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8), dann kommen neue Pläne.",
+  "Aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

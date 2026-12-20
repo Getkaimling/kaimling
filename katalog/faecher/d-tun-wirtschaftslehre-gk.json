@@ -1,0 +1,61 @@
+{
+ "id": "d-tun-wirtschaftslehre-gk",
+ "name": "Wirtschaftslehre, Grundkurs (Berufliches Gymnasium, Technik und Informatik)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "D",
+ "land": "NRW",
+ "fachbereich": "Technik",
+ "heft": "45416",
+ "plan": "2010",
+ "planart": "Kursthemen je Halbjahr",
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Unternehmen und Recht",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "11.2",
+   "titel": "Leistungserstellung",
+   "jahr": "11",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.1",
+   "titel": "Kosten- und Leistungsrechnung",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "12.2",
+   "titel": "Werteströme und Personal",
+   "jahr": "12",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.1",
+   "titel": "Investition und Finanzierung",
+   "jahr": "13",
+   "titel_eigen": true
+  },
+  {
+   "nr": "13.2",
+   "titel": "Politik und Unternehmen",
+   "jahr": "13",
+   "titel_eigen": true
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Wirtschaftslehre, Grundkurs (Berufliches Gymnasium, Technik und Informatik)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/teil3_wirtschaftslehre_gk.pdf"
+  }
+ ],
+ "hinweise": [
+  "Bildungsplan zur Erprobung; ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8), dann kommen neue Pläne.",
+  "Titel sind gekürzte Stichworte (titel_eigen).",
+  "Aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}

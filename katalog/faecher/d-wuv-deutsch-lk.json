@@ -1,0 +1,54 @@
+{
+ "id": "d-wuv-deutsch-lk",
+ "name": "Deutsch, 1. Leistungskurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+ "art": "Fachplan (allgemeines Fach)",
+ "anlage": "D",
+ "land": "NRW",
+ "fachbereich": "Wirtschaft und Verwaltung",
+ "heft": "45603",
+ "plan": "2007",
+ "planart": "Kursthemen je Halbjahr",
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Kommunikatives Handeln in berufsbezogenen und gesellschaftlichen Situationen",
+   "jahr": "11"
+  },
+  {
+   "nr": "11.2",
+   "titel": "Fiktionales Erzählen, lyrisches Sprechen und Schreiben, szenisches Darstellen und Interpretieren",
+   "jahr": "11"
+  },
+  {
+   "nr": "12.1",
+   "titel": "Argumentieren in persönlichen, öffentlichen und beruflichen Situationen",
+   "jahr": "12"
+  },
+  {
+   "nr": "12.2",
+   "titel": "Literarische Gestaltung eines ausgewählten Themas (Schwerpunkt Dramatik)",
+   "jahr": "12"
+  },
+  {
+   "nr": "13.1",
+   "titel": "Literarische Gestaltung von Wirklichkeit unter epochenspezifischen Gesichtspunkten (Epik und Lyrik)",
+   "jahr": "13"
+  },
+  {
+   "nr": "13.2",
+   "titel": "Nachdenken über medial vermittelte Wirklichkeit",
+   "jahr": "13"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Deutsch, 1. Leistungskurs (Berufliches Gymnasium, Wirtschaft und Verwaltung)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/lp_deutsch_wuv.pdf"
+  }
+ ],
+ "hinweise": [
+  "Bildungsplan zur Erprobung; ab 2027/28 gilt eine neue Anlage D (D 1 bis D 8), dann kommen neue Pläne.",
+  "Aus einer Auswertung des Plan-PDFs; vor Gebrauch einmal abgleichen."
+ ],
+ "stand": "2026-12-20"
+}
