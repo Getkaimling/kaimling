@@ -99,7 +99,7 @@
     const rgb = hexRgb(hex); if (!rgb) return hex;
     const [, s] = rgbHsl(rgb); if (s < .12) return hex; // Grau bleibt Grau
     const L = lum(hex); let lo = 0, hi = 1, c = hex;
-    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; c = hsl(ziel.h, Math.min(s, ziel.s), m); if (lum(c) < L) lo = m; else hi = m; }
+    for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; c = hsl(ziel.h, ziel.satt ? ziel.s : Math.min(s, ziel.s), m); if (lum(c) < L) lo = m; else hi = m; }
     return c;
   }
   // Eigene Farbe bleibt erkennbar (wie PR 399): Die Leitfarbe nimmt die gewählte Farbe selbst, wenn ihr Kontrast
@@ -130,10 +130,11 @@
   // Erlaubt: '#rrggbb' (eine Farbe für beide, wie früher „farbe“), {haupt, neben} oder ein opt mit haupt/neben/farbe
   function farbenAus(x) {
     const ok = (c) => (hexRgb(c) ? rgbHex(hexRgb(c)) : '');
-    if (typeof x === 'string') return { haupt: ok(x), neben: ok(x) };
-    if (x && (x.haupt || x.neben)) return { haupt: ok(x.haupt), neben: ok(x.neben) };
-    if (x && x.farbe) return { haupt: ok(x.farbe), neben: ok(x.farbe) };
-    return { haupt: '', neben: '' };
+    if (typeof x === 'string') return { haupt: ok(x), neben: ok(x), hell: false };
+    const hell = !!(x && (x.hell === true || x.grundton === 'hell'));
+    if (x && (x.haupt || x.neben)) return { haupt: ok(x.haupt), neben: ok(x.neben), hell };
+    if (x && x.farbe) return { haupt: ok(x.farbe), neben: ok(x.farbe), hell };
+    return { haupt: '', neben: '', hell };
   }
   function abstand(a, b) { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); }
   function gruppe(id, x) {
@@ -145,7 +146,8 @@
     return (x) => {
       const ziel = F[gruppe(id, x)]; if (!ziel) return x;
       if (leit && x.toLowerCase() === leit) return treu(ziel, bg, Math.min(4.5, kontrast(leit, bg)));
-      const [h, s] = rgbHsl(hexRgb(ziel)); return drehen(x, { h, s: Math.max(s, .35) });
+      // Sättigung der gewählten Farbe übernehmen (so satt wie gewählt); Schwarz, Weiß und Grau ergeben Grautöne
+      const [h, s] = rgbHsl(hexRgb(ziel)); return drehen(x, { h, s: s < .12 ? 0 : s, satt: true });
     };
   }
 
@@ -163,7 +165,23 @@
       hg = hg.map(um);
     }
     const liste = (name) => ((new RegExp(name + ':([^;]+);').exec(css) || [])[1] || '').match(/#[0-9a-fA-F]{6}/g) || [];
-    return { css, hg, akz: liste('--hg-akzente'), funk: liste('--hg-funken'), titel: T.json.titel };
+    let akz = liste('--hg-akzente'), funk = liste('--hg-funken');
+    if (F.hell) ({ css, hg, akz, funk } = hellMachen(css, hg, akz, funk, leitfarbe(T.css)));
+    return { css, hg, akz, funk, titel: T.json.titel, hell: F.hell };
+  }
+  // Grundton „hell“: Hintergrund hell in den gewählten Farben (Weiß bleibt Weiß), Karten weiß (Kern: body.hell).
+  // Farben auf dem hellen Grund dunkeln so weit nach, dass Text 4,5:1 und Muster-Akzente 2:1 erreichen.
+  function hellMachen(css, hg, akz, funk, leit) {
+    const hellTon = (c) => { const [h, s, l] = rgbHsl(hexRgb(c)); return hsl(h, Math.min(s, .55), Math.min(1, .995 - l * .3)); };
+    hg = hg.map(hellTon);
+    const grund = hg[hg.length - 1], dunkler = (c, min) => treu(c, grund, min);
+    akz = akz.map((c) => dunkler(c, 2)); funk = funk.map((c) => dunkler(c, 2));
+    const leitNeu = (/\.marke span\{color:(#[0-9a-fA-F]{6})/.exec(css) || [])[1] || leit || '#333333';
+    const text = dunkler(leitNeu, 4.5);
+    css = css.replace(/--hg-akzente:[^;]+;/, '--hg-akzente:' + akz.join(',') + ';').replace(/--hg-funken:[^;]+;/, '--hg-funken:' + funk.join(',') + ';') +
+      '\n:root{--bg:' + grund + '}body{background:' + grund + '}' +
+      '.gruppe h2,body>footer,.fuss,.lauf p,.lauf p b,.leer{color:' + text + '}';
+    return { css, hg, akz, funk };
   }
   function design(id, farbe) { return Object.assign({ id: DESIGNS[id] ? id : STANDARD }, DESIGNS[id] || DESIGNS[STANDARD], { thema: thema(id, farbe) }); }
 
@@ -224,9 +242,21 @@
     return text;
   }
   const FLICKEN_CORE = [
+    ["(p < n - 1 ? '' : `<a class=\"btn\" href=\"#/modul/${mod.id}/erklaerung\">Erklärung</a>`);",
+      "(p < n - 1 || !mod.erklaerung ? '' : `<a class=\"btn\" href=\"#/modul/${mod.id}/erklaerung\">Erklärung</a>`);",
+      'Erklärung nur verlinken, wenn es sie gibt'],
+    [": `<a class=\"btn primary\" href=\"#/modul/${mod.id}/ueben\">Zu Hause weiterüben →</a>`;",
+      ": mod.uebung ? `<a class=\"btn primary\" href=\"#/modul/${mod.id}/ueben\">Zu Hause weiterüben →</a>` : '';",
+      'Zu Hause weiterüben nur, wenn es Übungen gibt (Stufe 1 hat keine)'],
     ["let ROUTE = (() => { try { return location.hash || '#/'; } catch (e) { return '#/'; } })();",
-      "let ROUTE = (() => { try { return location.hash || window.PM_START || '#/'; } catch (e) { return window.PM_START || '#/'; } })();",
+      "let ROUTE = (() => { try { return (location.hash && location.hash !== '#/' ? location.hash : '') || window.PM_START || '#/'; } catch (e) { return window.PM_START || '#/'; } })();",
       'Startseite = die Stunde'],
+    ["const h = location.hash || '#/'; if (h === ROUTE) return;",
+      "let h = location.hash || '#/'; if (window.PM_START && (h === '#/' || h === '#')) { h = window.PM_START; try { history.replaceState(null, '', h); } catch (e) { /* egal */ } } if (h === ROUTE) return;",
+      'Stufe 1: eine App = eine Stunde, keine Übersicht'],
+    ["const kette = ['<a href=\"#/\">Übersicht</a>'].concat(",
+      "const kette = (window.PM_START ? [] : ['<a href=\"#/\">Übersicht</a>']).concat(",
+      'Pfadzeile ohne Übersicht'],
     ["const tabsVon = mod => (mod.unterricht ? [['unterricht', 'Im Unterricht']].concat(TABS) : TABS);",
       "const tabsVon = mod => (mod.unterricht ? [['unterricht', 'Im Unterricht']].concat(TABS) : TABS).filter(([k]) => k === 'unterricht' || (k === 'erklaerung' ? !!mod.erklaerung : k === 'experiment' ? !!(mod.experimente || []).length : !!mod.uebung));",
       'leere Reiter ausblenden'],
@@ -258,6 +288,7 @@
       titel, untertitel: r.stunde.thema || '', hintergrund: th.hg };
     // Mit nur einer Stunde öffnet die App direkt „Im Unterricht“; die Übersicht bleibt über die Kopfzeile erreichbar.
     const ziel = '#/modul/' + id + '/unterricht';
+    const kernJs = th.hell ? flicken(P.coreJs, [["const HELL = () => !!(S.st && S.st.settings && S.st.settings.hell === true);", "const HELL = () => !(S.st && S.st.settings && S.st.settings.hell === false);", 'Grundton hell: heller Modus vorgegeben']], 'core.js') : P.coreJs;
     const direkt = "window.PM_START='" + ziel + "';";
     return `<!DOCTYPE html>
 <html lang="de">
@@ -269,12 +300,13 @@
 <style id="core-css">${P.coreCss}</style>
 <style id="tag-css">${th.css}</style>
 <style id="schrift-css">${schriftCss(opt.schrift, opt.fonts)}</style>
+<style id="glas-css">body:not(.hell) main .card:not(.mod),body:not(.hell) main .glas{background:rgba(19,16,31,.86);background:color-mix(in srgb,var(--bg) 86%,transparent)}#pm-nav a[data-nav="start"]{display:none}</style>
 </head>
 <body>
 ${P.noscript}
 <script>${imSkript(P.assetsJs)}</script>
 <script>${direkt}</script>
-${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<script>${imSkript(lernMuster(flicken(P.coreJs, FLICKEN_CORE, 'core.js'), mu))}</script>
+${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<script>${imSkript(lernMuster(flicken(kernJs, FLICKEN_CORE, 'core.js'), mu))}</script>
 <script>PM.registerModule(${json(modul)});</script>
 <script>PM.start(${json(cfg)});</script>
 </body>
