@@ -48,6 +48,10 @@ details.gelesen summary{cursor:pointer;color:var(--g);font-style:italic}
 .design{border:1px solid var(--ink);background:#fff;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;gap:12px;align-items:center}
 .design[aria-pressed="true"]{outline:3px solid var(--g);outline-offset:-1px;background:var(--fl)}
 .design .farben{display:grid;grid-template-columns:1fr 1fr;width:46px;height:46px;flex:none;border:1px solid var(--ink)}
+.fw{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 18px}.fw #farbwahl{display:flex;gap:8px;flex-wrap:wrap}
+.fw button{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink);cursor:pointer;padding:0}
+.fw button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}.fw button.std{background:conic-gradient(#1d5a39 0 50%,#fdfcf8 0)}
+.eigene{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-style:italic;color:var(--mut)}.eigene input{width:44px;height:40px;border:1px solid var(--ink);padding:2px;background:#fff;cursor:pointer}
 .design small{display:block;color:var(--mut);font-size:.85rem;line-height:1.3}
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--ink);flex-wrap:wrap}
 .tabs button{background:none;border:1px solid transparent;border-bottom:0;padding:10px 18px;font:italic 400 1.05rem "Libre Caslon Text",serif;cursor:pointer;color:var(--mut);margin-bottom:-1px;min-height:44px}
@@ -107,7 +111,10 @@ footer a{color:var(--ink)}
 
 <section class="schritt" id="ansehen">
 <div class="kopfzeile"><span class="nr">II.</span><h2>Ansehen und <em>Design wählen</em></h2></div>
-<div class="designs" id="designs" role="group" aria-label="Design"></div>
+<p class="mono" style="margin:-6px 0 14px">Stil und Farbe frei kombinieren. Aus jeder Farbe baut die Seite eine passende Palette, die auch am Beamer gut lesbar bleibt.</p>
+<div class="designs" id="designs" role="group" aria-label="Stil"></div>
+<div class="fw" role="group" aria-label="Farbe"><span class="mono">Farbe:</span><span id="farbwahl"></span>
+<label class="eigene" title="Eigene Farbe wählen"><input type="color" id="eigeneFarbe" value="#1d5a39"> <span>eigene</span></label></div>
 <div class="tabs" role="tablist" id="tabs">
 <button role="tab" data-ansicht="lehrer" aria-selected="true">LehrerApp</button>
 <button role="tab" data-ansicht="lern" aria-selected="false">LernApp</button>
@@ -458,11 +465,11 @@ footer a{color:var(--ink)}
       akz2: '#3e8e5e', flaeche: '#eaf4ee', linie: '#dbe6df', rahmen: '#dbe6df', radius: '14px',
       schrift: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', caslon: false,
       schatten: '0 1px 2px rgba(30,91,58,.08), 0 8px 24px rgba(30,91,58,.08)' },
-    tafel: { name: 'Tafel', kurz: 'Dunkelgrün, stark für den Beamer',
+    tafel: { name: 'Tafel', kurz: 'Dunkel, stark für den Beamer',
       bg: '#183224', karte: '#21402f', ink: '#f1f7f3', mut: '#bfd4c7', akz: '#a9dbbb', akzText: '#183224',
       akz2: '#7cc49a', flaeche: '#2a5039', linie: '#3b664d', rahmen: '#3b664d', radius: '10px',
       schrift: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif', caslon: false,
-      schatten: 'none' },
+      schatten: 'none', dunkel: true },
   };
 
   // ---------- kleine Helfer ----------
@@ -483,7 +490,51 @@ footer a{color:var(--ink)}
   function slug(s) {
     return (norm(s) || 'stunde').slice(0, 40);
   }
-  function design(id) { return DESIGNS[id] || DESIGNS.herbarium; }
+  // ---------- Farben: ein Farbton, daraus eine harmonische Palette mit geprüftem Kontrast ----------
+  // Feste Auswahl (Farbton in Grad, Sättigung); dazu kann die Lehrkraft jede eigene Farbe wählen.
+  const FARBEN = [
+    { id: 'gruen', name: 'Grün', hex: '#1d5a39' }, { id: 'petrol', name: 'Petrol', hex: '#0f5c63' },
+    { id: 'blau', name: 'Blau', hex: '#1f4e8c' }, { id: 'violett', name: 'Violett', hex: '#5b3a8c' },
+    { id: 'beere', name: 'Beere', hex: '#8c2f5a' }, { id: 'rot', name: 'Ziegel', hex: '#9a3b26' },
+    { id: 'senf', name: 'Senf', hex: '#8a6a12' }, { id: 'schiefer', name: 'Schiefer', hex: '#3d4a57' },
+  ];
+  function hexRgb(h) { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&');
+    const n = parseInt(h, 16); return isNaN(n) || h.length !== 6 ? null : [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function rgbHex(c) { return '#' + c.map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, '0')).join(''); }
+  function rgbHsl([r, g, b]) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    if (mx === mn) return [0, 0, l]; const d = mx - mn, s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+    const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, s, l]; }
+  function hsl(h, s, l) { const f = (n) => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); }; return rgbHex([f(0), f(8), f(4)]); }
+  function lum(hex) { return hexRgb(hex).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); })
+    .reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0); }
+  function kontrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  // Helligkeit l so lange verschieben, bis der Kontrast zu `gegen` reicht
+  function mitKontrast(h, s, l, gegen, ziel, richtung) {
+    let c = hsl(h, s, l);
+    for (let i = 0; i < 60 && kontrast(c, gegen) < ziel; i++) { l = Math.max(0, Math.min(1, l + richtung * .01)); c = hsl(h, s, l); }
+    return c;
+  }
+  function eingefaerbt(basis, hex) {
+    const rgb = hexRgb(hex); if (!rgb) return basis;
+    let [h, s] = rgbHsl(rgb); s = Math.min(s, .75);
+    const d = Object.assign({}, basis);
+    if (basis.dunkel) {
+      d.bg = hsl(h, Math.min(s, .45), .14); d.karte = hsl(h, Math.min(s, .38), .19); d.flaeche = hsl(h, Math.min(s, .35), .25);
+      d.linie = d.rahmen = hsl(h, Math.min(s, .3), .33);
+      d.ink = hsl(h, .25, .96); d.mut = mitKontrast(h, .2, .8, d.karte, 5, 1);
+      d.akz = mitKontrast(h, Math.min(s + .1, .6), .72, d.karte, 7, 1); d.akzText = d.bg; d.akz2 = hsl(h, Math.min(s, .5), .6);
+    } else {
+      d.akz = mitKontrast(h, s, .35, '#ffffff', 7, -1); d.akzText = '#ffffff';
+      d.akz2 = mitKontrast(h, Math.min(s, .5), .48, '#ffffff', 3, -1);
+      d.flaeche = hsl(h, Math.min(s, .45), .94); d.ink = hsl(h, Math.min(s, .3), .12); d.mut = mitKontrast(h, .12, .4, '#ffffff', 5.5, -1);
+      if (basis.caslon) { d.bg = hsl(h, Math.min(s, .3), .985); d.linie = hsl(h, .12, .84); d.rahmen = d.ink; }
+      else { d.bg = hsl(h, Math.min(s, .3), .97); d.linie = d.rahmen = hsl(h, .2, .88);
+        d.schatten = '0 1px 2px ' + hsl(h, s, .3) + '14, 0 8px 24px ' + hsl(h, s, .3) + '14'; }
+    }
+    return d;
+  }
+  function design(id, farbe) { const b = DESIGNS[id] || DESIGNS.herbarium; return farbe ? eingefaerbt(b, farbe) : b; }
 
   // Aufgaben den Phasen zuordnen (Feld „Phase“ der Aufgabe); Rest kommt in die erste Übungsphase oder ans Ende.
   function zuordnen(r) {
@@ -553,7 +604,7 @@ button:focus-visible{outline:3px solid var(--akz2);outline-offset:2px}
   // ---------- LehrerApp ----------
   function lehrerApp(r, designId, opt) {
     opt = opt || {};
-    const d = design(designId);
+    const d = design(designId, opt.farbe);
     const phasen = zuordnen(r);
     const titel = r.stunde.thema || 'Stunde';
     // Daten für das Skript der App: nur, was die Lehrkraft sieht; nichts davon verlässt das Gerät.
@@ -680,7 +731,7 @@ ${ablauf}${abschluss}${notizen}${reihe}
   // ---------- LernApp ----------
   function lernApp(r, designId, opt) {
     opt = opt || {};
-    const d = design(designId);
+    const d = design(designId, opt.farbe);
     const titel = r.stunde.thema || 'Stunde';
     // Nur, was die Klasse sehen darf: Text, Hilfe, Auswahl. Das Feld „Lösung“ kommt nie hinein.
     const aufgaben = r.aufgaben.map((a) => ({ nr: a.nr, titel: a.titel, text: a.text, hilfe: a.hilfe,
@@ -756,7 +807,7 @@ ${opt.kaimy ? `<div class="kaimy" aria-live="polite"><div class="bl"></div><img 
   // ---------- Druck (PDF über den Druckdialog) ----------
   function druck(r, designId, art, opt) {
     opt = opt || {};
-    const d = design(designId === 'tafel' ? 'klar' : designId); // dunkles Papier druckt niemand
+    const d = design(designId === 'tafel' ? 'klar' : designId, opt.farbe); // dunkles Papier druckt niemand
     const lehrer = art === 'lehrer';
     const phasen = zuordnen(r);
     const titel = r.stunde.thema || 'Stunde';
@@ -803,7 +854,7 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
     return z.join('\n');
   }
 
-  const api = { VERSION, DESIGNS, lehrerApp, lernApp, druck, standBlock, slug, zuordnen };
+  const api = { VERSION, DESIGNS, FARBEN, design, kontrast, lehrerApp, lernApp, druck, standBlock, slug, zuordnen };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.kaimlingBaukern = api;
 })(typeof window !== 'undefined' ? window : this);
@@ -840,7 +891,7 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
   function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
 
   // ---------- Stand im Browser ----------
-  var S = { block: '', design: 'herbarium', gebaut: [], rueckmeldung: 'offen', nachgefragt: false, gespeichert: '' };
+  var S = { block: '', design: 'herbarium', farbe: '', gebaut: [], rueckmeldung: 'offen', nachgefragt: false, gespeichert: '' };
   try { var alt = JSON.parse(localStorage.getItem(SPEICHER) || 'null'); if (alt) for (var k in alt) S[k] = alt[k]; } catch (e) { /* privat-Modus */ }
   function speichern() { S.gespeichert = new Date().toISOString(); try { localStorage.setItem(SPEICHER, JSON.stringify(S)); } catch (e) { } }
 
@@ -908,6 +959,7 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
   // ---------- Vorschau ----------
   function bauen(art) {
     if (!R) return '';
+    opt.farbe = S.farbe;
     if (art === 'lehrer') return K.lehrerApp(R, S.design, opt);
     if (art === 'lern') return K.lernApp(R, S.design, opt);
     return K.druck(R, S.design, art === 'stunde' ? 'lehrer' : 'schueler', opt).replace(/<script>window\.addEventListener\('load'[\s\S]*?<\/script>/, '');
@@ -922,8 +974,11 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
     standZeigen();
   }
   function designsZeigen() {
+    $('#farbwahl').innerHTML = '<button class="std" data-farbe="" title="Standard des Stils" aria-label="Standardfarbe" aria-pressed="' + (!S.farbe) + '"></button>' +
+      K.FARBEN.map(function (f) { return '<button data-farbe="' + f.hex + '" title="' + esc(f.name) + '" aria-label="' + esc(f.name) + '" aria-pressed="' + (S.farbe === f.hex) + '" style="background:' + f.hex + '"></button>'; }).join('');
+    if (S.farbe) $('#eigeneFarbe').value = S.farbe;
     $('#designs').innerHTML = Object.keys(K.DESIGNS).map(function (id) {
-      var d = K.DESIGNS[id];
+      var d = K.design(id, S.farbe);
       return '<button class="design" data-design="' + id + '" aria-pressed="' + (S.design === id) + '"><span class="farben" aria-hidden="true">' +
         [d.bg, d.akz, d.karte, d.akz2].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') +
         '</span><span><b>' + esc(d.name) + '</b><small>' + esc(d.kurz) + '</small></span></button>';
@@ -940,7 +995,7 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
     if (art === 'lehrer' || art === 'lern') { herunterladen(dateiname(art), bauen(art)); toast('Gespeichert in deinen Downloads.'); }
     else {
       var w = window.open('', '_blank');
-      var html = K.druck(R, S.design, art === 'stunde' ? 'lehrer' : 'schueler', opt);
+      opt.farbe = S.farbe; var html = K.druck(R, S.design, art === 'stunde' ? 'lehrer' : 'schueler', opt);
       if (w) { w.document.open(); w.document.write(html); w.document.close(); }
       else { herunterladen((art === 'stunde' ? 'Stundenblatt_' : 'Arbeitsblatt_') + K.slug(R.stunde.thema) + '.html', html); toast('Öffne die Datei und drucke sie als PDF.'); }
     }
@@ -1032,14 +1087,14 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
   function sichern() {
     if (!S.block) { toast('Es gibt noch nichts zu sichern.'); return; }
     var kopf = 'kAImling-Sicherung vom ' + new Date().toLocaleDateString('de-DE') + '. Zum Wiederherstellen auf der Bauseite „Sicherung laden“ wählen oder den Block unten einfügen.\n' +
-      'KAIMLING-SICHERUNG ' + JSON.stringify({ design: S.design, gebaut: S.gebaut, rueckmeldung: S.rueckmeldung }) + '\n\n';
+      'KAIMLING-SICHERUNG ' + JSON.stringify({ design: S.design, farbe: S.farbe, gebaut: S.gebaut, rueckmeldung: S.rueckmeldung }) + '\n\n';
     herunterladen('kaimling_sicherung_' + new Date().toISOString().slice(0, 10) + '.txt', kopf + S.block + '\n', 'text/plain');
   }
   function sicherungLaden(datei) {
     var fr = new FileReader();
     fr.onload = function () {
       var t = String(fr.result || ''); var m = t.match(/^KAIMLING-SICHERUNG (\{.*\})$/m);
-      if (m) { try { var x = JSON.parse(m[1]); S.design = x.design || S.design; S.gebaut = x.gebaut || []; S.rueckmeldung = x.rueckmeldung || 'offen'; } catch (e) { } }
+      if (m) { try { var x = JSON.parse(m[1]); S.design = x.design || S.design; S.farbe = x.farbe || ''; S.gebaut = x.gebaut || []; S.rueckmeldung = x.rueckmeldung || 'offen'; } catch (e) { } }
       var start = t.search(/KAIMLING-BLOCK/i); $('#block').value = start >= 0 ? t.slice(start) : t;
       speichern(); designsZeigen(); lesen(); toast('Sicherung geladen.');
     };
@@ -1056,6 +1111,7 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
     }
     else if (t.id === 'beispiel') { $('#block').value = BEISPIEL; lesen(); toast('Ein Beispiel aus Mathematik. Probier ruhig alles aus.'); }
     else if (t.id === 'leeren') { $('#block').value = ''; lesen(); $('#block').focus(); }
+    else if (t.hasAttribute('data-farbe')) { S.farbe = t.getAttribute('data-farbe'); speichern(); designsZeigen(); zeigen(); }
     else if (t.hasAttribute('data-design')) { S.design = t.getAttribute('data-design'); speichern(); designsZeigen(); zeigen(); }
     else if (t.hasAttribute('data-ansicht')) { ansicht = t.getAttribute('data-ansicht'); $$('#tabs button').forEach(function (b) { b.setAttribute('aria-selected', b === t); }); zeigen(); }
     else if (t.hasAttribute('data-laden')) mitnehmen(t.getAttribute('data-laden'));
@@ -1069,6 +1125,9 @@ ${lehrer && r.notizen ? `<p class="h"><b>Notizen:</b> ${esc(r.notizen)}</p>` : '
     else if (t.id === 'nachfrageJa') { S.nachgefragt = true; speichern(); $('#nachfrage').hidden = true; rueckZeigen(S.gebaut.length > 1 ? 2 : 0); }
     else if (t.id === 'nachfrageNein') { S.nachgefragt = true; speichern(); $('#nachfrage').hidden = true; }
   });
+  // Eigene Farbe: Die Bauseite macht daraus eine passende Palette mit genug Kontrast (baukern.js, eingefaerbt).
+  $('#eigeneFarbe').addEventListener('input', function () { S.farbe = this.value; clearTimeout(warteFarbe); warteFarbe = setTimeout(function () { speichern(); designsZeigen(); zeigen(); }, 150); });
+  var warteFarbe = null;
   $('#ladenDatei').addEventListener('change', function () { if (this.files[0]) sicherungLaden(this.files[0]); this.value = ''; });
   var warte = null;
   $('#block').addEventListener('input', function () { clearTimeout(warte); warte = setTimeout(lesen, 250); });
