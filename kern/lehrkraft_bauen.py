@@ -15,7 +15,7 @@ Aufruf:
       Knopf „Vollbild (Beamer)“ und „Link kopieren“ (für Teams); der QR wird wie der Nachtrag-QR erzeugt und geprüft.
       Fehlt "qr", werden die QR-Codes je Block aus url + "#u<n>" erzeugt und mit OpenCV gegengeprüft.
       Knopf „Beamer-Fenster“: zweites Fenster mit Timer, laufender Phase, Arbeitsauftrag (sus, app), Ablaufleiste und
-      Kaimy am Lehrerpult (Posen aus kern/assets.js; Pult, Sitzen, Laufen aus kern/lehrkraft/*.png); Phase optional "pose"
+      Figur am Lehrerpult (Posen aus kern/assets.js; Pult, Sitzen, Laufen aus kern/lehrkraft/*.png); Phase optional "pose"
       (idle|tipp|zeigt|winkt|denkt|freut|staunt), sonst nach Phasentitel; optional "bespricht" [Phasennummern]:
       deren Lösung erscheint in dieser Phase zusätzlich (sonst automatisch: Besprechung zeigt die Arbeitsphase davor). ich, hilfen und loesung gehen nie ans Beamer-Fenster.
       Aufgaben der Lernenden: Das Skript hängt an jede Phase die Karten aus „Im Unterricht“ der Moduldatei
@@ -111,12 +111,12 @@ POSEN = ("idle", "tipp", "zeigt", "winkt", "denkt", "freut", "staunt")
 
 
 def pixel(kern):
-    """Kaimy-Posen (kern/assets.js), Lehrerpult und Sitz-/Lauf-Frames (kern/lehrkraft/*.png) als Data-URLs."""
+    """Figur-Posen (kern/assets.js), Lehrerpult und Sitz-/Lauf-Frames (kern/lehrkraft/*.png) als Data-URLs."""
     a = lies(os.path.join(kern, "kern", "assets.js")) if os.path.isfile(os.path.join(kern, "kern", "assets.js")) else ""
     figur = {p: m.group(1) for p in POSEN if (m := re.search(r'"figur_%s":\s*"(data:image/png;base64,[^"]+)"' % p, a))}
     fehlt = [p for p in POSEN if p not in figur]
     if fehlt and figur:
-        sys.exit("FEHLER: kern/assets.js ohne Kaimy-Pose(n): " + ", ".join(fehlt))
+        sys.exit("FEHLER: kern/assets.js ohne Figur-Pose(n): " + ", ".join(fehlt))
     def png(name):
         if not os.path.isfile(os.path.join(kern, "kern", "lehrkraft", name)):
             return ""

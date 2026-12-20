@@ -30,7 +30,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--soft);border:1px so
 .m{font-family:var(--math);font-size:1.12em;white-space:nowrap}
 sub,sup{font-size:.72em;line-height:0}
 .m sub,.m sup{font-size:.75em}
-/* Fachbegriffe: antippen → Erklärung in Kaimys Sprechblase */
+/* Fachbegriffe: antippen → Erklärung in der Sprechblase */
 .fb{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--accent-2);padding:0;margin:0;cursor:pointer;border-radius:3px;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;text-align:inherit}
 .fb:hover,.fb:focus-visible{background:var(--soft);outline:none}
 #figur .bubble{cursor:pointer}
@@ -45,7 +45,7 @@ sub,sup{font-size:.72em;line-height:0}
 .kopf-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;flex-wrap:wrap}
 .marke{font-family:var(--mono);font-weight:700;letter-spacing:.02em;text-decoration:none;color:var(--p-weiss);font-size:.95rem;display:flex;align-items:center;gap:.5rem}
 .marke span{color:var(--p-gelb1)}
-.marke img{width:48px;height:48px;margin:-10px 0 -10px -6px;image-rendering:pixelated} /* großer Kaimy in der Kopfzeile */
+.marke img{width:48px;height:48px;margin:-10px 0 -10px -6px;image-rendering:pixelated} /* große Figur in der Kopfzeile */
 .nav{display:flex;gap:.3rem;margin-left:auto;flex-wrap:wrap}
 .nav a{text-decoration:none;color:var(--p-nebel);padding:.35rem .75rem;border-radius:999px;font-size:.92rem}
 .nav a:hover{background:rgba(255,255,255,0.12);background:color-mix(in srgb,var(--p-weiss) 12%,transparent)}
@@ -363,17 +363,17 @@ body.ohne-anim .slot[data-id] .karte{transform:none!important}body.ohne-anim .sl
 .av-farbe.aktiv{outline:3px solid var(--p-blau2);outline-offset:2px}
 .av-farbe.orig{background:repeating-linear-gradient(45deg,#fff 0 4px,var(--p-nebel) 4px 8px)}
 
-/* Kaimy */
+/* Figur */
 .fuss{max-width:1000px;margin:1rem auto 0;padding:.5rem 1rem 96px;text-align:center;font-size:.85rem;color:var(--p-nebel);opacity:.85}
 .fuss p{margin:.2rem 0}
 .fuss a{color:inherit}
 #figur{position:fixed;right:14px;bottom:14px;z-index:40;display:flex;align-items:flex-end;gap:.5rem;pointer-events:none}
 #figur .avatar{pointer-events:auto;cursor:pointer;width:76px;height:76px;display:flex;align-items:center;justify-content:center;background:rgba(19,16,31,.62);background:color-mix(in srgb,var(--p-schwarz) 58%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.16);border-radius:16px;box-shadow:var(--shadow)}
-#figur .avatar img{width:64px;height:64px;transform:scaleX(-1)} /* gespiegelt: Kaimy schaut nach links zum Arbeitsbereich */
+#figur .avatar img{width:64px;height:64px;transform:scaleX(-1)} /* gespiegelt: Figur schaut nach links zum Arbeitsbereich */
 #figur .bubble{pointer-events:auto;max-width:min(320px,70vw);background:#fff;border:2px solid var(--p-kontur);border-radius:14px 14px 4px 14px;padding:.6rem .85rem;font-size:1rem;box-shadow:var(--shadow);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
 #figur .bubble.zeigen{opacity:1;transform:none}
 #figur .bubble:not(.zeigen){pointer-events:none;visibility:hidden} /* unsichtbare Sprechblase fängt keine Klicks ab */
-.ohne-figur #figur .avatar,.ohne-figur .marke img,.ohne-figur .erkl-figur{display:none} /* Kaimy ausgeschaltet */
+.ohne-figur #figur .avatar,.ohne-figur .marke img,.ohne-figur .erkl-figur{display:none} /* Figur ausgeschaltet */
 .ohne-figur #figur .bubble{border-radius:14px}
 .pm-schalter{display:flex;align-items:center;gap:.5rem;font-weight:600;cursor:pointer}
 .pm-schalter input{width:1.2rem;height:1.2rem;flex:0 0 auto}
@@ -416,7 +416,7 @@ main,.card{min-width:0}
 #ich-av canvas{width:64px;height:64px;image-rendering:pixelated}
 #ich-av.zeigen{bottom:.8rem}
 @media (prefers-reduced-motion:reduce){#ich-av{transition:none}}
-/* Karten: Kartenkopf statt Satz, Grafik zuerst, Icons und Kaimy-Posen */
+/* Karten: Kartenkopf statt Satz, Grafik zuerst, Icons und Figur-Posen */
 .ic{width:1.05em;height:1.05em;vertical-align:-.15em;fill:currentColor;shape-rendering:crispEdges;flex:none}
 .ic-linie{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;shape-rendering:auto}
 .pose{width:32px;height:32px;image-rendering:pixelated;flex:none}
@@ -549,7 +549,7 @@ body:not(.hell) main .card .ua-grafik:has(img) :is(th,b,strong){color:var(--p-na
 body:not(.hell) #figur .bubble{background:rgba(19,16,31,.82);background:color-mix(in srgb,var(--p-schwarz) 78%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.22);color:var(--p-nebel)}
 body:not(.hell) #figur .bubble :is(b,strong){color:var(--p-weiss)}
 
-/* ---------- EyeCandy: Booster, Kaimy-Bewegung, Übergänge ----------
+/* ---------- EyeCandy: Booster, Figur-Bewegung, Übergänge ----------
    Alle Bewegungen nur bei prefers-reduced-motion:no-preference; sonst steht alles still (der Booster entfällt in core.js). */
 .modal-box.booster-box{background:none;border:0;box-shadow:none;max-width:360px;padding:0;overflow:visible;max-height:none}
 .booster{position:relative;display:flex;flex-direction:column;align-items:center;color:var(--p-weiss);min-height:min(560px,92vh)}
@@ -560,7 +560,7 @@ body:not(.hell) #figur .bubble :is(b,strong){color:var(--p-weiss)}
 .bo-rueck,.bo-vorne{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 30px rgba(19,16,31,.5)}
 .bo-vorne{transform:rotateY(180deg)}
 .bo-titel b{color:var(--p-gelb1)}
-/* Booster: Lasche oben + Körper, Folie im Derivat, Kaimy drauf */
+/* Booster: Lasche oben + Körper, Folie im Derivat, Figur drauf */
 .bo-pack{position:absolute;left:50%;top:22px;width:210px;height:320px;margin-left:-105px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;filter:drop-shadow(0 14px 24px rgba(19,16,31,.55));-webkit-tap-highlight-color:transparent}
 .bo-pack:focus-visible{outline:none}  /* kein goldener Ring: sah wie ein Shiny-Hinweis aus; Fokus bleibt über die Pack-Helligkeit sichtbar */
 .bo-lasche,.bo-koerper{position:absolute;left:0;right:0;background:linear-gradient(115deg,var(--tm2,var(--p-lila3)),var(--tm1,var(--p-lila2)) 38%,var(--accent,var(--p-lila4)) 70%,var(--p-schwarz));overflow:hidden}
@@ -598,7 +598,7 @@ body:not(.hell) #figur .bubble :is(b,strong){color:var(--p-weiss)}
   .booster[data-phase="fertig"] .bo-vorne.shiny .k-bild::after{content:"✦  ✧  ✦";position:absolute;top:8px;left:0;right:0;text-align:center;color:var(--p-gelb2);font-size:1.2rem;animation:glitzer 1.2s infinite alternate}
   .bo-av:not([hidden]){animation:av-jubel .9s cubic-bezier(.3,1.4,.5,1) both,av-huepf .5s .9s ease-in-out 3 alternate}
   .bo-hinweis{animation:bo-blink 1.6s ease-in-out infinite}
-  /* Kaimy in der Ecke */
+  /* Figur in der Ecke */
   #figur .avatar.anim-freut img{animation:pm-huepf .55s ease-out 2}
   #figur .avatar.anim-denkt img{animation:pm-wiegen 1.4s ease-in-out}
   #figur .avatar.anim-staunt img{animation:pm-ruck .4s ease-out}

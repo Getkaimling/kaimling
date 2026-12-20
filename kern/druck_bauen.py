@@ -147,13 +147,13 @@ for i, s in enumerate(I['seiten'], 1):
             seiten.append(f'''<div class="seite pr p1">{STREIFEN}{band}{badge}<div class="inhalt">
 <h1>{s['titel']}</h1>{f'<p class="unter">{s["unter"]}</p>' if s.get('unter') else ''}{pkopf}<div class="linie"></div>
 {s['html']}</div>
-<div class="fuss">{BILD('figur', 'Kaimy')}<span>{fuss}</span></div>{BILD('logo', 'Logo', ' class="logo"')}</div>''')
+<div class="fuss">{BILD('figur', 'Figur')}<span>{fuss}</span></div>{BILD('logo', 'Logo', ' class="logo"')}</div>''')
         else:
             band = f'<div class="band schmal">{kl} · {H.escape(P["typ"]).upper()} · {H.escape(P["fach"])}</div>'
             kopf = (f'<h1>{s["titel"]}</h1>' + (f'<p class="unter">{s["unter"]}</p>' if s.get('unter') else '') + '<div class="linie"></div>') if s.get('titel') else ''
             seiten.append(f'''<div class="seite pr pf">{STREIFEN}{band}<div class="inhalt">
 {kopf}{s['html']}</div>
-<div class="fuss">{BILD('figur', 'Kaimy')}<span>{fuss}</span></div>{BILD('logo', 'Logo', ' class="logo"')}</div>''')
+<div class="fuss">{BILD('figur', 'Figur')}<span>{fuss}</span></div>{BILD('logo', 'Logo', ' class="logo"')}</div>''')
         continue
     if halb:
         import re as _re
@@ -179,7 +179,7 @@ for i, s in enumerate(I['seiten'], 1):
     seiten.append(f'''<div class="seite{' halb' if halb else ''}{' mitbadge' if qr1 and s.get('badge') else ''}">{STREIFEN}{qr1}{'<div class="rand">LEHRKRAFT · NICHT AUSTEILEN</div>' if lk else ''}{f'<div class="badge">{s["badge"]}</div>' if s.get('badge') else ''}<div class="inhalt">
 <p class="kopf">{H.escape(I.get('kopf', ''))}</p><h1>{s['titel']}</h1>{f'<p class="unter">{s["unter"]}</p>' if s.get('unter') else ''}<div class="linie"></div>
 {('<div class="bloecke">' + s['html'] + '</div>') if halb else s['html']}</div>
-<div class="fuss">{BILD('figur', 'Kaimy')}<span>{fuss}</span></div>{BILD('logo', 'Logo', ' class="logo"')}</div>''')
+<div class="fuss">{BILD('figur', 'Figur')}<span>{fuss}</span></div>{BILD('logo', 'Logo', ' class="logo"')}</div>''')
 doc = f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(seiten)}</body></html>'
 open(aus + '.html', 'w', encoding='utf-8').write(doc)
 from playwright.sync_api import sync_playwright

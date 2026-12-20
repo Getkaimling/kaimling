@@ -48,7 +48,7 @@ https://schule.example/2027-28/<klasse>-<fach>/#ausfall?bis=JJJJ-MM-TT[&module=<
 ## Formeln und Fachbegriffe
 
 - **Formeln:** Im Text einfach `x_W`, `x_0`, `x^2` oder mit Klammern `x_{max}`, `2^{n-1}` schreiben – der Kern stellt Index und Exponent tief bzw. hoch. Nur ein Zeichen oder `{…}`; Bezeichner wie `btn_taster` bleiben unverändert. Code (`<code>`, `<pre>`) und Elemente mit Klasse `roh` werden nie umgesetzt.
-- **Fachbegriffe:** Je Bibliotheksdatei vor dem ersten Modul `PM.registerBegriffe({ 'Wendepunkt': 'Mini-Erklärung …', … })` (alternativ Feld `begriffe` im Modul). Der Kern markiert das erste Vorkommen je Abschnitt (auch mit Endung -e, -n, -en, -s, -es, -er, -ern); Antippen zeigt die Erklärung in Kaimys Sprechblase. Im Selbsttest, in Knöpfen, Links, Code und Modultiteln wird nichts markiert. Erklärungen kurz halten (1–2 Sätze, duzen).
+- **Fachbegriffe:** Je Bibliotheksdatei vor dem ersten Modul `PM.registerBegriffe({ 'Wendepunkt': 'Mini-Erklärung …', … })` (alternativ Feld `begriffe` im Modul). Der Kern markiert das erste Vorkommen je Abschnitt (auch mit Endung -e, -n, -en, -s, -es, -er, -ern); Antippen zeigt die Erklärung in der Sprechblase. Im Selbsttest, in Knöpfen, Links, Code und Modultiteln wird nichts markiert. Erklärungen kurz halten (1–2 Sätze, duzen).
 
 ## Aufgaben aus dem Unterricht
 
@@ -72,7 +72,7 @@ unterricht: {
 ```
 
 **Karten:**
-- **Kartenkopf:** Buchstabe, `symbol` (Kaimy-Pose `zeigt`, `denkt`, `staunt`, `freut`, `winkt`, `tipp` oder Icon `tafel`, `baum`, `lupe`, `alarm`, `rechner`, `partner`, `code`), Kurztitel; Pflicht = Stern, Zusatz = staunender Kaimy und gestrichelter Rahmen; `partner: true`, `rechner: true` setzen Icons. Kein Einleitungssatz, keine Anweisung, die auf jeder Karte gleich ist (→ `text` bzw. `gruppen`).
+- **Kartenkopf:** Buchstabe, `symbol` (Figur-Pose `zeigt`, `denkt`, `staunt`, `freut`, `winkt`, `tipp` oder Icon `tafel`, `baum`, `lupe`, `alarm`, `rechner`, `partner`, `code`), Kurztitel; Pflicht = Stern, Zusatz = staunende Figur und gestrichelter Rahmen; `partner: true`, `rechner: true` setzen Icons. Kein Einleitungssatz, keine Anweisung, die auf jeder Karte gleich ist (→ `text` bzw. `gruppen`).
 - **Grafik zuerst:** Feld `grafik`; der Text wiederholt nicht, was die Grafik zeigt. Diagramme kommen aus dem Diagramm-Baustein: Beschreibung in `<modul>.diagramme.json` neben dem Modul, dann `python3 kern/diagramm_bauen.py modul <modul>.diagramme.json <modul>.js` – schreibt `const GRAFIK = {id, id_luecke}` in den Block `// GRAFIK-ANFANG … // GRAFIK-ENDE`. Heißen die Teilaufgaben schon a), b), dann `"kennzeichen": "ziffern"` (Lücken 1, 2, …).
 - **Hilfen und Lösung nur an der Karte:** `hilfen` und `loesung` der Karte gelten auch für automatisch geprüfte Karten; `aufgabe.hilfen`/`aufgabe.loesungsweg` nur noch bei Generatoren mit zahlenabhängigen Hilfen. `aufgabe.frage` darf leer sein. Rückmeldungen mit Posen: richtig = freut, Hilfe = denkt, Lösung = zeigt.
 - **Lösung immer erreichbar:** in Karten und in der Übung von Anfang an; vor dem ersten Versuch nur eine Rückfrage („Selbst probiert? Nochmal tippen“).

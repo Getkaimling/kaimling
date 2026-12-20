@@ -1,6 +1,6 @@
 # kern/ – Schnittstelle für Bauseite und Bauskripte
 
-Stand: Version 0.1.1 des Kerns (20.12.2026). Diese Datei beschreibt, wie aus den Vorlagen in `kern/` eine **LernApp**, eine **LehrerApp** und ein **PDF** werden.
+Stand: Version 0.1.2 des Kerns (20.12.2026). Diese Datei beschreibt, wie aus den Vorlagen in `kern/` eine **LernApp**, eine **LehrerApp** und ein **PDF** werden.
 Die Bauseite (im Browser) und die Python-Skripte bauen dasselbe. Was hier steht, bleibt stabil: Neue Felder kommen nur optional dazu,
 vorhandene Namen werden nicht umbenannt. Ändert sich doch etwas, steht es unten unter „Änderungen“.
 
@@ -21,7 +21,7 @@ Aufbau der Datei (Reihenfolge ist wichtig; so baut sie `lernapp_html()` in `kern
 |---|---|---|
 | `<style>` | `kern/core.css`, danach `kern/themes/<design>.css` und eigenes CSS | ja |
 | `<noscript>` | `kern/noscript.html` | ja |
-| `<script>` | `kern/assets.js` (Figur Kaimy als `window.PM_ASSETS.figur_idle`) | nein, ohne Figur läuft alles |
+| `<script>` | `kern/assets.js` (leere Vorlage für eine eigene Figur, `window.PM_ASSETS`) | nein, ohne Figur läuft alles |
 | `<script>` | `kern/core.js` (stellt `PM` bereit) | ja |
 | `<script>` | Module: je Modul `PM.registerModule({ id: '…', … })`, Format in `kern/MODULFORMAT.md`, Muster `kern/beispiel_modules.js` | ja |
 | `<script>` | optional `kern/koffer.js` (Methodenkoffer), `kern/feedback.js` mit `window.PM_FEEDBACK` (siehe Datei) | nein |
@@ -81,7 +81,8 @@ Data-URL, leer = kein Bild). Das Logo einer Schule nur mit ihrer Erlaubnis eintr
 
 ## 4. Was bewusst fehlt
 
-- **Figuren und Pixelgrafiken:** Es kommen keine fremden Figuren, Avatare oder gezeichneten Icons mit. Jede Schule gestaltet ihre Figur selbst (Schlüssel `figur_<stimmung>` und `icon_<name>` in `PM_ASSETS`). Standard ist Kaimy, und für die Icons zeichnet der Kern einfache Ersatzsymbole.
+- **Grundregel: Kaimy gehört zu kAImling, nie in die gebauten Apps.** Kaimy ist die Figur der kAImling-Seiten (Startseite, Bauseite). LernApp, LehrerApp und PDF, die aus den Vorlagen oder von der Bauseite kommen, zeigen Kaimy nicht, auch nicht als Standard.
+- **Figuren und Pixelgrafiken:** Es kommen keine fremden Figuren, Avatare oder gezeichneten Icons mit. Ohne eigene Figur zeigen die Apps keine. Jede Schule kann ihre Figur selbst gestalten (Schlüssel `figur_<stimmung>` und `icon_<name>` in `PM_ASSETS`); für die Icons zeichnet der Kern einfache Ersatzsymbole.
 - **Sammelbuch, nur als Bonus-Idee:** Lernende könnten für geschaffte Übungsrunden kleine Sammelkarten zu einem Thema des Fachs bekommen. Der Kern kann das, wenn jemand eine eigene Sammlung mit `PM.registerCollection([{ id, name, seltenheit, text }])` einbindet. Ohne Sammlung blendet er Sammelbuch, Booster und Menüpunkt aus. Eine fertige Sammlung gibt es bewusst nicht.
 
 - Hosting als installierbare Klassen-App (PWA mit Service Worker, `pwa.js` liegt schon bei), Login, Server und Speicher für Klassenarbeiten: kommen als Rezepte.
@@ -90,3 +91,4 @@ Data-URL, leer = kein Bild). Das Logo einer Schule nur mit ihrer Erlaubnis eintr
 ## Änderungen
 - 0.1.0 (20.12.2026): erster Stand.
 - 0.1.1 (20.12.2026): keine Sammlung mehr im Kern (`collection.js` entfällt), Sammelbuch nur mit eigener Sammlung; `sammelbuchHinweis` nicht mehr in den Designs.
+- 0.1.2 (20.12.2026): Kaimy ist raus: `assets.js` ist eine leere Vorlage, die Apps nennen und zeigen keine Figur, solange keine eigene eingetragen ist.

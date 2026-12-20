@@ -1,5 +1,5 @@
 /* LehrerApp-Logik (einzige Quelle). Erwartet davor: const TAG = {datum, titel, url, hinweis, bloecke:[{u,start,ende,klasse,fach,raum,thema,arbeit?,app?,appStand?,pdf?,phasen:[{t,min,ich:[],sus,app?,hilfen?:[],loesung}]}], qr:{U1:'<svg…>',…}, qrApp:{U1:'<svg…>'} (nur Blöcke mit app), karten?:[{titel,html}]}, optional PIXEL = {figur:{idle,tipp,zeigt,winkt,denkt,freut,staunt}, pult} (Data-URLs, lehrkraft_bauen.py).
-   Phase optional: pose (eine der Kaimy-Posen) für das Beamer-Fenster. */
+   Phase optional: pose (eine der Figur-Posen) für das Beamer-Fenster. */
 (function(){
 'use strict';
 var verschiebung={}, ansicht={typ:'start'}, letztePhase={}, wake=null;
@@ -212,7 +212,7 @@ function blockSeite(){
 }
 /* ===== Beamer-Fenster =====
    Knopf „Beamer“ öffnet ein zweites Fenster (window.open), das groß Timer, laufende Phase, Arbeitsauftrag (Feld sus, Feld app)
-   und Kaimy am Lehrerpult zeigt. Das Pult-Fenster steuert; das Beamer-Fenster bekommt nur einen Zustand ohne ich, hilfen
+   und Figur am Lehrerpult zeigt. Das Pult-Fenster steuert; das Beamer-Fenster bekommt nur einen Zustand ohne ich, hilfen
    und loesung (BroadcastChannel und postMessage, doppelte Nachrichten über seq verworfen) – von Lösungen erscheint dort nur, was der Lehrer
    mit „▶ an Beamer“ aufgedeckt hat, nie Hilfen, typische Fehler oder ich.
    Angezeigt wird immer die laufende Phase, nie die Vorschau („ansehen“) des Pults. */
@@ -302,7 +302,7 @@ function beamerLogik(){
       $('auf-schritte').hidden=!A.schritte.length;
       var neu=A.schritte.length;if(alt.schritte!==neu){if(neu>(alt.schritte||0)){var l=$('auf-schritte').lastElementChild,c=$('aufgabe');if(l){var r=l.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.bottom>cr.bottom)c.scrollTop+=Math.min(r.bottom-cr.bottom+8,r.top-cr.top-8);}}alt.schritte=neu;}}
     $('ablauf').innerHTML=ablaufHtml(Z.ablauf,n,-1,false);}
-  /* Kaimy am Lehrerpult. Pult 128×64; Sitz-Sheet 12 Frames: 1–2 hinsetzen, 3–5 klicken
+  /* Figur am Lehrerpult. Pult 128×64; Sitz-Sheet 12 Frames: 1–2 hinsetzen, 3–5 klicken
      (Sprite bei (35,24): Handpixel (10,20) liegt unter der Maus (45,44), die Maus wird über die Hand gezeichnet; Fingerspitze Zeile 19 liegt oben auf),
      6–10 umschauen (langsam, darf lange verharren), 11–12 aufstehen. Grundzustand: sitzt am Pult. Bei einem Phasenwechsel mit anderer Pose
      steht er auf, läuft nach rechts, zeigt die Pose ein paar Sekunden und setzt sich wieder. Takt 100 ms, n = Takte je Bild. */

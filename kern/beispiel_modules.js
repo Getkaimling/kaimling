@@ -36,7 +36,7 @@ PM.registerModule({
     <div class="achtung"><b>Typischer Fehler:</b> Bei „3 Rollen aus 7“ nicht ${m('7³')} rechnen – eine Person kann nicht zwei Rollen gleichzeitig haben. Jede Stufe hat eine Möglichkeit weniger.</div>`,
   experimente: [{
     titel: 'Zähl-Werkstatt',
-    text: 'Du ziehst k Zeichen aus n Zeichen A, B, C, … Stell ein, ob sich Zeichen wiederholen dürfen und ob die Reihenfolge zählt. Bei kleinen Zahlen listet Kaimy alle Ergebnisse auf – zähl nach!',
+    text: 'Du ziehst k Zeichen aus n Zeichen A, B, C, … Stell ein, ob sich Zeichen wiederholen dürfen und ob die Reihenfolge zählt. Bei kleinen Zahlen listet Figur alle Ergebnisse auf – zähl nach!',
     aufbau(el, api) {
       let n = 4, k = 2, wdh = true, rf = true;
       el.innerHTML = '<div class="regler"></div><div class="schalter"></div><div class="anzeige"></div><div class="liste"></div>';

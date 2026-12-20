@@ -1,7 +1,7 @@
 /* kAImling-Kern – in allen Apps identisch. Version siehe KERN_VERSION. */
 const PM = (() => {
 'use strict';
-const KERN_VERSION = '0.1.1';
+const KERN_VERSION = '0.1.2';
 const S = { cfg: null, modules: [], byId: {}, items: [], seiten: [], begriffe: {}, st: null, memOnly: false, besucht: false };
 const ASSETS = () => (window.PM_ASSETS || {});
 
@@ -407,9 +407,9 @@ function banner() {
   b.innerHTML = 'Dein Browser speichert hier gerade nichts dauerhaft. Sichere deinen Stand unter <a href="#/daten">Einstellungen</a> als Datei.';
 }
 
-/* ---------- Kaimy ---------- */
+/* ---------- Figur ---------- */
 const SPRUECHE = {
-  hallo: ['Hi! Ich bin Kaimy. Such dir ein Thema aus – ich komm mit.', 'Hallo! Wo fangen wir heute an?'],
+  hallo: ['Hi! Such dir ein Thema aus – ich komm mit.', 'Hallo! Wo fangen wir heute an?'],
   zurueck: ['Schön, dass du wieder da bist!', 'Weiter geht’s – ich hab schon gewartet.', 'Na, Lust auf eine Runde?'],
   richtig: ['Sauber!', 'Genau so.', 'Stark gerechnet.', 'Passt!', 'Richtig – weiter so.'],
   falsch: ['Fast. Schau nochmal genau hin.', 'Hm, noch nicht. Eine Hilfe könnte helfen.', 'Kein Stress – nochmal probieren.'],
@@ -422,9 +422,9 @@ const SPRUECHE = {
   experiment: ['Spiel ruhig mit den Reglern – kaputt machen kannst du nichts.']
 };
 let sagTimer = null;
-/* Kaimy ausschaltbar: settings.figur === false blendet nur die Figur aus.
+/* Figur ausschaltbar: settings.figur === false blendet nur die Figur aus.
    Die Sprechblase bleibt für Erklärungen und Hinweise, erscheint dann neutral ohne Figur und ohne Sprüche. */
-const FIGUR_AN = () => !(S.st && S.st.settings && S.st.settings.figur === false);
+const FIGUR_AN = () => !!ASSETS().figur_idle && !(S.st && S.st.settings && S.st.settings.figur === false);
 function figurSchalten() { document.body.classList.toggle('ohne-figur', !FIGUR_AN()); document.body.classList.toggle('hell', HELL()); document.body.classList.toggle('grafik-hell', GRAFIK_HELL()); document.body.classList.toggle('farbenblind', FARBENBLIND()); document.body.classList.toggle('ohne-anim', !ANIM_AN()); }
 /* Heller Modus: Standard sind dunkle Glas-Lernflächen; wer mehr Kontrast braucht,
    schaltet unter „Einstellungen“ helle Flächen ein (settings.hell === true).
@@ -437,8 +437,8 @@ const GRAFIK_HELL = () => !!(S.st && S.st.settings && S.st.settings.grafikHell =
 const FARBENBLIND = () => !!(S.st && S.st.settings && S.st.settings.farbenblind === true);
 function avatar(stimmung = 'idle') {
   const a = ASSETS(); const src = a['figur_' + stimmung] || a.figur_idle;
-  if (src) return `<img class="px" src="${src}" width="32" height="32" alt="Kaimy">`;
-  return `<div class="figur-ph" title="Platzhalter figur_${stimmung}"><span>PM</span><small>${stimmung}</small></div>`;
+  if (src) return `<img class="px" src="${src}" width="32" height="32" alt="">`;
+  return `<div class="figur-ph" title="Platzhalter figur_${stimmung}"><span>?</span><small>${stimmung}</small></div>`;
 }
 function sag(text, stimmung = 'idle', dauer = 5000, html = false) {
   const box = qs('#figur'); if (!box) return;
@@ -450,7 +450,7 @@ function sag(text, stimmung = 'idle', dauer = 5000, html = false) {
 function spruch(text, stimmung, dauer) { if (FIGUR_AN()) sag(text, stimmung, dauer); }
 function sagZufall(art, stimmung, chance = 1) { if (FIGUR_AN() && Math.random() < chance) sag(SPRUECHE[art][Math.floor(Math.random() * SPRUECHE[art].length)], stimmung); }
 
-/* ---------- EyeCandy: Kaimy bewegt sich ----------
+/* ---------- EyeCandy: Figur bewegt sich ----------
    winkt = Begrüßung (Bild wechselt winkt/idle wie ein Daumenkino), freut = Hüpfer, denkt = Kopf wiegen mit Denkpunkten,
    staunt = kurzer Ruck. Bei prefers-reduced-motion bleibt die Figur still (nur die Pose wechselt). */
 // Aus, wenn das Gerät „Bewegung reduzieren“ meldet oder in der App unter „Einstellungen“ die Animationen aus sind
@@ -476,7 +476,7 @@ function reagiere(stimmung, dauer = 1600) {
 }
 
 /* ---------- Icons und Posen statt Wörtern ----------
-   Kaimy-Posen als Rückmeldung: freut = richtig, denkt = Hilfe, staunt = Transfer/Zusatz, zeigt = Lösung/Merksatz.
+   Figur-Posen als Rückmeldung: freut = richtig, denkt = Hilfe, staunt = Transfer/Zusatz, zeigt = Lösung/Merksatz.
    Kleine Pixel-Icons (8×8, Farbe = Textfarbe) für wiederkehrende Elemente. Jedes Icon hat einen Text für Screenreader. */
 const POSEN = ['idle', 'tipp', 'zeigt', 'winkt', 'denkt', 'freut', 'staunt'];
 const POSE_ERSATZ = { tipp: 'hilfe', denkt: 'hilfe', zeigt: 'loesung', freut: 'haken', staunt: 'stern' };
@@ -508,7 +508,7 @@ function icon(name, titel) {
   const r = ICON_SVG[name]; if (!r) return '';
   return `<svg class="ic ic-linie" viewBox="0 0 24 24" role="img" aria-label="${esc(t)}"><title>${esc(t)}</title>${r}</svg>`;
 }
-/* Kartensymbol: eine Kaimy-Pose oder ein Icon */
+/* Kartensymbol: eine Figur-Pose oder ein Icon */
 const symbol = (name, titel = '') => (POSEN.includes(name) ? pose(name, titel) : icon(name, titel));
 /* Rückmeldungskasten mit Pose links */
 const kasten = (klasse, poseName, html) => `<div class="${klasse} mit-pose">${pose(poseName)}<div>${html}</div></div>`;
@@ -573,7 +573,7 @@ const zacken = (oben, unten) => {   // clip-path mit Crimp-Zacken oben/unten (Pr
   return `polygon(${p.join(',')})`;
 };
 /* Sammelkarte: eine Vorlage für Booster und Sammelbuch, damit die gezogene Karte genau so im Buch liegt.
-   Vorderseite: Seltenheit, Bild, Name, Rahmen in der Seltenheitsfarbe; Rückseite: Kaimy (aus = PixelStern) im Muster des Derivats.
+   Vorderseite: Seltenheit, Bild, Name, Rahmen in der Seltenheitsfarbe; Rückseite: Figur (aus = PixelStern) im Muster des Derivats.
    Die Größe kommt vom Behälter (Containerbreite, cqw), Seitenverhältnis 5:7. */
 const karteVorne = (it, shiny = false, klasse = '') => `<div class="karte karte-vorne r-${it.seltenheit}${shiny ? ' shiny' : ''}${klasse}"><span class="k-rar">${RAR[it.seltenheit]}</span><div class="k-bild"><img class="px" src="${sprite(it, shiny)}" alt=""></div><b class="k-name">${esc(it.name)}${shiny ? ' ✨' : ''}</b></div>`;
 const karteRueck = (klasse = '', inhalt = '') => { const A = ASSETS(), bild = FIGUR_AN() && A.figur_idle ? A.figur_idle : (A.icon_stern || A.icon_pflicht || '');
@@ -1057,7 +1057,7 @@ function formelnSetzen(root) {
   }
 }
 
-/* ---------- Fachbegriffe: antippen → Mini-Erklärung in Kaimys Sprechblase ----------
+/* ---------- Fachbegriffe: antippen → Mini-Erklärung in der Sprechblase ----------
    Quelle: Feld „begriffe“ im Modul ({ 'Wendepunkt': 'Erklärung …' }) oder PM.registerBegriffe({...}) für die ganze App.
    Markiert wird automatisch das erste Vorkommen je Begriff in jedem neu angezeigten Abschnitt (auch mit Endung: -e, -n, -en, -s, -es, -er, -ern).
    Nicht markiert: Knöpfe, Links, Eingaben, Code, Kopfleiste, Modultitel und der ganze Selbsttest (Klasse „test-modus“). */
@@ -1360,7 +1360,7 @@ function render() {
 }
 
 /* Startseite: oben das Tagesmodul als große Karte
-   mit den Knöpfen „Aufgaben der Stunde“ und „Üben“, darunter die Fortschrittsbahn (Kaimy läuft bis zum Stand),
+   mit den Knöpfen „Aufgaben der Stunde“ und „Üben“, darunter die Fortschrittsbahn (Figur läuft bis zum Stand),
    zwei Kacheln (Weiter üben, Selbsttest offen) und „Alle Themen“ zugeklappt mit Statusfilter. Kein Erklärtext, kein Avatar. */
 function ansichtStart(el) {
   bekanntPruefen();
@@ -1404,19 +1404,19 @@ function ansichtStart(el) {
   laufen(qs('.bahn', el));
 }
 
-/* Leerzustand: App ohne Module zeigt eine leere Bahn mit dem wartenden Kaimy statt „Alle Themen 0“. */
+/* Leerzustand: App ohne Module zeigt eine leere Bahn mit die Figur statt „Alle Themen 0“. */
 function leerStart() {
   const A = ASSETS(), bild = FIGUR_AN() && A.figur_idle ? A.figur_idle : (A.icon_stern || A.icon_pflicht || '');
-  return `<section class="leer glas" aria-label="Noch keine Themen"><img class="px" src="${bild}" width="64" height="64" alt=""><div class="bahn leer-bahn" style="--n:1;--p:0"><div class="spur"></div><span class="ziel" aria-hidden="true"></span></div><h2>Dein erstes Thema kommt bald.</h2></section>`;
+  return `<section class="leer glas" aria-label="Noch keine Themen">${bild ? `<img class="px" src="${bild}" width="64" height="64" alt="">` : icon('stern', '')}<div class="bahn leer-bahn" style="--n:1;--p:0"><div class="spur"></div><span class="ziel" aria-hidden="true"></span></div><h2>Dein erstes Thema kommt bald.</h2></section>`;
 }
 function fortschrittsbahn(n, fertig) {
   if (!n) return '';
-  const p = fertig / n, lauf = FIGUR_AN() && ASSETS().figur_laeuft; // Kaimy aus → der PixelStern markiert den Stand
+  const p = fertig / n, lauf = FIGUR_AN() && ASSETS().figur_laeuft; // Figur aus → der PixelStern markiert den Stand
   return `<section class="lauf" aria-label="Fortschritt"><div class="bahn" style="--n:${n};--p:${p}">
-    <div class="spur"></div><div class="voll"></div>${lauf ? '<canvas class="px laeufer" width="32" height="32" aria-hidden="true"></canvas>' : `<span class="stern-marke" style="--x:${p}" aria-hidden="true"><img class="px" src="${ASSETS().icon_stern || ASSETS().icon_pflicht || ASSETS().figur_idle || ''}" width="16" height="16" alt=""></span>`}<span class="ziel" aria-hidden="true"></span></div>
+    <div class="spur"></div><div class="voll"></div>${lauf ? '<canvas class="px laeufer" width="32" height="32" aria-hidden="true"></canvas>' : `<span class="stern-marke" style="--x:${p}" aria-hidden="true">${icon('stern', '')}</span>`}<span class="ziel" aria-hidden="true"></span></div>
     <p><span><b>${fertig}</b> von ${n} ${n === 1 ? 'Thema' : 'Themen'} geschafft</span><span>${fertig === n ? 'alles geschafft!' : 'noch ' + (n - fertig)}</span></p></section>`;
 }
-// Kaimy läuft beim Öffnen bis zum Stand (Lauf-Frames, figur_laeuft); bei reduzierter Bewegung steht er gleich dort.
+// Figur läuft beim Öffnen bis zum Stand (Lauf-Frames, figur_laeuft); bei reduzierter Bewegung steht er gleich dort.
 function laufen(bahn) {
   const cv = bahn && qs('.laeufer', bahn); if (!cv) return;
   const g = cv.getContext('2d'), I = new Image(), p = Number(bahn.style.getPropertyValue('--p')) || 0;
@@ -1522,7 +1522,7 @@ function ansichtModul(el, mod, tab) {
     extra: `${offen.length && st !== 'erschlossen' ? `<p class="buehne-tipp">Tipp: Vorher hilft „${offen.map(v => `<a href="#/modul/${v}">${S.byId[v].titel}</a>`).join('“, „')}“.</p>` : ''}
     <nav class="tabs">${tabs.map(([k, l]) => `<a href="#/modul/${mod.id}/${k}" class="${k === tab ? 'aktiv' : ''}">${l}</a>`).join('')}</nav>` }) + '<div id="pm-tab"></div>';
   const box = qs('#pm-tab', el);
-  const zeigt = FIGUR_AN() && ASSETS().figur_zeigt ? `<img class="px erkl-figur" src="${ASSETS().figur_zeigt}" alt="Kaimy zeigt auf die Erklärung">` : '';
+  const zeigt = FIGUR_AN() && ASSETS().figur_zeigt ? `<img class="px erkl-figur" src="${ASSETS().figur_zeigt}" alt="Figur zeigt auf die Erklärung">` : '';
   if (tab === 'erklaerung') box.innerHTML = `<div class="card erkl">${zeigt}${typeof mod.erklaerung === 'function' ? mod.erklaerung(api) : mod.erklaerung}</div>${leiste(`<a class="btn" href="#/modul/${mod.id}/ueben">Direkt üben</a>`, `<a class="btn primary" href="#/modul/${mod.id}/experiment">Zum Experiment →</a>`)}`;
   else if (tab === 'unterricht') ansichtUnterricht(box, mod);
   else if (tab === 'experiment') ansichtExperiment(box, mod);
@@ -1534,7 +1534,7 @@ function ansichtModul(el, mod, tab) {
    Karte: { k, titel (Kurztitel), gruppe?, pflicht?: true, symbol?, partner?, rechner?,
      grafik? (HTML/SVG oder plot-Objekt, steht zuerst), text (Situation + Teilaufgaben), aufgabe? (automatisch geprüft),
      hilfen: [..] (einzige Quelle der Hilfen), loesung (ausführlicher Rechenweg, auch bei geprüften Karten) }.
-   symbol = Kaimy-Pose (zeigt, denkt, staunt, freut, winkt, tipp) oder Icon (rechner, partner, code, tafel, baum, lupe, alarm).
+   symbol = Figur-Pose (zeigt, denkt, staunt, freut, winkt, tipp) oder Icon (rechner, partner, code, tafel, baum, lupe, alarm).
    Anzeigegruppen: Karten mit gleichem Feld `gruppe` stehen zusammen auf einer Seite
    (z. B. 'Einstieg', 'A', 'B–D', 'Exit-Ticket'); ohne `gruppe` ist jede Karte eine eigene Seite. So verrät eine spätere
    Aufgabe keine Lösung einer früheren. modules[id].uaSeite = zuletzt offene Seite, uaBis = weiteste erreichte Seite.
@@ -1825,8 +1825,8 @@ function ansichtBuch(el) {
 function ansichtDaten(el) {
   const nM = S.modules.length, fertigM = S.modules.filter(x => status(x.id) === 'erschlossen').length;
   el.innerHTML = buehne({ titel: 'Einstellungen', unter: `${nM ? `<b>${fertigM}</b> von ${nM} ${nM === 1 ? 'Thema' : 'Themen'} geschafft · ` : ''}${S.memOnly ? '<b>Achtung:</b> Dein Browser speichert gerade nichts dauerhaft – sichere deinen Stand als Datei!' : 'automatisch auf diesem Gerät gespeichert'}` })
-    + `<div class="glas seite-glas"><h2>Darstellung</h2><label class="pm-schalter"><input type="checkbox" data-act="figur"${FIGUR_AN() ? ' checked' : ''}> Kaimy anzeigen</label>
-    <label class="pm-schalter"><input type="checkbox" data-act="anim"${ANIM_AN() ? ' checked' : ''}> Animationen: Kaimy bewegt sich, Übergänge</label>
+    + `<div class="glas seite-glas"><h2>Darstellung</h2><label class="pm-schalter"${ASSETS().figur_idle ? '' : ' hidden'}><input type="checkbox" data-act="figur"${FIGUR_AN() ? ' checked' : ''}> Figur anzeigen</label>
+    <label class="pm-schalter"><input type="checkbox" data-act="anim"${ANIM_AN() ? ' checked' : ''}> Animationen: Figur bewegt sich, Übergänge</label>
     ${GERAET_STILL() ? '<p class="small pm-geraet-still" role="note">Animationen sind durch dein Gerät ausgeschaltet (Windows: Einstellungen → Barrierefreiheit → Visuelle Effekte → Animationseffekte). Anschauungsgrafiken laufen trotzdem.</p>' : ''}
     <label class="pm-schalter"><input type="checkbox" data-act="hell"${HELL() ? ' checked' : ''}> Heller Modus: Aufgaben und Erklärungen auf weißem Grund (mehr Kontrast)</label>
     <label class="pm-schalter"><input type="checkbox" data-act="grafikhell"${GRAFIK_HELL() ? ' checked' : ''}> Grafiken hell: Funktionsgraphen und Diagramme auf weißem Grund, auch im dunklen Modus (besser lesbar)</label>
@@ -1894,7 +1894,7 @@ function start(cfg) {
     <nav class="nav" id="pm-nav"><a href="#/" data-nav="start">Übersicht</a>${AV() ? '<a href="#/avatar" data-nav="avatar">Avatar</a>' : ''}${S.seiten.filter(x => x.nav).map(x => `<a href="#/seite/${x.id}" data-nav="seite-${x.id}">${esc(x.nav)}</a>`).join('')}${BUCH() ? '<a href="#/buch" data-nav="buch">Sammelbuch</a>' : ''}<a href="#/daten" data-nav="daten">Einstellungen</a></nav></div></header>
     <div id="pm-banner" class="banner" hidden></div><main id="pm-main"></main>${leisteHtml()}
     <footer class="fuss"><p>${esc(S.cfg.titel)}${S.cfg.kurz ? ' · ' + esc(S.cfg.kurz) : ''} · App ${esc(S.cfg.appVersion || '–')} · Kern ${KERN_VERSION}</p>${S.seiten.some(x => x.fuss) ? `<p>${S.seiten.filter(x => x.fuss).map(x => `<a href="#/seite/${x.id}">${esc(x.fuss)}</a>`).join(' · ')}</p>` : ''}</footer>
-    <div id="figur"><div class="bubble" role="status" aria-live="polite"></div><div class="avatar" title="Kaimy">${avatar('idle')}</div></div><div id="modal" hidden></div>`);
+    <div id="figur"><div class="bubble" role="status" aria-live="polite"></div><div class="avatar" title="Figur">${avatar('idle')}</div></div><div id="modal" hidden></div>`);
   figurSchalten(); menueSchalten();
   qs('#figur .avatar').onclick = () => { const b = qs('#figur .bubble'); if (b.classList.contains('zeigen')) b.classList.remove('zeigen'); else sagZufall('zurueck', 'winkt'); };
   banner();

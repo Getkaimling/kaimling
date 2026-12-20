@@ -262,7 +262,7 @@
     obj[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
     const kids = [];
     seiten.forEach((o, i) => {
-      const fuss = `BT 0.45 0.45 0.5 rg /F1 8 Tf ${zahl(RAND)} 36 Td ${pdfText(ansi('Kaimy-LernApp · privat, freiwillig gezeigt'))} Tj ET `
+      const fuss = `BT 0.45 0.45 0.5 rg /F1 8 Tf ${zahl(RAND)} 36 Td ${pdfText(ansi('kAImling-LernApp · privat, freiwillig gezeigt'))} Tj ET `
         + `BT 0.45 0.45 0.5 rg /F1 8 Tf ${zahl(W - RAND - 60)} 36 Td ${pdfText('Seite ' + (i + 1) + ' von ' + seiten.length)} Tj ET`;
       const inhalt = o.join('\n') + '\n' + fuss;
       const n = 5 + i * 2;
