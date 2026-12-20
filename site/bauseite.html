@@ -1461,6 +1461,30 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     var t = K.slug(R.stunde.thema);
     return { lehrer: 'LehrerApp_' + t + '.html', lern: 'LernApp_' + t + '.html' }[art];
   }
+  // Druck ohne neuen Tab: Ein neues Fenster mit eigenem Druckdialog hielt die Bauseite fest, solange der (oft
+  // unsichtbare) Dialog im anderen Tab offen war. Jetzt druckt ein unsichtbarer Rahmen auf derselben Seite; der Dialog
+  // erscheint direkt hier, „Als PDF speichern“ schlägt den Namen der Datei vor. Geht das nicht, kommt die Druckseite als Datei.
+  var druckRahmen = null;
+  function drucken(html, name) {
+    if (druckRahmen) { druckRahmen.remove(); druckRahmen = null; }
+    var ersatz = function () { herunterladen(name + '.html', html); toast('Öffne die Datei und speichere sie im Druckfenster als PDF.'); };
+    var f = document.createElement('iframe');
+    f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:210mm;height:297mm;border:0';
+    druckRahmen = f;
+    f.onload = function () {
+      var w = f.contentWindow, titel = document.title, fertig = false;
+      var zurueck = function () { if (fertig) return; fertig = true; document.title = titel; };
+      var los = function () {
+        try { document.title = name; w.addEventListener('afterprint', zurueck); w.focus(); w.print(); setTimeout(zurueck, 60000); }
+        catch (e) { zurueck(); ersatz(); }
+      };
+      (w.document.fonts && w.document.fonts.ready ? w.document.fonts.ready : Promise.resolve()).then(function () { setTimeout(los, 300); });
+    };
+    f.srcdoc = html.replace(/<script>window\.addEventListener\('load'[\s\S]*?<\/script>/, '');
+    document.body.appendChild(f);
+    toast('Das Druckfenster öffnet sich. Wähle „Als PDF speichern“.');
+  }
   function mitnehmen(art) {
     if (!R) return;
     if (art === 'lehrer' || art === 'lern') { herunterladen(dateiname(art), bauen(art)); toast('Gespeichert in deinen Downloads.'); }
@@ -1471,10 +1495,8 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
       toast('Gespeichert in deinen Downloads. Öffnet in Word, LibreOffice oder Pages.');
     }
     else {
-      var w = window.open('', '_blank');
       opt.haupt = S.haupt; opt.neben = S.neben; opt.schrift = S.schrift; opt.muster = S.muster; opt.rotstift = S.rotstift !== false; opt.beginn = S.beginn; var html = K.druck(R, S.design, art === 'stunde' ? 'lehrer' : 'schueler', opt);
-      if (w) { w.document.open(); w.document.write(html); w.document.close(); }
-      else { herunterladen((art === 'stunde' ? 'Stundenblatt_' : 'Arbeitsblatt_') + K.slug(R.stunde.thema) + '.html', html); toast('Öffne die Datei und drucke sie als PDF.'); }
+      drucken(html, (art === 'stunde' ? 'Stundenblatt_' : 'Arbeitsblatt_') + K.slug(R.stunde.thema));
     }
     var schluessel = (R.reihe.titel || '') + '|' + R.reihe.aktuelle_zeile + '|' + (R.stunde.thema || '');
     if (!S.gebaut.some(function (g) { return g.s === schluessel; })) S.gebaut.push({ s: schluessel, datum: new Date().toISOString().slice(0, 10) });
