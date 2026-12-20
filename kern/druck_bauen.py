@@ -15,7 +15,7 @@ inhalt.json:
    "seiten": [{"badge": "Karten<br>A–E", "titel": "…", "unter": "Gebrauchshinweis …", "html": "<div class='raster'>…</div>"}]}
 Bausteine für "html": <div class="raster"> (2 Spalten) mit <div class="karte"><span class="k">A</span><h2>…</h2>…</div>,
   <div class="karte voll"> (volle Breite), <table>, <p class="klein">, <div class="loesung"> (nur Lehrkraft).
-Klassen-App: Feld "app": {"url": "https://schule.example/2026-27/hbi1-25-mat/"} setzt auf Seite 1
+Klassen-App: Feld "app": {"url": "https://schule.example/2026-27/11a-mathe/"} setzt auf Seite 1
   oben rechts einen QR-Code „Klassen-App“ (neben ein vorhandenes Badge; zählt nicht als Block). QR aus kern/qr_bauen.py, mit OpenCV geprüft.
 Halbseiten: Unter der Kopfzeile höchstens ZWEI Blöcke je Seite (Block = oberstes Element in "html",
   z. B. eine <div class='karte'> oder ein <div class='raster'>). Bei zwei Blöcken bekommt jeder genau die halbe freie Fläche, bei einem

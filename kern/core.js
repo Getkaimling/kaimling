@@ -396,7 +396,7 @@ function exportDatei() {
 function importText(txt) {
   let d; try { d = JSON.parse(txt); } catch (e) { return 'Die Datei konnte nicht gelesen werden.'; }
   if (!d || typeof d !== 'object' || !d.modules) return 'Das ist keine Fortschrittsdatei.';
-  // importErlaubt (Klassen-App, pwa_bauen.py): weitere App-IDs, deren Stand übernommen werden darf; „tag-hbi1-25-*“ = alle mit diesem Anfang
+  // importErlaubt (Klassen-App, pwa_bauen.py): weitere App-IDs, deren Stand übernommen werden darf; „tag-11a-*“ = alle mit diesem Anfang
   const erlaubt = id => id === S.cfg.app || (S.cfg.importErlaubt || []).some(m => m.slice(-1) === '*' ? id.indexOf(m.slice(0, -1)) === 0 : id === m);
   if (d.app && !erlaubt(d.app)) return `Diese Datei gehört zu einer anderen App („${esc(d.app)}“).`;
   S.st = migriere(zusammenfuehren(S.st, d)); speichern(); return null;
