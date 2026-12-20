@@ -1,0 +1,233 @@
+{
+ "id": "kfz-mechatroniker",
+ "name": "Kraftfahrzeugmechatroniker:in",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3.5,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 25.04.2013",
+ "bildungsplan_nrw": "Lehrplan 2021 (Erlass 10.12.2021)",
+ "fachrichtungen": {
+  "P": "Personenkraftwagentechnik",
+  "N": "Nutzfahrzeugtechnik",
+  "M": "Motorradtechnik",
+  "S": "System- und Hochvolttechnik",
+  "K": "Karosserietechnik"
+ },
+ "faecher": [
+  {
+   "name": "Service",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Reparatur",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Diagnose",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Um- und Nachrüstung",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Fahrzeuge und Systeme nach Vorgaben warten und inspizieren",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Service"
+  },
+  {
+   "nr": "2",
+   "titel": "Einfache Baugruppen und Systeme prüfen, demontieren, austauschen und montieren",
+   "stunden": 100,
+   "jahr": "1",
+   "fach": "Reparatur"
+  },
+  {
+   "nr": "3",
+   "titel": "Funktionsstörungen identifizieren und beseitigen",
+   "stunden": 100,
+   "jahr": "1",
+   "fach": "Diagnose"
+  },
+  {
+   "nr": "4",
+   "titel": "Umrüstarbeiten nach Kundenwünschen durchführen",
+   "stunden": 40,
+   "jahr": "1",
+   "fach": "Um- und Nachrüstung"
+  },
+  {
+   "nr": "5",
+   "titel": "Inspektionen und Zusatzarbeiten durchführen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Service"
+  },
+  {
+   "nr": "6",
+   "titel": "Funktionsstörungen an Bordnetz-, Ladestrom- und Startsystemen diagnostizieren und beheben",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Diagnose"
+  },
+  {
+   "nr": "7",
+   "titel": "Verschleißbehaftete Baugruppen und Systeme instand setzen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Reparatur"
+  },
+  {
+   "nr": "8",
+   "titel": "Mechatronische Systeme des Antriebsmanagements diagnostizieren",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Diagnose"
+  },
+  {
+   "nr": "9",
+   "titel": "Serviceaufgaben an Komfort- und Sicherheitssystemen durchführen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Service"
+  },
+  {
+   "nr": "10",
+   "titel": "Schäden an Fahrwerks- und Bremssystemen instand setzen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Reparatur"
+  },
+  {
+   "nr": "11",
+   "titel": "Vernetzte Antriebs-, Komfort- und Sicherheitssysteme diagnostizieren und instand setzen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Diagnose",
+   "fachrichtung": "P/N/M/S"
+  },
+  {
+   "nr": "12",
+   "titel": "Fahrzeuge für Sicherheitsprüfungen und Abnahmen vorbereiten",
+   "stunden": 40,
+   "jahr": "3",
+   "fach": "Service",
+   "fachrichtung": "P/N/M/S"
+  },
+  {
+   "nr": "13",
+   "titel": "Antriebskomponenten reparieren",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Reparatur",
+   "fachrichtung": "P/N/M"
+  },
+  {
+   "nr": "13S",
+   "titel": "Komponenten an Hybrid- und Elektrofahrzeugen prüfen und instand setzen",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Reparatur",
+   "fachrichtung": "S"
+  },
+  {
+   "nr": "14",
+   "titel": "Systeme und Komponenten aus-, um- und nachrüsten",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Um- und Nachrüstung",
+   "fachrichtung": "P/N/M/S"
+  },
+  {
+   "nr": "11K",
+   "titel": "Fahrzeug- und Karosserieschäden analysieren",
+   "stunden": 40,
+   "jahr": "3",
+   "fach": "Service",
+   "fachrichtung": "K"
+  },
+  {
+   "nr": "12K",
+   "titel": "Beschädigte Fahrzeugkarosserien reparieren",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Reparatur",
+   "fachrichtung": "K"
+  },
+  {
+   "nr": "13K",
+   "titel": "Karosserieoberflächen und Ausstattungsteile bearbeiten",
+   "stunden": 100,
+   "jahr": "4",
+   "fach": "Reparatur",
+   "fachrichtung": "K"
+  },
+  {
+   "nr": "14K",
+   "titel": "Systeme und Komponenten aus-, um- und nachrüsten",
+   "stunden": 40,
+   "jahr": "4",
+   "fach": "Um- und Nachrüstung",
+   "fachrichtung": "K"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "NRW-Lehrplan Kfz-Mechatroniker:in",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/kfz-mechatroniker_lp2021.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Schwerpunkte statt Fachrichtungen; Lernfelder ohne Schwerpunkt gelten für alle."
+ ],
+ "stand": "2026-12-20"
+}

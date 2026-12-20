@@ -1,0 +1,177 @@
+{
+ "id": "konstruktionsmechaniker",
+ "name": "Konstruktionsmechaniker:in",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3.5,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 25.03.2004 i. d. F. vom 23.02.2018",
+ "bildungsplan_nrw": "Bildungsplan 2019",
+ "faecher": [
+  {
+   "name": "Fertigungsprozesse",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Montageprozesse",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Instandhaltungsprozesse",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Fertigen von Bauelementen mit handgeführten Werkzeugen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Fertigungsprozesse"
+  },
+  {
+   "nr": "2",
+   "titel": "Fertigen von Bauelementen mit Maschinen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Fertigungsprozesse"
+  },
+  {
+   "nr": "3",
+   "titel": "Herstellen von einfachen Baugruppen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Montageprozesse"
+  },
+  {
+   "nr": "4",
+   "titel": "Warten technischer Systeme",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Instandhaltungsprozesse"
+  },
+  {
+   "nr": "5",
+   "titel": "Herstellen von Baugruppen aus Blechen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Fertigungsprozesse"
+  },
+  {
+   "nr": "6",
+   "titel": "Montieren und Demontieren von Baugruppen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Montageprozesse"
+  },
+  {
+   "nr": "7",
+   "titel": "Umformen von Profilen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Fertigungsprozesse"
+  },
+  {
+   "nr": "8",
+   "titel": "Herstellen von Baugruppen aus Profilen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Montageprozesse"
+  },
+  {
+   "nr": "9",
+   "titel": "Herstellen von Konstruktionen aus Blechbauteilen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Fertigungsprozesse"
+  },
+  {
+   "nr": "10",
+   "titel": "Herstellen von Konstruktionen aus Profilen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Fertigungsprozesse"
+  },
+  {
+   "nr": "11",
+   "titel": "Montieren und Demontieren von Metallkonstruktionen",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Montageprozesse"
+  },
+  {
+   "nr": "12",
+   "titel": "Instandhalten von Produkten der Konstruktionstechnik",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Instandhaltungsprozesse"
+  },
+  {
+   "nr": "13",
+   "titel": "Herstellen von Produkten der Konstruktionstechnik",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Fertigungsprozesse"
+  },
+  {
+   "nr": "14",
+   "titel": "Ändern und Anpassen von Produkten der Konstruktionstechnik",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Fertigungsprozesse"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "NRW-Bildungsplan Konstruktionsmechaniker:in",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/konstruktionsmechaniker.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf)."
+ ],
+ "stand": "2026-12-20"
+}

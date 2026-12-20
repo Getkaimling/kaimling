@@ -1,0 +1,185 @@
+{
+ "id": "anlagenmechaniker-shk",
+ "name": "Anlagenmechaniker:in für Sanitär-, Heizungs- und Klimatechnik",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3.5,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 29.01.2016 (gilt seit 01.08.2016)",
+ "bildungsplan_nrw": "Bildungsplan 2016",
+ "faecher": [
+  {
+   "name": "Planung und Fertigung von Anlagen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Bearbeitung von Kundenaufträgen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Inbetriebnahme und Instandhaltung",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Bauelemente mit handgeführten Werkzeugen fertigen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Planung und Fertigung von Anlagen"
+  },
+  {
+   "nr": "2",
+   "titel": "Bauelemente mit Maschinen fertigen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Planung und Fertigung von Anlagen"
+  },
+  {
+   "nr": "3",
+   "titel": "Baugruppen herstellen und montieren",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Bearbeitung von Kundenaufträgen"
+  },
+  {
+   "nr": "4",
+   "titel": "Technische Systeme instand halten",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Inbetriebnahme und Instandhaltung"
+  },
+  {
+   "nr": "5",
+   "titel": "Trinkwasseranlagen installieren",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Inbetriebnahme und Instandhaltung"
+  },
+  {
+   "nr": "6",
+   "titel": "Entwässerungsanlagen installieren",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Planung und Fertigung von Anlagen"
+  },
+  {
+   "nr": "7",
+   "titel": "Wärmeverteilanlagen installieren",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Planung und Fertigung von Anlagen"
+  },
+  {
+   "nr": "8",
+   "titel": "Sanitärräume ausstatten",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Bearbeitung von Kundenaufträgen"
+  },
+  {
+   "nr": "9",
+   "titel": "Trinkwassererwärmungsanlagen installieren",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Bearbeitung von Kundenaufträgen"
+  },
+  {
+   "nr": "10",
+   "titel": "Wärmeerzeugungsanlagen für gasförmige Brennstoffe installieren",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Inbetriebnahme und Instandhaltung"
+  },
+  {
+   "nr": "11",
+   "titel": "Wärmeerzeugungsanlagen für flüssige und feste Brennstoffe installieren",
+   "stunden": 40,
+   "jahr": "3",
+   "fach": "Inbetriebnahme und Instandhaltung"
+  },
+  {
+   "nr": "12",
+   "titel": "Ressourcenschonende Wärmeerzeugungsanlagen installieren",
+   "stunden": 40,
+   "jahr": "3",
+   "fach": "Planung und Fertigung von Anlagen"
+  },
+  {
+   "nr": "13",
+   "titel": "Raumlufttechnische Anlagen installieren",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Planung und Fertigung von Anlagen"
+  },
+  {
+   "nr": "14",
+   "titel": "Versorgungstechnische Anlagen einstellen und energetisch optimieren",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Planung und Fertigung von Anlagen"
+  },
+  {
+   "nr": "15",
+   "titel": "Versorgungstechnische Anlagen instand halten",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Inbetriebnahme und Instandhaltung"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "QUA-LiS, Einführung neuer Bildungsplan SHK",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/vortrag_qua-lis_einfhrung_neuer-bildungsplan.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Werte aus Einführungsfolien der QUA-LiS, gegen den geltenden Bildungsplan noch nicht geprüft."
+ ],
+ "stand": "2026-12-20"
+}

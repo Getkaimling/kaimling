@@ -1,0 +1,253 @@
+{
+ "id": "fachinformatiker",
+ "name": "Fachinformatiker:in",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 13.12.2019 (gilt seit 01.08.2020, gemeinsam mit IT-System-Elektroniker:in)",
+ "bildungsplan_nrw": "Bildungsplan 2021 (Heft 4269)",
+ "fachrichtungen": {
+  "a": "Anwendungsentwicklung",
+  "b": "Systemintegration",
+  "c": "Daten- und Prozessanalyse",
+  "d": "Digitale Vernetzung"
+ },
+ "faecher": [
+  {
+   "name": "Gestaltung von IT-Dienstleistungen",
+   "bereich": "berufsbezogen (Bündelungsfach)",
+   "stunden": "240–280"
+  },
+  {
+   "name": "Entwicklung vernetzter Prozesse",
+   "bereich": "berufsbezogen (Bündelungsfach)",
+   "stunden": "280–320"
+  },
+  {
+   "name": "Softwaretechnologie und Datenmanagement",
+   "bereich": "berufsbezogen (Bündelungsfach)",
+   "stunden": "240–280"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Das Unternehmen und die eigene Rolle im Betrieb beschreiben",
+   "stunden": 40,
+   "jahr": "1",
+   "fach": "Gestaltung von IT-Dienstleistungen"
+  },
+  {
+   "nr": "2",
+   "titel": "Arbeitsplätze nach Kundenwunsch ausstatten",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Gestaltung von IT-Dienstleistungen"
+  },
+  {
+   "nr": "3",
+   "titel": "Clients in Netzwerke einbinden",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Entwicklung vernetzter Prozesse"
+  },
+  {
+   "nr": "4",
+   "titel": "Schutzbedarfsanalyse im eigenen Arbeitsbereich durchführen",
+   "stunden": 40,
+   "jahr": "1",
+   "fach": "Softwaretechnologie und Datenmanagement"
+  },
+  {
+   "nr": "5",
+   "titel": "Software zur Verwaltung von Daten anpassen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Softwaretechnologie und Datenmanagement"
+  },
+  {
+   "nr": "6",
+   "titel": "Serviceanfragen bearbeiten",
+   "stunden": 40,
+   "jahr": "2",
+   "fach": "Gestaltung von IT-Dienstleistungen"
+  },
+  {
+   "nr": "7",
+   "titel": "Cyber-physische Systeme ergänzen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Entwicklung vernetzter Prozesse"
+  },
+  {
+   "nr": "8",
+   "titel": "Daten systemübergreifend bereitstellen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Softwaretechnologie und Datenmanagement"
+  },
+  {
+   "nr": "9",
+   "titel": "Netzwerke und Dienste bereitstellen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Entwicklung vernetzter Prozesse"
+  },
+  {
+   "nr": "10a",
+   "titel": "Benutzerschnittstellen gestalten und entwickeln",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Entwicklung vernetzter Prozesse",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "11a",
+   "titel": "Funktionalität in Anwendungen realisieren",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Softwaretechnologie und Datenmanagement",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "12a",
+   "titel": "Kundenspezifische Anwendungsentwicklung durchführen",
+   "stunden": 120,
+   "jahr": "3",
+   "fach": "Gestaltung von IT-Dienstleistungen",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "10b",
+   "titel": "Serverdienste bereitstellen und Administrationsaufgaben automatisieren",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Entwicklung vernetzter Prozesse",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "11b",
+   "titel": "Betrieb und Sicherheit vernetzter Systeme gewährleisten",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Softwaretechnologie und Datenmanagement",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "12b",
+   "titel": "Kundenspezifische Systemintegration durchführen",
+   "stunden": 120,
+   "jahr": "3",
+   "fach": "Gestaltung von IT-Dienstleistungen",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "10c",
+   "titel": "Werkzeuge des maschinellen Lernens einsetzen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Softwaretechnologie und Datenmanagement",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "11c",
+   "titel": "Prozesse analysieren und gestalten",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Entwicklung vernetzter Prozesse",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "12c",
+   "titel": "Kundenspezifische Prozess- und Datenanalyse durchführen",
+   "stunden": 120,
+   "jahr": "3",
+   "fach": "Gestaltung von IT-Dienstleistungen",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "10d",
+   "titel": "Cyber-physische Systeme entwickeln",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Entwicklung vernetzter Prozesse",
+   "fachrichtung": "d"
+  },
+  {
+   "nr": "11d",
+   "titel": "Betrieb und Sicherheit vernetzter Systeme gewährleisten",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Softwaretechnologie und Datenmanagement",
+   "fachrichtung": "d"
+  },
+  {
+   "nr": "12d",
+   "titel": "Kundenspezifisches cyber-physisches System optimieren",
+   "stunden": 120,
+   "jahr": "3",
+   "fach": "Gestaltung von IT-Dienstleistungen",
+   "fachrichtung": "d"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "KMK, Rahmenlehrpläne (Downloadbereich)",
+   "url": "https://www.kmk.org/themen/berufliche-schulen/duale-berufsausbildung/downloadbereich-rahmenlehrplaene.html"
+  },
+  {
+   "titel": "QUA-LiS, Umsetzung RLP in Bildungsplan (2020)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/6_umsetzung_rlp_in_bpl_frau_strate.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Zuordnung Lernfelder zu Bündelungsfächern aus einer QUA-LiS-Folie (Entwurf 2020); gegen den geltenden Bildungsplan noch nicht geprüft.",
+  "Fremdsprachliche Kommunikation 0–40 Std. je Jahr."
+ ],
+ "stand": "2026-12-20"
+}

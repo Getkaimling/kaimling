@@ -1,0 +1,358 @@
+{
+ "id": "it-assistenz-c1",
+ "name": "Staatlich geprüfte:r informationstechnische:r Assistent:in (mit Fachhochschulreife)",
+ "art": "Berufsfachschule (Assistent:innen)",
+ "anlage": "C 1",
+ "land": "NRW",
+ "dauer_jahre": 3,
+ "jahrgaenge": [
+  "11",
+  "12",
+  "13"
+ ],
+ "abschluesse": [
+  "Berufsabschluss nach Landesrecht",
+  "Fachhochschulreife"
+ ],
+ "planart": "Anforderungssituationen (AS), erste Ziffer = Handlungsfeld",
+ "bildungsplan_nrw": "Bildungspläne Fachbereich Informatik, endgültig seit 01.08.2024",
+ "handlungsfelder": {
+  "1": "Unternehmens-/Betriebsmanagement",
+  "2": "Softwareentwicklung",
+  "3": "Entwicklung von Hard- und Software-Systemlösungen",
+  "4": "Realisierung von Hard- und Software-Systemlösungen",
+  "5": "Systembetreuung",
+  "6": "Kundenbetreuung",
+  "7": "Qualitätsmanagement"
+ },
+ "faecher": [
+  {
+   "name": "Software",
+   "bereich": "berufsbezogen (Profilfach)",
+   "stunden": "480–640"
+  },
+  {
+   "name": "Elektrotechnik",
+   "bereich": "berufsbezogen (Profilfach)",
+   "stunden": "440–560"
+  },
+  {
+   "name": "Betriebssysteme/Netzwerke",
+   "bereich": "berufsbezogen (Profilfach)",
+   "stunden": "480–640"
+  },
+  {
+   "name": "Datenbanken",
+   "bereich": "berufsbezogen (Profilfach)",
+   "stunden": "440–560"
+  },
+  {
+   "name": "Weitere Profilfächer (Bildungsgangkonferenz)",
+   "bereich": "berufsbezogen (Profilfach)",
+   "stunden": "240–360"
+  },
+  {
+   "name": "Wirtschaftslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "240"
+  },
+  {
+   "name": "Mathematik",
+   "bereich": "berufsbezogen",
+   "stunden": "240"
+  },
+  {
+   "name": "Englisch",
+   "bereich": "berufsbezogen",
+   "stunden": "240"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "240"
+  },
+  {
+   "name": "Religionslehre / Praktische Philosophie",
+   "bereich": "berufsuebergreifend",
+   "stunden": "240"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "240"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "240"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "240–480"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "2.1",
+   "titel": "Pflichtenheft und Projektplanung",
+   "stunden": "40–60",
+   "jahr": null,
+   "fach": "Software"
+  },
+  {
+   "nr": "2.2",
+   "titel": "Softwareentwurf",
+   "stunden": "130–170",
+   "jahr": null,
+   "fach": "Software"
+  },
+  {
+   "nr": "2.3",
+   "titel": "Implementierung und Test",
+   "stunden": "190–250",
+   "jahr": null,
+   "fach": "Software"
+  },
+  {
+   "nr": "3.1",
+   "titel": "Systementwurf mit anderen Fachabteilungen",
+   "stunden": "20–30",
+   "jahr": null,
+   "fach": "Software"
+  },
+  {
+   "nr": "3.2",
+   "titel": "Projektierung der Realisierung",
+   "stunden": "40–60",
+   "jahr": null,
+   "fach": "Software"
+  },
+  {
+   "nr": "4.1",
+   "titel": "Integration von Komponenten",
+   "stunden": "40–60",
+   "jahr": null,
+   "fach": "Software"
+  },
+  {
+   "nr": "6.1",
+   "titel": "Schulung und Einweisung",
+   "stunden": "20–30",
+   "jahr": null,
+   "fach": "Software"
+  },
+  {
+   "nr": "2.1",
+   "titel": "Datenmodellierung",
+   "stunden": "100–140",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "2.2",
+   "titel": "Modifikation und Normalisierung",
+   "stunden": "45–55",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "2.3",
+   "titel": "Abfragen und Datenbearbeitung (DML)",
+   "stunden": "90–110",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "2.4",
+   "titel": "Prozeduren und Trigger",
+   "stunden": "45–55",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "2.5",
+   "titel": "Transaktionen",
+   "stunden": "20–30",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "3.1",
+   "titel": "Datenbank in einer Anwendung",
+   "stunden": "65–85",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "4.1",
+   "titel": "Implementierung aus einem ER-Modell",
+   "stunden": "45–55",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "5.1",
+   "titel": "Sicherheit und Sicherung",
+   "stunden": "20–30",
+   "jahr": null,
+   "fach": "Datenbanken"
+  },
+  {
+   "nr": "1.1",
+   "titel": "Laborplatz und Sicherheit",
+   "stunden": "20–30",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "3.1",
+   "titel": "Energiekosten",
+   "stunden": "30–40",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "3.2",
+   "titel": "Energieversorgung einer Anlage",
+   "stunden": "50–60",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "3.3",
+   "titel": "Datenlogger",
+   "stunden": "50–60",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "4.1",
+   "titel": "Geräteprüfung nach DIN VDE",
+   "stunden": "40–50",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "4.2",
+   "titel": "Erweiterung um Pegelanpassung",
+   "stunden": "40–50",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "4.3",
+   "titel": "Smart-Home-Mikrocomputersystem",
+   "stunden": "100–130",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "5.1",
+   "titel": "Fehleranalyse im Netzwerk",
+   "stunden": "60–80",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "5.2",
+   "titel": "Spannungsversorgung",
+   "stunden": "50–60",
+   "jahr": null,
+   "fach": "Elektrotechnik"
+  },
+  {
+   "nr": "1.1",
+   "titel": "Abwicklung von Reparaturaufträgen",
+   "stunden": "20–30",
+   "jahr": "11",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "4.1",
+   "titel": "Einzelplatz- und Mobilgeräte",
+   "stunden": "60–80",
+   "jahr": "11",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "4.2",
+   "titel": "Client-Betriebssysteme",
+   "stunden": "60–80",
+   "jahr": "11",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "7.1",
+   "titel": "Dienstgüte",
+   "stunden": "40–50",
+   "jahr": "11",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "3.1",
+   "titel": "Vernetztes System",
+   "stunden": "60–80",
+   "jahr": "12",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "5.1",
+   "titel": "Funknetzwerk",
+   "stunden": "60–80",
+   "jahr": "12",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "5.2",
+   "titel": "Teilnetze und Routing",
+   "stunden": "60–80",
+   "jahr": "12",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "4.3",
+   "titel": "Server-Betriebssysteme",
+   "stunden": "60–80",
+   "jahr": "13",
+   "fach": "Betriebssysteme/Netzwerke"
+  },
+  {
+   "nr": "5.3",
+   "titel": "Datenschutz und Datensicherheit",
+   "stunden": "60–80",
+   "jahr": "13",
+   "fach": "Betriebssysteme/Netzwerke"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Bildungspläne ITA, Fachbereich Informatik (2024)",
+   "url": "https://berufsbildung.nrw.de/bildungsgaenge-und-bildungsplaene/berufsfachschule-anlage-c/berufsfachschule-anlage-c-1/fachbereich-informatik"
+  },
+  {
+   "titel": "Bildungsplan Software (2024)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_ita_software_2024.pdf"
+  },
+  {
+   "titel": "Bildungsplan Datenbanken (2024)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_ita_datenbank_2024.pdf"
+  },
+  {
+   "titel": "Bildungsplan Elektrotechnik (2024)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_ita_elektrotechnik.pdf"
+  },
+  {
+   "titel": "Bildungsplan Betriebssysteme/Netzwerke (2024)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bfsc1_ita_betriebssy-netzwerk_2024_0.pdf"
+  }
+ ],
+ "hinweise": [
+  "Stunden sind Jahresstunden über alle drei Jahre (dreijährige Form).",
+  "Die AS haben im Plan keine Kurztitel; die Titel hier sind eigene Kurzbezeichnungen.",
+  "Jahrgang bei Betriebssysteme/Netzwerke ist ein Vorschlag des Plans, sonst legt die Schule die Verteilung fest.",
+  "Allgemeine Fächer (Mathematik, Englisch, Deutsch, Politik, Sport, Religion, Wirtschaftslehre) haben eigene Pläne von 2024 mit AS; noch nicht erfasst.",
+  "Betriebspraktika in Klasse 12 und 13 zusammen mindestens 8 Wochen."
+ ],
+ "stand": "2026-12-20"
+}

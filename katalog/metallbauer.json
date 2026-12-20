@@ -1,0 +1,262 @@
+{
+ "id": "metallbauer",
+ "name": "Metallbauer:in",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3.5,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 14.05.2002",
+ "bildungsplan_nrw": "Lehrplan zur Erprobung 2003 (altes Format)",
+ "fachrichtungen": {
+  "a": "Konstruktionstechnik",
+  "b": "Metallgestaltung",
+  "c": "Nutzfahrzeugbau/Fahrzeugkonstruktionstechnik"
+ },
+ "faecher": [
+  {
+   "name": "Wirtschaftsprozesse und Betriebsorganisation",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Fertigungselemente und Fertigungstechniken",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Montageeinheiten",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Fertigen von Bauelementen mit handgeführten Werkzeugen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Fertigungselemente und Fertigungstechniken"
+  },
+  {
+   "nr": "2",
+   "titel": "Fertigen von Bauelementen mit Maschinen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Fertigungselemente und Fertigungstechniken"
+  },
+  {
+   "nr": "3",
+   "titel": "Herstellen von einfachen Baugruppen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Montageeinheiten"
+  },
+  {
+   "nr": "4",
+   "titel": "Warten technischer Systeme",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Wirtschaftsprozesse und Betriebsorganisation"
+  },
+  {
+   "nr": "5",
+   "titel": "Herstellen von Blechbauteilen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Fertigungselemente und Fertigungstechniken"
+  },
+  {
+   "nr": "6",
+   "titel": "Herstellen von Konstruktionen aus Profilen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Fertigungselemente und Fertigungstechniken"
+  },
+  {
+   "nr": "7",
+   "titel": "Herstellen von Umformteilen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Fertigungselemente und Fertigungstechniken"
+  },
+  {
+   "nr": "8",
+   "titel": "Demontieren und Montieren von Baugruppen in der Werkstatt",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Montageeinheiten"
+  },
+  {
+   "nr": "9a",
+   "titel": "Herstellen von Stahl- und Metallbaukonstruktionen",
+   "stunden": 100,
+   "jahr": "3/4",
+   "fach": "Fertigungselemente und Fertigungstechniken",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "10a",
+   "titel": "Herstellen von Türen, Toren und Gittern",
+   "stunden": 100,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "11a",
+   "titel": "Herstellen von Fenstern, Fassaden und Glasanbauten",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "12a",
+   "titel": "Herstellen von Treppen und Geländern",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "13a",
+   "titel": "Instandhalten von Systemen des Stahl- und Metallbaus",
+   "stunden": 60,
+   "jahr": "3/4",
+   "fach": "Wirtschaftsprozesse und Betriebsorganisation",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "9b",
+   "titel": "Herstellen von Schmiedeteilen",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Fertigungselemente und Fertigungstechniken",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "10b",
+   "titel": "Herstellen von Gebrauchsgegenständen",
+   "stunden": 100,
+   "jahr": "3/4",
+   "fach": "Fertigungselemente und Fertigungstechniken",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "11b",
+   "titel": "Herstellen von Türen, Toren und Gittern",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "12b",
+   "titel": "Herstellen von Treppen und Geländern",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "13b",
+   "titel": "Dokumentieren und Rekonstruieren denkmalgeschützter Bauteile",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Wirtschaftsprozesse und Betriebsorganisation",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "9c",
+   "titel": "Herstellen und Umbauen von Fahrzeugrahmen",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Fertigungselemente und Fertigungstechniken",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "10c",
+   "titel": "Herstellen und Umbauen von Karosserien und Aufbauten",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Fertigungselemente und Fertigungstechniken",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "11c",
+   "titel": "Instandhalten von Fahrzeugrahmen, Aufbauten und Karosserien",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "12c",
+   "titel": "Einbauen und Instandhalten von Systemen",
+   "stunden": 100,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "13c",
+   "titel": "Einbauen und Instandhalten von Fahrwerken, Brems- und Lenksystemen",
+   "stunden": 80,
+   "jahr": "3/4",
+   "fach": "Montageeinheiten",
+   "fachrichtung": "c"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "NRW-Lehrplan Metallbauer:in",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/metallbau.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Rahmenlehrplan nennt Stunden für 3. und 4. Jahr gemeinsam (Jahr \"3/4\").",
+  "NRW-Plan ist noch nicht ins kompetenzorientierte Format überführt; seine Stundentafel rechnet mit 320/320/320/160."
+ ],
+ "stand": "2026-12-20"
+}

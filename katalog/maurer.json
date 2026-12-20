@@ -1,0 +1,193 @@
+{
+ "id": "maurer",
+ "name": "Maurer:in (mit Hochbaufacharbeiter:in, Schwerpunkt Maurerarbeiten)",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 29.09.2023, Hochbauberufe (gilt ab 01.08.2026)",
+ "bildungsplan_nrw": "Vorläufiger Bildungsplan, Runderlass 26.07.2024, gültig ab 01.08.2026",
+ "faecher": [
+  {
+   "name": "Planung und Vorbereitung von Baumaßnahmen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Herstellung von Stahlbetonkonstruktionen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Herstellung von Mauerwerk",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Baustellen einrichten",
+   "stunden": 20,
+   "jahr": "1",
+   "fach": "Planung und Vorbereitung von Baumaßnahmen"
+  },
+  {
+   "nr": "2",
+   "titel": "Bauwerke erschließen und gründen",
+   "stunden": 60,
+   "jahr": "1",
+   "fach": "Herstellung von Stahlbetonkonstruktionen"
+  },
+  {
+   "nr": "3",
+   "titel": "Einschalige Baukörper mauern",
+   "stunden": 60,
+   "jahr": "1",
+   "fach": "Herstellung von Mauerwerk"
+  },
+  {
+   "nr": "4",
+   "titel": "Stahlbetonbauteile herstellen",
+   "stunden": 60,
+   "jahr": "1",
+   "fach": "Herstellung von Stahlbetonkonstruktionen"
+  },
+  {
+   "nr": "5",
+   "titel": "Holzkonstruktionen herstellen",
+   "stunden": 60,
+   "jahr": "1",
+   "fach": "Planung und Vorbereitung von Baumaßnahmen"
+  },
+  {
+   "nr": "6",
+   "titel": "Bauteile beschichten und bekleiden",
+   "stunden": 60,
+   "jahr": "1",
+   "fach": "Planung und Vorbereitung von Baumaßnahmen"
+  },
+  {
+   "nr": "7",
+   "titel": "Einschalige Wände mauern",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Herstellung von Mauerwerk"
+  },
+  {
+   "nr": "8",
+   "titel": "Zweischalige Wände mauern",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Herstellung von Mauerwerk"
+  },
+  {
+   "nr": "9",
+   "titel": "Kellerwände in Mauerwerk und Stahlbeton herstellen",
+   "stunden": 40,
+   "jahr": "2",
+   "fach": "Planung und Vorbereitung von Baumaßnahmen"
+  },
+  {
+   "nr": "10",
+   "titel": "Stützen und Decken und Fundamente aus Stahlbeton herstellen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Herstellung von Stahlbetonkonstruktionen"
+  },
+  {
+   "nr": "11",
+   "titel": "Wände putzen und Estriche herstellen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Planung und Vorbereitung von Baumaßnahmen"
+  },
+  {
+   "nr": "12",
+   "titel": "Gerade Treppen herstellen",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Herstellung von Stahlbetonkonstruktionen"
+  },
+  {
+   "nr": "13",
+   "titel": "Öffnungen mit Bögen überdecken",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Herstellung von Mauerwerk"
+  },
+  {
+   "nr": "14",
+   "titel": "Mauerwerk aus natürlichen Steinen herstellen",
+   "stunden": 40,
+   "jahr": "3",
+   "fach": "Herstellung von Mauerwerk"
+  },
+  {
+   "nr": "15",
+   "titel": "Besondere Bauteile herstellen",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Herstellung von Mauerwerk"
+  },
+  {
+   "nr": "16",
+   "titel": "Bauteile instand setzen",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Planung und Vorbereitung von Baumaßnahmen"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Vorläufiger NRW-Bildungsplan Maurer:in",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/bau-hoch_maurer_vbp2026.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Lernfelder 1–6 sind in allen Hochbauberufen gleich; Hochbaufacharbeiter:in (2 Jahre) umfasst LF 1–11.",
+  "Klassen, die vor dem 01.08.2026 begonnen haben, lernen noch nach dem Plan von 1999."
+ ],
+ "stand": "2026-12-20"
+}

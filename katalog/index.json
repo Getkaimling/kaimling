@@ -1,0 +1,93 @@
+{
+ "beschreibung": "kAImling-Katalog: Bildungsgänge an Berufskollegs (NRW), nur Struktur. Eine Datei je Bildungsgang.",
+ "bildungsgaenge": [
+  {
+   "id": "anlagenmechaniker-shk",
+   "name": "Anlagenmechaniker:in für Sanitär-, Heizungs- und Klimatechnik",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "anlagenmechaniker-shk.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "elektroniker-egt",
+   "name": "Elektroniker:in, Fachrichtung Energie- und Gebäudetechnik (Handwerk)",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "elektroniker-egt.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "fachinformatiker",
+   "name": "Fachinformatiker:in",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "fachinformatiker.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "konstruktionsmechaniker",
+   "name": "Konstruktionsmechaniker:in",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "konstruktionsmechaniker.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "kfz-mechatroniker",
+   "name": "Kraftfahrzeugmechatroniker:in",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "kfz-mechatroniker.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "land-baumaschinenmechatroniker",
+   "name": "Land- und Baumaschinenmechatroniker:in",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "land-baumaschinenmechatroniker.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "maler-lackierer",
+   "name": "Maler:in und Lackierer:in",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "maler-lackierer.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "maurer",
+   "name": "Maurer:in (mit Hochbaufacharbeiter:in, Schwerpunkt Maurerarbeiten)",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "maurer.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "metallbauer",
+   "name": "Metallbauer:in",
+   "anlage": "A",
+   "art": "Berufsschule (duale Ausbildung)",
+   "datei": "metallbauer.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "it-assistenz-c1",
+   "name": "Staatlich geprüfte:r informationstechnische:r Assistent:in (mit Fachhochschulreife)",
+   "anlage": "C 1",
+   "art": "Berufsfachschule (Assistent:innen)",
+   "datei": "it-assistenz-c1.json",
+   "stand": "2026-12-20"
+  },
+  {
+   "id": "it-assistenz-d3a",
+   "name": "Informationstechnische:r Assistent:in und Allgemeine Hochschulreife (Berufliches Gymnasium)",
+   "anlage": "D 3a",
+   "art": "Berufliches Gymnasium",
+   "datei": "it-assistenz-d3a.json",
+   "stand": "2026-12-20"
+  }
+ ]
+}

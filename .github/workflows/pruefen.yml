@@ -40,3 +40,10 @@ jobs:
           for d in terminal blaupause atelier werkstatt; do
             python3 kern/bauen.py kern kern/beispiel_modules.js "/tmp/probe_$d.html" beispiel-11a 11a "Probe" --derivat "$d"
           done
+
+  katalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Katalog der Bildungsgänge (Format, nur Struktur, Index)
+        run: python3 katalog/pruefen.py

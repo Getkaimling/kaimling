@@ -1,0 +1,156 @@
+{
+ "id": "it-assistenz-d3a",
+ "name": "Informationstechnische:r Assistent:in und Allgemeine Hochschulreife (Berufliches Gymnasium)",
+ "art": "Berufliches Gymnasium",
+ "anlage": "D 3a",
+ "land": "NRW",
+ "dauer_jahre": 3,
+ "jahrgaenge": [
+  "11",
+  "12",
+  "13",
+  "14 (Praktikum)"
+ ],
+ "abschluesse": [
+  "Allgemeine Hochschulreife",
+  "Berufsabschluss nach Landesrecht"
+ ],
+ "planart": "Kursthemen je Halbjahr",
+ "faecher": [
+  {
+   "name": "Mathematik",
+   "bereich": "berufsbezogen (Leistungskurs)",
+   "stunden": "3/3/5/5/5/5 Wochenstunden"
+  },
+  {
+   "name": "Technische Informatik",
+   "bereich": "berufsbezogen (Leistungskurs)",
+   "stunden": "3/3/5/5/5/5 Wochenstunden"
+  },
+  {
+   "name": "Informatik",
+   "bereich": "berufsbezogen",
+   "stunden": "3 Wochenstunden, Stufe 14: 4"
+  },
+  {
+   "name": "Elektrotechnik",
+   "bereich": "berufsbezogen",
+   "stunden": "2 Wochenstunden"
+  },
+  {
+   "name": "Physik",
+   "bereich": "berufsbezogen",
+   "stunden": "2 Wochenstunden"
+  },
+  {
+   "name": "Wirtschaftslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "2 Wochenstunden, Stufe 14: 4"
+  },
+  {
+   "name": "Englisch",
+   "bereich": "berufsbezogen",
+   "stunden": "3 Wochenstunden"
+  },
+  {
+   "name": "Zweite Fremdsprache",
+   "bereich": "berufsbezogen",
+   "stunden": "3 Wochenstunden"
+  },
+  {
+   "name": "Fachpraxis",
+   "bereich": "berufsbezogen",
+   "stunden": "4 Wochenstunden, nur Stufe 11"
+  },
+  {
+   "name": "Deutsch",
+   "bereich": "berufsuebergreifend",
+   "stunden": "3 Wochenstunden"
+  },
+  {
+   "name": "Gesellschaftslehre mit Geschichte",
+   "bereich": "berufsuebergreifend",
+   "stunden": "2 Wochenstunden"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "2 Wochenstunden"
+  },
+  {
+   "name": "Sport",
+   "bereich": "berufsuebergreifend",
+   "stunden": "2 Wochenstunden"
+  },
+  {
+   "name": "Wahlfach",
+   "bereich": "differenzierung",
+   "stunden": "2 Wochenstunden"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "11.1",
+   "titel": "Hardwarestruktur eines Einzelplatzsystems",
+   "stunden": null,
+   "jahr": "11",
+   "fach": "Technische Informatik"
+  },
+  {
+   "nr": "11.2",
+   "titel": "Einzelplatzbetriebssysteme",
+   "stunden": null,
+   "jahr": "11",
+   "fach": "Technische Informatik"
+  },
+  {
+   "nr": "12.1",
+   "titel": "Netzwerktechnik; Datenbanken: Design und Modellierung",
+   "stunden": null,
+   "jahr": "12",
+   "fach": "Technische Informatik"
+  },
+  {
+   "nr": "12.2",
+   "titel": "Serverbetriebssysteme; erweiterte Konzepte des Datenbankdesigns",
+   "stunden": null,
+   "jahr": "12",
+   "fach": "Technische Informatik"
+  },
+  {
+   "nr": "13.1",
+   "titel": "Mikrocontrollertechnik; Datenbanken mit SQL realisieren",
+   "stunden": null,
+   "jahr": "13",
+   "fach": "Technische Informatik"
+  },
+  {
+   "nr": "13.2",
+   "titel": "Mikrocontrollertechnik; Projektmanagement in der Datenbankentwicklung",
+   "stunden": null,
+   "jahr": "13",
+   "fach": "Technische Informatik"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "APO-BK Anlage D, Stundentafel D 3a",
+   "url": "https://recht.nrw.de/system/files/BHA/25762-39963-sgv_223_19990526_2-anlaged.pdf"
+  },
+  {
+   "titel": "Fachbereich Informatik, Anlage D 3a",
+   "url": "https://berufsbildung.nrw.de/bildungsgaenge-und-bildungsplaene/berufliches-gymnasium-anlage-d/berufliches-gymnasium-anlage-d-1-d-13/fachbereich-informatik-anlage-d-3a"
+  },
+  {
+   "titel": "Lehrplan Technische Informatik (Erprobung 2010)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/lp_technische-informatik.pdf"
+  }
+ ],
+ "hinweise": [
+  "Wochenstunden je Halbjahr 11.1 bis 13.2; Abitur am Ende von 13, danach 12 Wochen Betriebspraktikum (Stufe 14) mit zweiter Teilprüfung.",
+  "Abiturfächer: Mathematik (LK), Technische Informatik (LK), Deutsch oder Englisch, Gesellschaftslehre oder Religionslehre.",
+  "Lehrplan Technische Informatik ist ein Erprobungsplan von 2010; die übrigen Fächer haben eigene Kurspläne, noch nicht erfasst.",
+  "Ab 2027/28 wird Anlage D zu Basis-Bildungsgängen zusammengefasst (8. Änderungsverordnung, Entwurf); neue Informatik-Pläne erst ab 2030 angekündigt."
+ ],
+ "stand": "2026-12-20"
+}

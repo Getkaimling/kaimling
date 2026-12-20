@@ -1,0 +1,196 @@
+{
+ "id": "maler-lackierer",
+ "name": "Maler:in und Lackierer:in",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 18.12.2020 (gilt seit 01.08.2021)",
+ "bildungsplan_nrw": "Bildungsplan 2021",
+ "fachrichtungen": {
+  "AO": "Ausbautechnik und Oberflächengestaltung",
+  "BK": "Bauten- und Korrosionsschutz",
+  "EG": "Energieeffizienz- und Gestaltungstechnik",
+  "GI": "Gestaltung und Instandhaltung"
+ },
+ "faecher": [
+  {
+   "name": "Beschichtung",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Montage und Instandsetzung",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Gestaltung",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Oberflächen vorbereiten und beschichten",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Beschichtung"
+  },
+  {
+   "nr": "2",
+   "titel": "Nichtmetallische Untergründe bearbeiten und beschichten",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Beschichtung"
+  },
+  {
+   "nr": "3",
+   "titel": "Metallische Untergründe bearbeiten und beschichten",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Beschichtung"
+  },
+  {
+   "nr": "4",
+   "titel": "Oberflächen gestalten",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Gestaltung"
+  },
+  {
+   "nr": "5",
+   "titel": "Überholungs- und Erneuerungsbeschichtungen ausführen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Beschichtung"
+  },
+  {
+   "nr": "6",
+   "titel": "Trockenbauelemente verarbeiten",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Montage und Instandsetzung"
+  },
+  {
+   "nr": "7",
+   "titel": "Putzoberflächen erstellen und instand setzen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Montage und Instandsetzung"
+  },
+  {
+   "nr": "8",
+   "titel": "Oberflächen bekleiden und gestalten",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Gestaltung"
+  },
+  {
+   "nr": "9",
+   "titel": "Schutz- und Spezialbeschichtungen ausführen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Beschichtung"
+  },
+  {
+   "nr": "10",
+   "titel": "Wärmedämmmaßnahmen ausführen",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Montage und Instandsetzung"
+  },
+  {
+   "nr": "11",
+   "titel": "Fassaden beschichten und gestalten",
+   "stunden": 60,
+   "jahr": "3",
+   "fach": "Gestaltung"
+  },
+  {
+   "nr": "12AO",
+   "titel": "Ausbau- und Montagearbeiten ausführen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Montage und Instandsetzung",
+   "fachrichtung": "AO"
+  },
+  {
+   "nr": "12BK",
+   "titel": "Bauten- und Korrosionsschutzmaßnahmen ausführen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Beschichtung",
+   "fachrichtung": "BK"
+  },
+  {
+   "nr": "12EG",
+   "titel": "Gebäude energetisch instand setzen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Montage und Instandsetzung",
+   "fachrichtung": "EG"
+  },
+  {
+   "nr": "12GI",
+   "titel": "Innenräume gestalten",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Gestaltung",
+   "fachrichtung": "GI"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "QUA-LiS, Der Bildungsplan NRW Maler:in und Lackierer:in",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/06_grundei_der-bildungsplan-nrw.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Fachrichtung Kirchenmalerei und Denkmalpflege (eigene LF 9–12) wird in NRW laut QUA-LiS nicht beschult und fehlt hier.",
+  "Werte aus Einführungsfolien der QUA-LiS, gegen den geltenden Bildungsplan noch nicht geprüft."
+ ],
+ "stand": "2026-12-20"
+}

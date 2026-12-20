@@ -1,0 +1,172 @@
+{
+ "id": "elektroniker-egt",
+ "name": "Elektroniker:in, Fachrichtung Energie- und Gebäudetechnik (Handwerk)",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3.5,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 18.12.2020 (gilt seit 01.08.2021)",
+ "bildungsplan_nrw": "Bildungsplan 2021",
+ "faecher": [
+  {
+   "name": "Installation und Inbetriebnahme elektrotechnischer Anlagen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Planung, Errichtung und Wartung gebäudetechnischer Systeme",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Planung, Errichtung und Wartung energietechnischer Anlagen",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Elektrotechnische Systeme analysieren, Funktionen prüfen und Fehler beheben",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Installation und Inbetriebnahme elektrotechnischer Anlagen"
+  },
+  {
+   "nr": "2",
+   "titel": "Elektrische Systeme planen und installieren",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Installation und Inbetriebnahme elektrotechnischer Anlagen"
+  },
+  {
+   "nr": "3",
+   "titel": "Steuerungen und Regelungen analysieren und realisieren",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Planung, Errichtung und Wartung gebäudetechnischer Systeme"
+  },
+  {
+   "nr": "4",
+   "titel": "Informationstechnische Systeme bereitstellen",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Planung, Errichtung und Wartung energietechnischer Anlagen"
+  },
+  {
+   "nr": "5",
+   "titel": "Elektroenergieversorgung und Sicherheit von Anlagen und Geräten konzipieren",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Installation und Inbetriebnahme elektrotechnischer Anlagen"
+  },
+  {
+   "nr": "6",
+   "titel": "Elektrotechnische Systeme analysieren und prüfen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Planung, Errichtung und Wartung energietechnischer Anlagen"
+  },
+  {
+   "nr": "7",
+   "titel": "Steuerungen und Regelungen für Systeme programmieren und realisieren",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Planung, Errichtung und Wartung gebäudetechnischer Systeme"
+  },
+  {
+   "nr": "8",
+   "titel": "Energiewandlungssysteme auswählen und integrieren",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Planung, Errichtung und Wartung energietechnischer Anlagen"
+  },
+  {
+   "nr": "9",
+   "titel": "Kommunikation von Systemen in Wohn- und Zweckbauten planen und realisieren",
+   "stunden": 100,
+   "jahr": "3",
+   "fach": "Installation und Inbetriebnahme elektrotechnischer Anlagen"
+  },
+  {
+   "nr": "10",
+   "titel": "Elektrische Geräte und Anlagen der Haustechnik planen, in Betrieb nehmen und übergeben",
+   "stunden": 100,
+   "jahr": "3",
+   "fach": "Planung, Errichtung und Wartung gebäudetechnischer Systeme"
+  },
+  {
+   "nr": "11",
+   "titel": "Energietechnische Systeme errichten, in Betrieb nehmen und instand halten",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Planung, Errichtung und Wartung energietechnischer Anlagen"
+  },
+  {
+   "nr": "12",
+   "titel": "Energie- und gebäudetechnische Anlagen planen und realisieren",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Planung, Errichtung und Wartung energietechnischer Anlagen"
+  },
+  {
+   "nr": "13",
+   "titel": "Energie- und gebäudetechnische Systeme anpassen und dokumentieren",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Planung, Errichtung und Wartung gebäudetechnischer Systeme"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "QUA-LiS, Implementation Elektroniker:in (2021)",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/04_fingerhut_implementation.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf).",
+  "Werte aus Implementationsfolien der QUA-LiS, gegen den geltenden Bildungsplan noch nicht geprüft.",
+  "Elektroniker:in für Betriebstechnik (Industrie) ist ein eigener Beruf mit anderen Lernfeldern; noch nicht im Katalog."
+ ],
+ "stand": "2026-12-20"
+}

@@ -1,0 +1,209 @@
+{
+ "id": "land-baumaschinenmechatroniker",
+ "name": "Land- und Baumaschinenmechatroniker:in",
+ "art": "Berufsschule (duale Ausbildung)",
+ "anlage": "A",
+ "land": "NRW",
+ "dauer_jahre": 3.5,
+ "abschluesse": [
+  "Berufsschulabschluss",
+  "Kammerprüfung im Betrieb (nicht schulisch)"
+ ],
+ "planart": "Lernfelder",
+ "rahmenlehrplan": "KMK 16.05.2003 i. d. F. vom 27.06.2014",
+ "bildungsplan_nrw": "Bildungsplan (Erlass 16.11.2020)",
+ "fachrichtungen": {
+  "a": "Landmaschinentechnik",
+  "b": "Baumaschinentechnik",
+  "c": "Forst-, Garten- und Kommunaltechnik"
+ },
+ "faecher": [
+  {
+   "name": "Service und Fertigung",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Demontage, Instandsetzung und Montage",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Prüf- und Installationstechnik",
+   "bereich": "berufsbezogen (Bündelungsfach)"
+  },
+  {
+   "name": "Wirtschafts- und Betriebslehre",
+   "bereich": "berufsbezogen",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Fremdsprachliche Kommunikation (Englisch)",
+   "bereich": "berufsbezogen"
+  },
+  {
+   "name": "Deutsch/Kommunikation",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Religionslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Sport/Gesundheitsförderung",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Politik/Gesellschaftslehre",
+   "bereich": "berufsuebergreifend",
+   "stunden": "40 je Jahr"
+  },
+  {
+   "name": "Differenzierungsbereich",
+   "bereich": "differenzierung",
+   "stunden": "0–40 je Jahr"
+  }
+ ],
+ "einheiten": [
+  {
+   "nr": "1",
+   "titel": "Fahrzeuge und Systeme nach Vorgaben warten und inspizieren",
+   "stunden": 80,
+   "jahr": "1",
+   "fach": "Service und Fertigung"
+  },
+  {
+   "nr": "2",
+   "titel": "Einfache Baugruppen und Systeme prüfen, demontieren, austauschen und montieren",
+   "stunden": 100,
+   "jahr": "1",
+   "fach": "Demontage, Instandsetzung und Montage"
+  },
+  {
+   "nr": "3",
+   "titel": "Funktionsstörungen identifizieren und beseitigen",
+   "stunden": 100,
+   "jahr": "1",
+   "fach": "Prüf- und Installationstechnik"
+  },
+  {
+   "nr": "4",
+   "titel": "Umrüstarbeiten nach Kundenwünschen durchführen",
+   "stunden": 40,
+   "jahr": "1",
+   "fach": "Service und Fertigung"
+  },
+  {
+   "nr": "5",
+   "titel": "Herstellen von Bauteilen für Maschinen, Geräte und Anlagen",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Service und Fertigung"
+  },
+  {
+   "nr": "6",
+   "titel": "Instandhalten von Verbrennungsmotoren",
+   "stunden": 80,
+   "jahr": "2",
+   "fach": "Demontage, Instandsetzung und Montage"
+  },
+  {
+   "nr": "7",
+   "titel": "Prüfen und Instandsetzen von fahrzeugelektrischen Systemen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Prüf- und Installationstechnik"
+  },
+  {
+   "nr": "8",
+   "titel": "Prüfen und Instandsetzen von hydraulischen Steuerungs- und Regelungssystemen",
+   "stunden": 60,
+   "jahr": "2",
+   "fach": "Prüf- und Installationstechnik"
+  },
+  {
+   "nr": "9",
+   "titel": "Prüfen und Instandsetzen von Kraftübertragungssystemen an Maschinen und Geräten",
+   "stunden": 100,
+   "jahr": "3",
+   "fach": "Demontage, Instandsetzung und Montage"
+  },
+  {
+   "nr": "10",
+   "titel": "Instandhalten von Fahrwerken an Maschinen und Geräten",
+   "stunden": 100,
+   "jahr": "3",
+   "fach": "Service und Fertigung"
+  },
+  {
+   "nr": "11",
+   "titel": "Prüfen und Instandsetzen von komplexen Steuerungs- und Regelungssystemen",
+   "stunden": 80,
+   "jahr": "3",
+   "fach": "Prüf- und Installationstechnik"
+  },
+  {
+   "nr": "12a",
+   "titel": "Instandsetzen von Maschinen, Geräten und Anlagen der Landmaschinentechnik",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Demontage, Instandsetzung und Montage",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "13a",
+   "titel": "In- und Außerbetriebnehmen und Übergeben von Maschinen, Geräten und Anlagen",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Service und Fertigung",
+   "fachrichtung": "a"
+  },
+  {
+   "nr": "12b",
+   "titel": "Instandsetzen von Maschinen, Geräten und Anlagen der Baumaschinentechnik",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Demontage, Instandsetzung und Montage",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "13b",
+   "titel": "In- und Außerbetriebnehmen und Übergeben von Maschinen, Geräten und Anlagen",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Service und Fertigung",
+   "fachrichtung": "b"
+  },
+  {
+   "nr": "12c",
+   "titel": "Instandsetzen von Maschinen, Geräten und Anlagen der Forst-, Garten- und Kommunaltechnik",
+   "stunden": 80,
+   "jahr": "4",
+   "fach": "Demontage, Instandsetzung und Montage",
+   "fachrichtung": "c"
+  },
+  {
+   "nr": "13c",
+   "titel": "In- und Außerbetriebnehmen und Übergeben von Maschinen, Geräten und Anlagen",
+   "stunden": 60,
+   "jahr": "4",
+   "fach": "Service und Fertigung",
+   "fachrichtung": "c"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "NRW-Bildungsplan Land- und Baumaschinenmechatroniker:in",
+   "url": "https://berufsbildung.nrw.de/system/files/media/document/file/land-baumaschinenmechatroniker.pdf"
+  },
+  {
+   "titel": "APO-BK Anlage A, Stundentafel A 1.1",
+   "url": "https://bass.schule.nrw/3129.htm"
+  }
+ ],
+ "hinweise": [
+  "Berufsübergreifende Fächer nach APO-BK A 1.1 (gültig bis 2026/27); ab 2027/28 sind neue Stundentafeln mit Bandbreiten geplant (8. Änderungsverordnung, Entwurf)."
+ ],
+ "stand": "2026-12-20"
+}
