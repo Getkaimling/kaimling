@@ -10,6 +10,7 @@ kaimling:
 leitlinien: AGENTS.md         # wo deine Regeln für die KI stehen
 design: terminal              # terminal | blaupause | atelier | werkstatt
 farbe: ""                     # leer oder gruen, petrol, blau, violett, beere, rot, senf, schiefer oder #rrggbb
+muster: lowpoly               # lowpoly | wellen | quadrate | waben | punkte | ringe (Hintergrund der Apps, Streifen auf dem Blatt)
 module:                       # kaimling = von kAImling verwaltet · eigen = deine Lösung, bei Updates nicht anfassen · aus · spaeter
   lehrerapp: kaimling
   lernapp: kaimling

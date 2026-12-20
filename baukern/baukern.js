@@ -220,7 +220,7 @@
   // ---------- LernApp (lernapp_html aus kern/bauen.py) ----------
   function lernApp(r, designId, opt) {
     opt = opt || {};
-    const P = paket(); const d = design(designId, opt.farbe); const th = d.thema;
+    const P = paket(); const d = design(designId, opt.farbe); const th = d.thema; const mu = musterId(opt.muster);
     const id = modulId(r);
     const k = karten(r, !!opt.loesungen).map((c) => { delete c._nr; if (!c.pruefbar) delete c.pruefbar; return c; });
     const kopf = [r.stunde.lernziel ? '<b>Heute:</b> ' + inline(r.stunde.lernziel) : '', r.stunde.vorwissen ? '<span class="small">Das brauchst du: ' + inline(r.stunde.vorwissen) + '</span>' : '']
@@ -248,7 +248,7 @@
 ${P.noscript}
 <script>${imSkript(P.assetsJs)}</script>
 <script>${direkt}</script>
-<script>${imSkript(flicken(P.coreJs, FLICKEN_CORE, 'core.js'))}</script>
+${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '</script>\n'}<script>${imSkript(lernMuster(flicken(P.coreJs, FLICKEN_CORE, 'core.js'), mu))}</script>
 <script>PM.registerModule(${json(modul)});</script>
 <script>PM.start(${json(cfg)});</script>
 </body>
@@ -296,6 +296,158 @@ ${P.noscript}
     if (!re.test(m[1])) throw new Error('Kern geruest.html: Farben des Low-Poly-Hintergrunds nicht gefunden');
     return 'function lowpoly(TH){\n' + m[1].replace(re, 'var STOPS=TH.hg,AKZ=TH.akz,FUNK=TH.funk;') + '\n}';
   }
+  // ---------- Hintergrundmuster (eine Quelle für LernApp, LehrerApp, Beamer, Druck und Word) ----------
+  // musterFormen() rechnet nur Formen (Polygone mit Farbe); gemalt wird auf Canvas (Apps), als SVG (Druck) oder als
+  // PNG (Word-Kopfzeile). Beide Funktionen sind in sich geschlossen, weil sie per toString() in die Apps wandern.
+  // Low-Poly malen LernApp und LehrerApp mit dem Kern selbst; die übrigen Muster ersetzen dort nur die Dreiecke.
+  const MUSTER = [
+    { id: 'lowpoly', name: 'Low-Poly' }, { id: 'wellen', name: 'Wellen' }, { id: 'quadrate', name: 'Quadrate' },
+    { id: 'waben', name: 'Waben' }, { id: 'punkte', name: 'Punkte' }, { id: 'ringe', name: 'Ringe' },
+  ];
+  const MUSTER_STANDARD = 'lowpoly';
+  function musterId(m) { return MUSTER.some((x) => x.id === m) ? m : MUSTER_STANDARD; }
+  // -> [{g: [Farbstopps]} (Grundverlauf), {d: [[[x,y],…],…], f: '#rrggbb', a: Deckkraft}, …]; Verlauf immer diagonal (0,0)→(w,h)
+  function musterFormen(id, w, h, stops, akz, funk, z, seed, funken) {
+    let s = seed | 0;
+    const R = function () { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+    const hex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+    const mische = (a, b, t) => { const x = rgb(a), y = rgb(b); return hex(x.map((v, i) => v + (y[i] - v) * t)); };
+    const verlauf = (st, t) => { t = Math.max(0, Math.min(1, t)); const n = st.length - 1, i = Math.min(Math.floor(t * n), n - 1); return mische(st[i], st[i + 1], t * n - i); };
+    const pos = (x, y) => (x * w + y * h) / (w * w + h * h);
+    const wahl = (l) => l[Math.floor(R() * l.length)];
+    const akzL = akz && akz.length ? akz : [stops[stops.length - 1]], funkL = funk && funk.length ? funk : akzL;
+    const kreis = (x, y, r, n) => { const p = []; for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI; p.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } return p; };
+    const out = [];
+    if (id === 'lowpoly') { // nur Druck und Word; gleiche Rechnung wie der Kern
+      const streifen = h < 3 * z, nx = Math.floor(w / z) + 3, ny = streifen ? 4 : Math.ceil(h / z) + 2, dy = streifen ? h / (ny - 1) : z, pt = [];
+      for (let j = 0; j < ny; j++) { const reihe = []; for (let i = 0; i < nx; i++) {
+        const x = (i - 1 + (R() - .5) * .8) * z, y = streifen ? (j === 0 ? 0 : j === ny - 1 ? h : (j + (R() - .5) * .7) * dy) : (j - .5 + (R() - .5) * .8) * z;
+        reihe.push([+x.toFixed(2), +y.toFixed(2)]); } pt.push(reihe); }
+      const dreieck = (a, b, d) => { const cx = (a[0] + b[0] + d[0]) / 3, cy = (a[1] + b[1] + d[1]) / 3;
+        let c = verlauf(stops, streifen ? cx / w * .85 + cy / h * .15 + (R() - .5) * .16 : pos(cx, cy) + (R() - .5) * .12);
+        if (akzL.length && R() < (streifen ? .06 : .03)) c = wahl(akzL); out.push({ d: [[a, b, d]], f: c }); };
+      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+        const a = pt[j][i], b = pt[j][i + 1], d = pt[j + 1][i], e = pt[j + 1][i + 1];
+        if ((i + j) % 2) { dreieck(a, b, e); dreieck(a, e, d); } else { dreieck(a, b, d); dreieck(b, e, d); } }
+    } else if (id === 'wellen') { // geschwungene Bänder, von oben nach unten durch den Verlauf
+      out.push({ g: stops });
+      const n = Math.max(4, Math.round(h / (z * .8))), A = Math.min(z * .35, h / n * .5), L = z * 4.2, schritt = Math.max(w / 160, z / 8);
+      for (let k = 0; k <= n; k++) {
+        const y0 = k === 0 ? -2 * A : h * k / n - A * .5, ph = k * 1.7 + R() * 2, p = [];
+        for (let x = -schritt; x <= w + schritt; x += schritt) p.push([x, y0 + A * Math.sin(2 * Math.PI * x / L + ph) + A * .45 * Math.sin(2 * Math.PI * x / (L * .53) + 2 * ph)]);
+        p.push([w + schritt, h + 1], [-schritt, h + 1]);
+        let c = verlauf(stops, (k + .5) / (n + 1) + (R() - .5) * .06); if (R() < .1) c = mische(c, wahl(akzL), .35);
+        out.push({ d: [p], f: c });
+      }
+    } else if (id === 'quadrate' || id === 'waben') { // Kacheln im Verlauf, dazwischen dunklere Fugen
+      out.push({ g: stops.map((x) => mische(x, '#000000', .3)) });
+      const kachel = (p, cx, cy) => { let c = verlauf(stops, pos(cx, cy) + (R() - .5) * .12); if (R() < .025) c = wahl(akzL); out.push({ d: [p], f: c }); };
+      if (id === 'quadrate') {
+        const c = z * .62, nx = Math.ceil(w / c) + 1, ny = Math.ceil(h / c) + 1;
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+          const cx = (i + .5) * c, cy = (j + .5) * c, r = c * (.38 + R() * .06), a = (R() - .5) * .22, p = [];
+          for (let k = 0; k < 4; k++) { const b = a + Math.PI / 4 + k * Math.PI / 2; p.push([cx + r * Math.SQRT2 * Math.cos(b), cy + r * Math.SQRT2 * Math.sin(b)]); }
+          kachel(p, cx, cy);
+        }
+      } else {
+        const r = z * .4, dx = r * 1.5, dyw = r * Math.sqrt(3), nx = Math.ceil(w / dx) + 2, ny = Math.ceil(h / dyw) + 2;
+        for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+          const cx = i * dx, cy = j * dyw + (i % 2 ? dyw / 2 : 0); kachel(kreis(cx, cy, r * .9, 6), cx, cy); }
+      }
+    } else if (id === 'punkte') { // Rasterpunkte, zur hellen Ecke hin größer
+      out.push({ g: stops });
+      const c = z * .32, nx = Math.ceil(w / c) + 1, ny = Math.ceil(h / c) + 1;
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        const cx = (i + (j % 2 ? .5 : 0)) * c, cy = j * c, t = pos(cx, cy), r = c * .44 * (.2 + .8 * (1 - Math.max(0, Math.min(1, t))));
+        if (r > c * .05) out.push({ d: [kreis(cx, cy, r, 12)], f: mische(verlauf(stops, t), wahl(funkL), .3) });
+      }
+    } else if (id === 'ringe') { // Kreisringe aus zwei Ecken
+      out.push({ g: stops });
+      const maxR = Math.hypot(w, h), st = z * .45;
+      [[w, h], [0, 0]].forEach(([mx, my], e) => {
+        for (let k = 1; k * st < maxR * (e ? .55 : 1); k++) {
+          const r = k * st, b = st * (k % 3 ? .14 : .32), n = Math.max(24, Math.min(160, Math.round(r / 3)));
+          const t = e ? r / maxR * .8 : 1 - r / maxR;
+          out.push({ d: [kreis(mx, my, r + b / 2, n), kreis(mx, my, r - b / 2, n).reverse()], f: mische(verlauf(stops, t), akzL[k % akzL.length], .35), a: .85 });
+        }
+      });
+    }
+    if (funken) for (let k = 0; k < 40; k++) { const x = Math.round(R() * w), y = Math.round(R() * h), g = R() < .2 ? 4 : 2;
+      out.push({ d: [[[x, y], [x + g, y], [x + g, y + g], [x, y + g]]], f: wahl(funkL), a: .55 }); }
+    return out;
+  }
+  // Canvas (LernApp, LehrerApp, Beamer)
+  function musterMalen(g, formen, w, h) {
+    formen.forEach((F) => {
+      if (F.g) { const v = g.createLinearGradient(0, 0, w, h); F.g.forEach((c, i) => v.addColorStop(i / (F.g.length - 1), c)); g.fillStyle = v; g.fillRect(0, 0, w, h); return; }
+      g.beginPath(); F.d.forEach((p) => { p.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); });
+      g.globalAlpha = F.a == null ? 1 : F.a; g.fillStyle = F.f; g.fill('evenodd');
+      if (F.a == null) { g.strokeStyle = F.f; g.lineWidth = 1; g.stroke(); } // Nähte zwischen Flächen schließen
+      g.globalAlpha = 1;
+    });
+  }
+  // SVG (Druckstreifen, Vorschau auf der Bauseite)
+  function musterSvg(formen, w, h, cls, gid) {
+    gid = gid || 'mg';
+    const n = (v) => +v.toFixed(2);
+    let defs = '', k = '';
+    formen.forEach((F) => {
+      if (F.g) { defs = '<defs><linearGradient id="' + gid + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="' + w + '" y2="' + h + '">' +
+        F.g.map((c, i) => '<stop offset="' + n(i / (F.g.length - 1)) + '" stop-color="' + c + '"/>').join('') + '</linearGradient></defs>';
+        k += '<rect width="' + w + '" height="' + h + '" fill="url(#' + gid + ')"/>'; return; }
+      const d = F.d.map((p) => 'M' + p.map((q) => n(q[0]) + ',' + n(q[1])).join('L') + 'Z').join('');
+      k += '<path d="' + d + '" fill="' + F.f + '"' + (F.a == null ? ' stroke="' + F.f + '" stroke-width="' + n(Math.max(w, h) / 350) + '"' : ' fill-opacity="' + F.a + '" fill-rule="evenodd"') + '/>';
+    });
+    return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' + defs + k + '</svg>';
+  }
+  // PNG ohne Bibliothek (Word-Kopfzeile): Formen zeilenweise füllen (gerade-ungerade), unkomprimiert speichern
+  function musterPng(formen, w, h, pw, ph) {
+    const px = new Uint8Array(pw * ph * 3), sx = pw / w, sy = ph / h;
+    const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16));
+    formen.forEach((F) => {
+      if (F.g) { const st = F.g.map(rgb), n = st.length - 1;
+        for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+          const t = Math.max(0, Math.min(1, ((x + .5) / sx * w + (y + .5) / sy * h) / (w * w + h * h))), i = Math.min(Math.floor(t * n), n - 1), u = t * n - i, o = (y * pw + x) * 3;
+          for (let c = 0; c < 3; c++) px[o + c] = Math.round(st[i][c] + (st[i + 1][c] - st[i][c]) * u); }
+        return; }
+      const col = rgb(F.f), a = F.a == null ? 1 : F.a, kanten = [];
+      let y0 = ph, y1 = 0;
+      F.d.forEach((p) => p.forEach((q, i) => { const r = p[(i + 1) % p.length], A = [q[0] * sx, q[1] * sy], B = [r[0] * sx, r[1] * sy];
+        if (A[1] !== B[1]) kanten.push(A[1] < B[1] ? [A, B] : [B, A]); y0 = Math.min(y0, A[1]); y1 = Math.max(y1, A[1]); }));
+      const grow = a === 1 ? .5 : 0; // volle Flächen um einen halben Pixel weiten: keine hellen Nähte
+      for (let y = Math.max(0, Math.floor(y0)); y < Math.min(ph, Math.ceil(y1)); y++) {
+        const yy = y + .5, xs = [];
+        kanten.forEach(([A, B]) => { if (yy >= A[1] && yy < B[1]) xs.push(A[0] + (yy - A[1]) * (B[0] - A[0]) / (B[1] - A[1])); });
+        xs.sort((m, n) => m - n);
+        for (let i = 0; i + 1 < xs.length; i += 2) for (let x = Math.max(0, Math.round(xs[i] - grow)); x < Math.min(pw, Math.round(xs[i + 1] + grow)); x++) {
+          const o = (y * pw + x) * 3; for (let c = 0; c < 3; c++) px[o + c] = Math.round(px[o + c] + (col[c] - px[o + c]) * a); }
+      }
+    });
+    const zeilen = new Uint8Array((pw * 3 + 1) * ph); for (let y = 0; y < ph; y++) zeilen.set(px.subarray(y * pw * 3, (y + 1) * pw * 3), y * (pw * 3 + 1) + 1);
+    const z = [0x78, 0x01]; let a1 = 1, a2 = 0;
+    for (let i = 0; i < zeilen.length; i += 65535) { const n = Math.min(65535, zeilen.length - i);
+      z.push(i + n >= zeilen.length ? 1 : 0, n & 255, n >> 8, ~n & 255, ~n >> 8 & 255); for (let k = 0; k < n; k++) { const b = zeilen[i + k]; z.push(b); a1 = (a1 + b) % 65521; a2 = (a2 + a1) % 65521; } }
+    z.push(a2 >> 8, a2 & 255, a1 >> 8, a1 & 255);
+    const u32 = (v) => [v >>> 24 & 255, v >>> 16 & 255, v >>> 8 & 255, v & 255];
+    const block = (typ, daten) => { const t = [...typ].map((c) => c.charCodeAt(0)), b = Uint8Array.from(t.concat(daten)); return [...u32(daten.length), ...b, ...u32(crc32(b))]; };
+    return Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10, ...block('IHDR', [...u32(pw), ...u32(ph), 8, 2, 0, 0, 0]), ...block('IDAT', z), ...block('IEND', [])]);
+  }
+  // In die Apps: Kern malt Low-Poly selbst; für jedes andere Muster wird nur die Malstelle umgelenkt.
+  function musterJs() { return 'var musterFormen=' + musterFormen.toString() + ';\nvar musterMalen=' + musterMalen.toString() + ';\n'; }
+  function lernMuster(core, m) {
+    if (m === 'lowpoly') return core;
+    return flicken(core, [["  const zelle = Math.max(70, Math.min(w, h) / 7), nx = Math.ceil(w / zelle) + 2",
+      "  if (true) { musterMalen(g, musterFormen(" + JSON.stringify(m) + ", w, h, stops, akz, funk, Math.max(70, Math.min(w, h) / 7), 20261118, true), w, h); return; }\n" +
+      "  const zelle = Math.max(70, Math.min(w, h) / 7), nx = Math.ceil(w / zelle) + 2", 'Hintergrundmuster LernApp']], 'core.js');
+  }
+  function geruestMuster(g, m) {
+    if (m === 'lowpoly') return g;
+    const kommentar = '/* Low-Poly-Hintergrund: gleiches Verfahren wie hintergrund() im kAImling-Kern (core.js), Farben „Rotstift“ */\n(function(){\n';
+    return flicken(g, [[kommentar, kommentar + musterJs(), 'Hilfsfunktionen Hintergrundmuster LehrerApp'],
+      ["var g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);", "var g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);musterMalen(g,musterFormen(" +
+        JSON.stringify(m) + ",w,h,STOPS,AKZ,FUNK,Math.max(70,Math.min(w,h)/7),20261118,true),w,h);return;", 'Hintergrundmuster LehrerApp']], 'geruest.html');
+  }
   function uhrPlus(hhmm, min) {
     const [h, m] = String(hhmm || '08:00').split(':').map(Number); const t = (h * 60 + (m || 0) + min) % 1440;
     return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
@@ -337,11 +489,12 @@ ${P.noscript}
   function lehrerApp(r, designId, opt) {
     opt = opt || {};
     const P = paket(); const d = design(designId, opt.farbe);
+    const geruest = geruestMuster(P.geruest, musterId(opt.muster));
     const tag = tagAusBlock(r, designId, opt);
     const th = d.thema;
     const core = P.coreCss;
     const themen = {}; themen[d.id] = { css: /:root\{[\s\S]*?\}/.exec(core)[0] + '\n' + th.css, hg: th.hg, akz: th.akz, funk: th.funk };
-    const pixel = { figur: {}, pult: '', sitzt: '', laeuft: '', themen, lowpoly: lowpolyJs(P.geruest) };
+    const pixel = { figur: {}, pult: '', sitzt: '', laeuft: '', themen, lowpoly: lowpolyJs(geruest) };
     // Datum: Die Stunde liegt heute zur gewählten Uhrzeit, solange sie noch nicht vorbei ist (dann zählt die LehrerApp
     // herunter und läuft zur Stunde von selbst). Ist sie heute schon vorbei, liegt sie morgen: Die LehrerApp zeigt dann
     // die Übersicht. ▶ Start beginnt jederzeit einen Testlauf mit voller Länge.
@@ -354,7 +507,7 @@ ${P.noscript}
       imSkript(flicken(P.lehrerappJs, FLICKEN_LEHRER, 'lehrerapp.js')) + '\n</script>';
     const knoepfe = '<button id="b_beamer" type="button" title="Zweites Fenster für den Beamer: Timer, Phase, Auftrag – Lösungen nur, wenn du sie aufdeckst">' +
       '<span class="bb-sym" aria-hidden="true">▣</span><span class="bb-txt">Beamer-Fenster</span></button>' + MENUE_HTML;
-    let g = P.geruest.replace('<span class="plakette">LEHRKRAFT</span>', '');
+    let g = geruest.replace('<span class="plakette">LEHRKRAFT</span>', '');
     const titel = 'LehrerApp – ' + (r.stunde.thema || 'Stunde');
     g = g.split('{{TITEL}}').join(esc(titel)).split('{{KOPF}}').join('LehrerApp')
       .replace('<!--{{KOPFKNOEPFE}}-->', () => knoepfe).replace('<!--{{INHALT}}-->', '').replace('/*{{EXTRA_CSS}}*/', '').replace('<!--{{SKRIPT}}-->', () => skript);
@@ -377,23 +530,8 @@ ${P.noscript}
     blaupause: [['#0f2738', '#0d2f6d', '#0f4da3', '#0e82ce', '#13b2f2'], ['#41f3fc', '#ffffff']],
     lehrkraft: [['#781f2c', '#c42c36', '#ed5259', '#fe979b', '#e5ae78', '#f0d2af'], ['#f0d2af', '#781f2c']],
   };
-  function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function mische(a, b, t) { const x = hexRgb(a), y = hexRgb(b); return rgbHex(x.map((v, i) => v + (y[i] - v) * t)); }
-  function verlauf(st, t) { t = Math.max(0, Math.min(1, t)); const n = st.length - 1, i = Math.min(Math.floor(t * n), n - 1); return mische(st[i], st[i + 1], t * n - i); }
-  function lowPolyStreifen(stops, akz, seed) {
-    const R = rng(seed || 20261126), w = 210, h = 13, zelle = 7.5, nx = Math.floor(w / zelle) + 3, ny = 4, dy = h / (ny - 1), pt = [];
-    for (let j = 0; j < ny; j++) { const reihe = []; for (let i = 0; i < nx; i++) {
-      const x = (i - 1 + (R() - .5) * .8) * zelle, y = j === 0 ? 0 : j === ny - 1 ? h : (j + (R() - .5) * .7) * dy;
-      reihe.push([+x.toFixed(2), +y.toFixed(2)]); } pt.push(reihe); }
-    const out = [];
-    const dreieck = (a, b, d) => { const cx = (a[0] + b[0] + d[0]) / 3, cy = (a[1] + b[1] + d[1]) / 3;
-      let col = verlauf(stops, cx / w * .85 + cy / h * .15 + (R() - .5) * .16); if (akz.length && R() < .06) col = akz[Math.floor(R() * akz.length)];
-      out.push(`<polygon points="${a[0]},${a[1]} ${b[0]},${b[1]} ${d[0]},${d[1]}" fill="${col}" stroke="${col}" stroke-width=".15"/>`); };
-    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-      const a = pt[j][i], b = pt[j][i + 1], d = pt[j + 1][i], e = pt[j + 1][i + 1];
-      if ((i + j) % 2) { dreieck(a, b, e); dreieck(a, e, d); } else { dreieck(a, b, d); dreieck(b, e, d); } }
-    return `<svg class="streifen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">${out.join('')}</svg>`;
-  }
+  // Druckstreifen oben (210 × 13 mm) im gewählten Muster; Low-Poly wie bisher
+  function streifenFormen(muster, V) { return musterFormen(musterId(muster), 210, 13, V[0], V[1], V[1], 7.5, 20261126, false); }
   function druckFarben(id, farbe, lehrer) {
     if (lehrer) return { T: DRUCK_THEMES.lehrkraft, V: VERLAUF.lehrkraft };
     const key = DESIGNS[id] ? id : STANDARD; let T = Object.assign({}, DRUCK_THEMES[key]); let V = VERLAUF[key].map((x) => x.slice());
@@ -408,7 +546,7 @@ ${P.noscript}
     opt = opt || {};
     const lehrer = art === 'lehrer';
     const { T, V } = druckFarben(designId, opt.farbe, lehrer);
-    const STREIFEN = lowPolyStreifen(V[0], V[1]);
+    const STREIFEN = musterSvg(streifenFormen(opt.muster, V), 210, 13, 'streifen');
     const MONO = "Consolas,'DejaVu Sans Mono',monospace";
     const thema = r.stunde.thema || 'Stunde';
     const klasse = r.klasse.kuerzel || [r.klasse.bildungsgang, r.klasse.jahrgang].filter(Boolean).join(' ');
@@ -510,11 +648,11 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
   const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   function crc32(b) { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
   function utf8(s) { return typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(s) : Uint8Array.from(Buffer.from(s, 'utf8')); }
-  function zip(dateien) { // [[name, text]] -> Uint8Array (ZIP, Methode „gespeichert“)
+  function zip(dateien) { // [[name, text oder Uint8Array]] -> Uint8Array (ZIP, Methode „gespeichert“)
     const teile = [], verz = []; let pos = 0;
     const u16 = (v) => [v & 255, v >>> 8 & 255], u32 = (v) => [v & 255, v >>> 8 & 255, v >>> 16 & 255, v >>> 24 & 255];
     dateien.forEach(([name, text]) => {
-      const n = utf8(name), d = utf8(text), c = crc32(d);
+      const n = utf8(name), d = typeof text === 'string' ? utf8(text) : text, c = crc32(d);
       const gemeinsam = [...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(c), ...u32(d.length), ...u32(d.length), ...u16(n.length), ...u16(0)];
       const kopf = Uint8Array.from([...u32(0x04034b50), ...gemeinsam]);
       verz.push(Uint8Array.from([...u32(0x02014b50), ...u16(20), ...gemeinsam, ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(pos)]), n);
@@ -550,7 +688,8 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
   function word(r, designId, art, opt) {
     opt = opt || {};
     const lehrer = art === 'lehrer';
-    const { T } = druckFarben(designId, opt.farbe, lehrer); // dieselben Farben wie druck(): Papier ist hell
+    const { T, V } = druckFarben(designId, opt.farbe, lehrer); // dieselben Farben wie druck(): Papier ist hell
+    const streifen = musterPng(streifenFormen(opt.muster, V), 210, 13, 992, 61); // derselbe Streifen wie im Druck, als Bild in der Kopfzeile
     const hx = (c) => c.replace('#', '').toUpperCase();
     const akz = hx(T.akz), titelFarbe = hx(T.h2), mut = '5A5F6E';
     const schrift = 'Calibri'; // Antonio/Source Sans 3 sind in Word meist nicht installiert
@@ -579,8 +718,9 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     if (lehrer && r.abschluss.plan_b) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Plan B: </w:t></w:r>' + wLaeufe(r.abschluss.plan_b)));
     if (lehrer && r.notizen) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Notizen: </w:t></w:r>' + wLaeufe(r.notizen)));
     const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
-    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + '><w:body>' + k.join('') +
-      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    const RN = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ' + W + ' ' + RN + '><w:body>' + k.join('') +
+      '<w:sectPr><w:headerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
     const stil = (id, name, rpr, ppr) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/>' +
       (ppr ? '<w:pPr>' + ppr + '</w:pPr>' : '') + '<w:rPr>' + rpr + '</w:rPr></w:style>';
     const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + schrift + '" w:hAnsi="' + schrift + '" w:eastAsia="' + schrift + '" w:cs="' + schrift + '"/>' +
@@ -590,11 +730,26 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
       stil('Heading2', 'heading 2', '<w:b/><w:sz w:val="26"/>', '<w:keepNext/><w:spacing w:before="240" w:after="60"/><w:outlineLvl w:val="1"/>') +
       stil('Linie', 'Schreiblinie', '<w:sz w:val="24"/>', '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="BBBBBB"/><w:between w:val="single" w:sz="4" w:space="1" w:color="BBBBBB"/></w:pBdr><w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="exact"/>') +
       '<w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/></w:style></w:styles>';
+    // Kopfzeile: Streifen über die ganze Seitenbreite am oberen Rand, hinter dem Text (lässt sich in Word anklicken und löschen)
+    const cx = 7560000, cy = 468000; // 210 × 13 mm in EMU
+    const kopf = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:hdr ' + W + ' ' + RN +
+      ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="0" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1">' +
+      '<wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV>' +
+      '<wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="1" name="Streifen" descr="Zierstreifen"/>' +
+      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="streifen.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+      '</a:graphicData></a:graphic></wp:anchor></w:drawing></w:r></w:p></w:hdr>';
+    const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
     return zip([
-      ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+        '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>' +
         '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
       ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-      ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ['word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="' + REL + 'header" Target="header1.xml"/></Relationships>'],
+      ['word/_rels/header1.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="' + REL + 'image" Target="media/streifen.png"/></Relationships>'],
+      ['word/header1.xml', kopf],
+      ['word/media/streifen.png', streifen],
       ['word/document.xml', doc],
       ['word/styles.xml', styles],
     ]);
@@ -615,7 +770,7 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     return z.join('\n');
   }
 
-  const api = { VERSION, DESIGNS, FARBEN, STANDARD, design, thema, kontrast, lum, leitfarbe, lehrerApp, lernApp, druck, word, standBlock, slug, zuordnen, karten,
+  const api = { VERSION, DESIGNS, FARBEN, STANDARD, MUSTER, MUSTER_STANDARD, musterFormen, musterSvg, musterPng, design, thema, kontrast, lum, leitfarbe, lehrerApp, lernApp, druck, word, standBlock, slug, zuordnen, karten,
     kernPaketAusOrdner, FLICKEN_CORE, FLICKEN_LEHRER };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.kaimlingBaukern = api;

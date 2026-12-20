@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // stunde_bauen.js – Stufe 2 und 3: baut aus einem kAImling-Block dieselben Dateien wie die Bauseite, nur ohne Browser.
-//   node werkzeuge/stunde_bauen.js <block.txt> [--design terminal|blaupause|atelier|werkstatt] [--farbe <Ton oder #rrggbb>] [--aus <ordner>]
+//   node werkzeuge/stunde_bauen.js <block.txt> [--design terminal|blaupause|atelier|werkstatt] [--farbe <Ton oder #rrggbb>] [--muster lowpoly|wellen|quadrate|waben|punkte|ringe] [--aus <ordner>]
 //                                  [--baukern <eigene Kopie von baukern/baukern.js>]   (Stufe 2, Individualisieren)
 // Ergebnis im Ausgabeordner (Standard: ausgabe/): LehrerApp_<thema>.html (mit Lösungen, nur für die Lehrkraft),
 // LernApp_<thema>.html (ohne Lösungen, für die Klasse), Arbeitsblatt_<thema>.html und Stundenblatt_<thema>.html
@@ -15,10 +15,11 @@ const WURZEL = path.join(__dirname, '..');
 const L = require(path.join(WURZEL, 'baukern', 'block_lesen.js'));
 
 function argumente(a) {
-  const o = { design: 'terminal', farbe: '', aus: 'ausgabe', block: '', baukern: path.join(WURZEL, 'baukern', 'baukern.js') };
+  const o = { design: 'terminal', farbe: '', muster: 'lowpoly', aus: 'ausgabe', block: '', baukern: path.join(WURZEL, 'baukern', 'baukern.js') };
   for (let i = 0; i < a.length; i++) {
     if (a[i] === '--design') o.design = a[++i];
     else if (a[i] === '--farbe') o.farbe = a[++i];
+    else if (a[i] === '--muster') o.muster = a[++i];
     else if (a[i] === '--aus') o.aus = a[++i];
     else if (a[i] === '--baukern') o.baukern = path.resolve(a[++i]);
     else if (a[i] === '-h' || a[i] === '--hilfe') o.hilfe = true;
@@ -43,7 +44,7 @@ function main() {
   const o = argumente(process.argv.slice(2));
   const K = require(o.baukern);
   if (o.hilfe || !o.block) {
-    console.log('Aufruf: node werkzeuge/stunde_bauen.js <block.txt> [--design terminal|blaupause|atelier|werkstatt] [--farbe <Ton oder #rrggbb>] [--aus <ordner>] [--baukern <datei>]');
+    console.log('Aufruf: node werkzeuge/stunde_bauen.js <block.txt> [--design terminal|blaupause|atelier|werkstatt] [--farbe <Ton oder #rrggbb>] [--muster lowpoly|wellen|quadrate|waben|punkte|ringe] [--aus <ordner>] [--baukern <datei>]');
     console.log('Designs: ' + Object.keys(K.DESIGNS).join(', ') + ' · Farbtöne: ' + K.FARBEN.map((f) => f.id || f.name || f).join(', '));
     process.exit(o.hilfe ? 0 : 1);
   }
@@ -58,7 +59,8 @@ function main() {
   }
   r.hinweise.forEach((h) => console.log('Hinweis: ' + h));
   const farbe = (K.FARBEN.find((f) => [f.id, f.name].includes(o.farbe)) || {}).hex || (/^#[0-9a-f]{3,6}$/i.test(o.farbe) ? o.farbe : '');
-  const opt = { schriften: schriften(), farbe };
+  if (K.MUSTER && !K.MUSTER.some((m) => m.id === o.muster)) { console.error('Unbekanntes Muster „' + o.muster + '“. Möglich: ' + K.MUSTER.map((m) => m.id).join(', ')); process.exit(1); }
+  const opt = { schriften: schriften(), farbe, muster: o.muster };
   const t = K.slug(r.stunde.thema || 'Stunde');
   fs.mkdirSync(o.aus, { recursive: true });
   const dateien = [

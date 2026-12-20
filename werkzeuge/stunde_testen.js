@@ -16,9 +16,10 @@ let fehler = 0;
 const fail = (t) => { console.error('FEHLER: ' + t); fehler++; };
 if (!loesungen.length) fail('Beispielblock hat keine Lösungen zum Prüfen');
 
+const MUSTER = ['wellen', 'quadrate', 'punkte', 'ringe'];
 for (const design of ['terminal', 'blaupause', 'atelier', 'werkstatt']) {
   const aus = fs.mkdtempSync(path.join(os.tmpdir(), 'stunde-'));
-  execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--farbe', 'petrol', '--aus', aus]);
+  execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--farbe', 'petrol', '--muster', MUSTER[['terminal', 'blaupause', 'atelier', 'werkstatt'].indexOf(design)], '--aus', aus]);
   const dateien = fs.readdirSync(aus);
   for (const anfang of ['LehrerApp_', 'LernApp_', 'Arbeitsblatt_', 'Stundenblatt_']) {
     if (!dateien.some((d) => d.startsWith(anfang))) fail(design + ': ' + anfang + '… fehlt');
