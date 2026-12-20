@@ -1,7 +1,7 @@
 /* kAImling-Kern – in allen Apps identisch. Version siehe KERN_VERSION. */
 const PM = (() => {
 'use strict';
-const KERN_VERSION = '0.1.2';
+const KERN_VERSION = '0.1.3';
 const S = { cfg: null, modules: [], byId: {}, items: [], seiten: [], begriffe: {}, st: null, memOnly: false, besucht: false };
 const ASSETS = () => (window.PM_ASSETS || {});
 

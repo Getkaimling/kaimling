@@ -1,6 +1,6 @@
 # kern/ – Schnittstelle für Bauseite und Bauskripte
 
-Stand: Version 0.1.2 des Kerns (20.12.2026). Diese Datei beschreibt, wie aus den Vorlagen in `kern/` eine **LernApp**, eine **LehrerApp** und ein **PDF** werden.
+Stand: Version 0.1.3 des Kerns (20.12.2026). Diese Datei beschreibt, wie aus den Vorlagen in `kern/` eine **LernApp**, eine **LehrerApp** und ein **PDF** werden.
 Die Bauseite (im Browser) und die Python-Skripte bauen dasselbe. Was hier steht, bleibt stabil: Neue Felder kommen nur optional dazu,
 vorhandene Namen werden nicht umbenannt. Ändert sich doch etwas, steht es unten unter „Änderungen“.
 
@@ -85,10 +85,29 @@ Data-URL, leer = kein Bild). Das Logo einer Schule nur mit ihrer Erlaubnis eintr
 - **Figuren und Pixelgrafiken:** Es kommen keine fremden Figuren, Avatare oder gezeichneten Icons mit. Ohne eigene Figur zeigen die Apps keine. Jede Schule kann ihre Figur selbst gestalten (Schlüssel `figur_<stimmung>` und `icon_<name>` in `PM_ASSETS`); für die Icons zeichnet der Kern einfache Ersatzsymbole.
 - **Sammelbuch, nur als Bonus-Idee:** Lernende könnten für geschaffte Übungsrunden kleine Sammelkarten zu einem Thema des Fachs bekommen. Der Kern kann das, wenn jemand eine eigene Sammlung mit `PM.registerCollection([{ id, name, seltenheit, text }])` einbindet. Ohne Sammlung blendet er Sammelbuch, Booster und Menüpunkt aus. Eine fertige Sammlung gibt es bewusst nicht.
 
-- Hosting als installierbare Klassen-App (PWA mit Service Worker, `pwa.js` liegt schon bei), Login, Server und Speicher für Klassenarbeiten: kommen als Rezepte.
-- Diagramm-Baustein und gezeichnete Icons: kommen später; der Kern hat für jedes Icon einen eingebauten Ersatz.
+- Login, Server und Speicher für Klassenarbeiten: kommen als Rezepte.
+- Gezeichnete Icons: kommen später; der Kern hat für jedes Icon einen eingebauten Ersatz.
+
+## 5. Klassen-App zum Installieren (PWA, für Stufe 3)
+
+Bauen: `python3 kern/pwa_bauen.py kern inhalte/klassen/<schuljahr>/<klasse>-<fach>.json [--hochzaehlen] [--modul <id>] [--stunde JJJJ-MM-TT]`
+→ Ordner `site/<schuljahr>/<klasse>-<fach>/` mit `index.html`, `manifest.webmanifest`, `sw.js`, `version.json` und `icons/`. Diesen Ordner legt ihr auf
+einen eigenen Webserver mit HTTPS; die App lässt sich dann auf Handy, iPad und PC installieren und läuft offline. Jede Änderung ergibt eine neue
+Cache-Version, die App fragt dann „Neue Version da“. Felder des Klassen-Manifests und die Ordner eures Repos stehen oben in `kern/pwa_bauen.py`.
+Pflicht: `site/impressum.html` und `site/datenschutz.html` eurer Schule (je ein `<main>`), die App zeigt sie offline. Optional: Methodenkoffer
+(`inhalte/methoden.json`), Rückmeldeformular (`feedback`, siehe `kern/feedback.js`), eigene Figur fürs Icon (`figur_idle` in `kern/assets.js`);
+ohne Figur bekommt das Icon einen hellen Ring auf der Designfarbe. Braucht Python mit Pillow. Skripte sind per CSP-Hash abgesichert.
+
+## 6. Diagramme
+
+Bauen: `python3 kern/diagramm_bauen.py bauen <diagramme.json> <ordner>` → je Diagramm SVG und PNG (UML zusätzlich `.drawio`), jeweils als Lösung
+und als Lückenfassung; die Lösungen der Lücken stehen in `<id>_luecken.json`. Text, der mit `??` beginnt, wird in der Lückenfassung ein leeres Feld.
+Typen: `baum`, `graph`, `aktivitaet`, `zustand`, `klasse`, `usecase`, `sequenz`, `erm`, `vierfeld`, `saeulen`. Beispiele aller Typen:
+`kern/diagramm_beispiele.json`. Weitere Aufrufe: `einsetzen` (setzt `<diagramm id="x"/>` in Druck-JSON ein) und `modul` (schreibt die SVGs in ein
+LernApp-Modul). Braucht Graphviz (`dot`) für UML und `rsvg-convert` für PNG.
 
 ## Änderungen
 - 0.1.0 (20.12.2026): erster Stand.
 - 0.1.1 (20.12.2026): keine Sammlung mehr im Kern (`collection.js` entfällt), Sammelbuch nur mit eigener Sammlung; `sammelbuchHinweis` nicht mehr in den Designs.
 - 0.1.2 (20.12.2026): Kaimy ist raus: `assets.js` ist eine leere Vorlage, die Apps nennen und zeigen keine Figur, solange keine eigene eingetragen ist.
+- 0.1.3 (20.12.2026): neu `pwa_bauen.py` (installierbare Klassen-App, Abschnitt 5), `diagramm_bauen.py` mit `diagramm_beispiele.json` (Abschnitt 6).
