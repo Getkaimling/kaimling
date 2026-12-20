@@ -156,7 +156,7 @@ footer a{color:var(--ink)}
 <section class="schritt" id="mitnehmen">
 <div class="kopfzeile"><span class="nr">III.</span><h2><em>Mitnehmen</em></h2></div>
 <div class="mitnehmen">
-<div class="mit" data-modul="LehrerApp"><h3>LehrerApp</h3><p>Für dich: Ablauf mit Uhr, Lösungen zum Aufklappen und ein Beamer-Fenster, auf dem nur erscheint, was du freigibst.</p><span class="wunsch" hidden>Hast du dir gewünscht</span>
+<div class="mit" data-modul="LehrerApp"><h3>LehrerApp</h3><p>Für dich: Ablauf mit Uhr, Lösungen zum Aufklappen und ein Beamer-Fenster, auf dem nur erscheint, was du freigibst. Gebaut für PC oder Laptop mit Beamer, nicht für Handy oder Tablet. Beim ersten Öffnen erklärt sie sich in fünf kurzen Schritten.</p><span class="wunsch" hidden>Hast du dir gewünscht</span>
 <div class="leiste"><button class="btn" data-laden="lehrer" disabled>Herunterladen</button></div></div>
 <div class="mit" data-modul="LernApp"><h3>LernApp</h3><p>Für die Klasse: eine Datei, die du über Teams verteilst. Läuft auf iPads und Handys, ohne Lösungen und ohne Speichern.</p><span class="wunsch" hidden>Hast du dir gewünscht</span>
 <div class="leiste"><button class="btn" data-laden="lern" disabled>Herunterladen</button></div></div>
@@ -747,7 +747,111 @@ footer a{color:var(--ink)}
   const FLICKEN_LEHRER = [
     ["function qrKarte(b){return '", "function qrKarte(b){if(!TAG.qr||!TAG.qr[b.u])return '';return '", 'Nachtrag-QR nur mit Server'],
     ["fetch(pdfAdresse(b),{method:'HEAD',credentials:'same-origin',cache:'no-store'})", "Promise.reject()", 'kein Netz (PDF liegt nicht auf einem Server)'],
+    // Eine Stunde: Die App öffnet immer in der Stunde (die Übersicht davor versteckte die eigentliche App
+    // hinter „Öffnen“). Die Übersicht heißt jetzt „Mehr zur Planung“ und ist über einen Knopf unter der Phase erreichbar.
+    ["if(heute!==TAG.datum)ansicht={typ:'start'};", '', 'Start direkt in der Stunde'],
+    ["ansicht={typ:'block',i:vorauswahl(),manuell:null};", "ansicht={typ:'block',i:vorauswahl(),manuell:null};\n" + hilfeJs(), 'Mini-Tutorial und Planungsseite'],
+    ["el('main').innerHTML=h;formeln(el('main'));", "h=geraetHinweis()+h+planungKnopf();el('main').innerHTML=h;formeln(el('main'));", 'Knopf „Mehr zur Planung“ unter der Phase'],
+    ["el('kopf').textContent='LehrerApp · Heute'", "el('kopf').textContent='Mehr zur Planung'", 'Kopfzeile der Planungsseite'],
+    ["var vi=vorauswahl(),n=jetzt().getTime(),h='<div class=\"liste\">';", "var vi=vorauswahl(),n=jetzt().getTime(),h=geraetHinweis()+zurueckKnopf()+'<div class=\"liste\">';", 'Zurück zur Stunde'],
+    ["data-oeffne=\"'+i+'\">Öffnen</button>", "data-oeffne=\"'+i+'\">Zur Stunde ▷</button>", 'Knopf heißt „Zur Stunde“'],
+    // Liegt der Beginn weit weg (z. B. morgen früh), zeigt die Uhr die Uhrzeit statt „Beginn in 720:00“.
+    ["<span class=\"klein\">Beginn in</span><span class=\"zeit\">'+fmt(s.rest)+'</span>", "'+vorZeit(s.rest,z[0].von)+'", 'Beginn als Uhrzeit, wenn er weit weg ist'],
+    ["if(z&&s.art!=='nach'){z.textContent=fmt(s.rest);", "if(z&&z.getAttribute('data-fest')){if(s.rest<VOR_GRENZE)zeichne();return;}if(z&&s.art!=='nach'){z.textContent=fmt(s.rest);", 'feste Beginnzeit nicht überschreiben'],
   ];
+  // Mini-Tutorial der LehrerApp (Rückmeldung: man weiß nicht, dass die Stunde mit ▶ Start oder zur Uhrzeit von selbst läuft,
+  // dass oben der Balken die Phase wechselt und unten nur angesehen wird). Läuft im Kern-Skript der LehrerApp (gleicher Gültigkeitsbereich:
+  // el, ansicht, zeichne, TAG, uhr, fmt, jetzt). Beim ersten Öffnen von selbst, danach über „?“ in der Kopfzeile oder das Menü.
+  function hilfeKern() {
+    var VOR_GRENZE = 90 * 60000;
+    function vorZeit(rest, von) {
+      if (rest < VOR_GRENZE) return '<span class="klein">Beginn in</span><span class="zeit">' + fmt(rest) + '</span>';
+      var d = new Date(von), h = jetzt(), m = new Date(h.getFullYear(), h.getMonth(), h.getDate() + 1);
+      var tag = d.toDateString() === h.toDateString() ? 'heute' : d.toDateString() === m.toDateString() ? 'morgen' : 'am ' + d.getDate() + '.' + (d.getMonth() + 1) + '.';
+      return '<span class="klein">Beginn ' + tag + ' um</span><span class="zeit" data-fest="1">' + uhr(d) + '</span>';
+    }
+    function planungKnopf() {
+      return '<div class="k-planung"><button type="button" data-planung="1">Mehr zur Planung ▸</button><span class="klein">Lernziel, Vorwissen, Plan B und Notizen</span></div>';
+    }
+    function geraetHinweis() {
+      return '<p class="k-geraet">Die LehrerApp ist für PC oder Laptop mit Beamer gebaut. Auf Handy und Tablet läuft sie, sieht aber nicht überall gut aus.</p>';
+    }
+    function zurueckKnopf() {
+      return '<div class="k-planung"><button type="button" class="pri" data-oeffne="0">◁ Zurück zur Stunde</button></div>';
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-planung],#b_hilfe,#m_hilfe');
+      if (!t) return;
+      e.preventDefault();
+      if (t.hasAttribute('data-planung')) { ansicht = { typ: 'start' }; zeichne(); window.scrollTo(0, 0); } else hilfe(0);
+    });
+    var HILFE = [
+      ['', 'Deine LehrerApp: gebaut für PC und Beamer', 'Am besten läuft sie auf einem PC oder Laptop mit angeschlossenem Beamer. Auf Handy und Tablet öffnet sie sich auch, ist dafür aber nicht gemacht. In fünf kurzen Schritten siehst du, wie du dich zurechtfindest.'],
+      ['.timer', 'Die Stunde läuft von selbst', 'Zur eingestellten Uhrzeit beginnt Phase 1, danach wechseln die Phasen nach Plan. Früher anfangen oder ausprobieren: <b>▶ Start</b>. Mit <b>−1</b> und <b>+1</b> machst du die laufende Phase eine Minute kürzer oder länger.'],
+      ['.leiste', 'Phase wechseln: oben im Balken', 'Läuft die Stunde, tippst du hier eine Phase an: Sie läuft ab sofort, die übrigen rücken nach. Vor dem Start zeigt ein Tipp die Phase nur an.'],
+      ['.blaettern', 'Unten nur ansehen', 'Mit den Pfeilen blätterst du durch die Phasen, um vorauszuschauen. Uhr und Beamer bleiben bei der laufenden Phase; <b>● läuft</b> bringt dich zurück.'],
+      ['#b_beamer', 'Für die Klasse: Beamer-Fenster', 'Öffnet ein zweites Fenster für den Beamer: Uhr, Phase und Auftrag. Lösungen erscheinen dort erst, wenn du sie aufdeckst.'],
+      ['.k-planung', 'Mehr zur Planung', 'Lernziel, Vorwissen, Plan B und Notizen stehen hier. Diese Erklärung holst du jederzeit mit <b>?</b> oben rechts zurück.'],
+    ];
+    function hilfeZu() {
+      var o = el('k-hilfe'); if (o) o.remove();
+      document.removeEventListener('keydown', hilfeTaste); window.removeEventListener('resize', hilfeLage);
+      try { localStorage.setItem('kaimling-lehrerapp-hilfe', '1'); } catch (e) {}
+    }
+    function hilfeTaste(e) { if (e.key === 'Escape') hilfeZu(); }
+    var hilfeN = 0;
+    function hilfe(n) {
+      if (ansicht.typ !== 'block') { ansicht = { typ: 'block', i: vorauswahl(), manuell: null }; zeichne(); }
+      while (n < HILFE.length && HILFE[n][0] && !document.querySelector(HILFE[n][0])) n++;
+      if (n >= HILFE.length) { hilfeZu(); return; }
+      hilfeN = n;
+      var o = el('k-hilfe');
+      if (!o) {
+        o = document.createElement('div'); o.id = 'k-hilfe'; document.body.appendChild(o);
+        document.addEventListener('keydown', hilfeTaste); window.addEventListener('resize', hilfeLage);
+      }
+      var s = HILFE[n], letzte = n === HILFE.length - 1;
+      o.innerHTML = '<div class="kh-dunkel"></div><div class="kh-ring"></div><div class="kh-blase" role="dialog" aria-modal="true" aria-labelledby="kh-t">' +
+        '<p class="kh-schritt">So geht’s' + (n ? ' · ' + n + ' von ' + (HILFE.length - 1) : '') + '</p><h3 id="kh-t">' + s[1] + '</h3><p>' + s[2] + '</p>' +
+        '<div class="kh-knoepfe"><button type="button" data-kh="zu">' + (letzte ? 'Schließen' : 'Überspringen') + '</button>' +
+        (n ? '<button type="button" data-kh="zurueck">◁</button>' : '') +
+        '<button type="button" class="pri" data-kh="weiter">' + (letzte ? 'Los geht’s' : n ? 'Weiter ▷' : 'Zeig’s mir ▷') + '</button></div></div>';
+      o.querySelector('[data-kh="zu"]').onclick = hilfeZu;
+      o.querySelector('[data-kh="weiter"]').onclick = function () { if (letzte) hilfeZu(); else hilfe(n + 1); };
+      var z = o.querySelector('[data-kh="zurueck"]'); if (z) z.onclick = function () { hilfe(n - 1); };
+      var ziel = s[0] && document.querySelector(s[0]);
+      if (ziel) ziel.scrollIntoView({ block: 'center' }); else window.scrollTo(0, 0);
+      hilfeLage();
+      o.querySelector('[data-kh="weiter"]').focus();
+    }
+    function hilfeLage() {
+      var o = el('k-hilfe'); if (!o) return;
+      var ziel = HILFE[hilfeN][0] && document.querySelector(HILFE[hilfeN][0]);
+      var ring = o.querySelector('.kh-ring'), b = o.querySelector('.kh-blase'), W = window.innerWidth, H = window.innerHeight, p = 6;
+      var bw0 = Math.min(440, W - 24);
+      if (!ziel) { ring.style.left = (W / 2) + 'px'; ring.style.top = (H / 2) + 'px'; ring.style.width = ring.style.height = '0px'; ring.style.borderWidth = '0';
+        b.style.width = bw0 + 'px'; b.style.left = ((W - bw0) / 2) + 'px'; b.style.top = Math.max(8, (H - b.offsetHeight) / 2) + 'px'; return; }
+      ring.style.borderWidth = ''; var r = ziel.getBoundingClientRect();
+      ring.style.left = (r.left - p) + 'px'; ring.style.top = (r.top - p) + 'px'; ring.style.width = (r.width + 2 * p) + 'px'; ring.style.height = (r.height + 2 * p) + 'px';
+      var bw = Math.min(400, W - 24); b.style.width = bw + 'px';
+      var bh = b.offsetHeight, x = Math.max(12, Math.min(W - bw - 12, r.left + r.width / 2 - bw / 2)), y;
+      if (r.bottom + p + 12 + bh <= H - 8) y = r.bottom + p + 12; else if (r.top - p - 12 - bh >= 8) y = r.top - p - 12 - bh; else y = H - bh - 12;
+      b.style.left = x + 'px'; b.style.top = Math.max(8, y) + 'px';
+    }
+    try { if (!localStorage.getItem('kaimling-lehrerapp-hilfe')) setTimeout(function () { hilfe(0); }, 300); } catch (e) {}
+  }
+  // Rumpf von hilfeKern() als Text, damit er im Gültigkeitsbereich des Kern-Skripts läuft
+  function hilfeJs() { const t = hilfeKern.toString(); return t.slice(t.indexOf('{') + 1, t.lastIndexOf('}')); }
+  const HILFE_CSS = '<style id="k-hilfe-css">' +
+    '.k-planung{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1rem 0}.k-planung .klein{color:var(--creme);text-shadow:0 1px 0 #141020}' +
+    '.k-geraet{display:none;margin:0 0 1rem;padding:.55rem .8rem;border-radius:12px;background:var(--creme);color:var(--rot3);border:2px solid var(--kontur);font-size:.9rem}' +
+    '@media (max-width:900px),(pointer:coarse){.k-geraet{display:block}}' +
+    '#k-hilfe{position:fixed;inset:0;z-index:100}.kh-dunkel{position:fixed;inset:0}' +
+    '.kh-ring{position:fixed;border:3px solid var(--creme);border-radius:18px;box-shadow:0 0 0 9999px rgba(20,16,32,.66);pointer-events:none;transition:all .2s}' +
+    '.kh-blase{position:fixed;background:var(--card);color:var(--ink);border:2px solid var(--kontur);border-radius:16px;box-shadow:var(--shadow);padding:1rem 1.1rem;transition:top .2s,left .2s}' +
+    '.kh-blase h3{margin:.1rem 0 .4rem;font-size:1.15rem;color:var(--rot3)}.kh-blase p{margin:0 0 .8rem}.kh-schritt{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}' +
+    '.kh-knoepfe{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap}.kh-knoepfe [data-kh="zu"]{margin-right:auto}' +
+    '@media (prefers-reduced-motion:reduce){.kh-ring,.kh-blase{transition:none}}</style>\n';
 
   // ---------- LernApp (lernapp_html aus kern/bauen.py) ----------
   function lernApp(r, designId, opt) {
@@ -803,7 +907,7 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '<\/script>\n'}<sc
   // Menü ohne Server: nur die Übersicht und Vollbild (mit Server gibt es hier zusätzlich Ablage, Arbeiten und Abmelden).
   const MENUE_HTML = '<div class="menue"><button id="b_menue" type="button" aria-expanded="false" aria-controls="menue-panel">☰ Menü</button>' +
     '<nav id="menue-panel" class="menue-panel" aria-label="LehrerApp" hidden><p class="mg">Unterricht</p>' +
-    '<a class="knopf" id="m_pult" href="#" aria-current="page">Übersicht der Stunde</a>' +
+    '<a class="knopf" id="m_pult" href="#">Mehr zur Planung</a><button id="m_hilfe" type="button">So geht’s</button>' +
     '<p class="mg">Ansicht</p><button id="b_voll" type="button">Vollbild</button></nav></div>';
 
   function formelnJs(core) {
@@ -1075,12 +1179,13 @@ ${mu === 'lowpoly' ? '' : '<script>' + imSkript(musterJs()) + '<\/script>\n'}<sc
     const ende = tag.bloecke[0].ende.split(':').map(Number);
     const heute = "(function(){var d=new Date();if(d.getHours()*60+d.getMinutes()>=" + (ende[0] * 60 + ende[1]) + ")d.setDate(d.getDate()+1);" +
       "return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})()";
-    const skript = MENUE_JS + '<style id="grafik-dunkel">' + grafikDunkelCss(core) + '</style>\n' +
+    const skript = MENUE_JS + HILFE_CSS + '<style id="grafik-dunkel">' + grafikDunkelCss(core) + '</style>\n' +
       '<script id="formeln-js">\n' + imSkript(formelnJs(P.coreJs)) + '<\/script>\n' +
       '<script>\nconst TAG = ' + json(tag) + ';\nTAG.datum = ' + heute + ';\nconst PIXEL = ' + json(pixel) + ';\n' +
       imSkript(flicken(P.lehrerappJs, FLICKEN_LEHRER, 'lehrerapp.js')) + '\n<\/script>';
     const knoepfe = '<button id="b_beamer" type="button" title="Zweites Fenster für den Beamer: Timer, Phase, Auftrag – Lösungen nur, wenn du sie aufdeckst">' +
-      '<span class="bb-sym" aria-hidden="true">▣</span><span class="bb-txt">Beamer-Fenster</span></button>' + MENUE_HTML;
+      '<span class="bb-sym" aria-hidden="true">▣</span><span class="bb-txt">Beamer-Fenster</span></button>' +
+      '<button id="b_hilfe" type="button" title="So geht’s: kurze Erklärung der LehrerApp" aria-label="So geht’s">?</button>' + MENUE_HTML;
     let g = geruest.replace('<span class="plakette">LEHRKRAFT</span>', '');
     const titel = 'LehrerApp – ' + (r.stunde.thema || 'Stunde');
     g = g.split('{{TITEL}}').join(esc(titel)).split('{{KOPF}}').join('LehrerApp')

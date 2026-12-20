@@ -68,7 +68,7 @@ Gib ihr die Dateien zum Herunterladen und sag in je einem Satz, wofür sie sind:
 
 | Datei | Wofür | An wen |
 |---|---|---|
-| `LehrerApp_<thema>.html` | Ablauf mit Uhr, Beamer-Fenster, Hilfen und Lösungen zum Aufdecken | nur für sie |
+| `LehrerApp_<thema>.html` | Ablauf mit Uhr, Beamer-Fenster, Hilfen und Lösungen zum Aufdecken; für PC oder Laptop mit Beamer gebaut, erklärt sich beim ersten Öffnen selbst („?“ holt die Erklärung zurück) | nur für sie |
 | `LernApp_<thema>.html` | Aufgaben mit Hilfen, Auswahlaufgaben mit Rückmeldung, ohne Lösungen; läuft offline und auf iPads | an die Klasse, z. B. über Teams |
 | `Arbeitsblatt_<thema>.html` | zum Drucken; im Browser öffnen und „Als PDF sichern“ | an die Klasse |
 | `Stundenblatt_<thema>.html` | Stundenverlauf mit Lösungen zum Drucken | nur für sie |
