@@ -13,7 +13,7 @@ herunterzuladen und anzuhängen. Prüf dann kurz, was du ausführen kannst:
 
 - `node --version` klappt: Weg A (empfohlen), dasselbe Ergebnis wie die Bauseite.
 - nur Python: Weg B mit den Vorlagen aus `kern/`.
-- keins von beiden: Sag ihr ehrlich, dass du nichts ausführen kannst, und mach mit Stufe 1 weiter (Block ausgeben, Bauseite).
+- keins von beiden: Sag ihr ehrlich, dass du nichts ausführen kannst, und mach mit Stufe 1 weiter (Block ausgeben, Link zur Bauseite https://getkaimling.github.io/kaimling/bauseite.html dazu).
 
 ## 2. Gespräch führen
 

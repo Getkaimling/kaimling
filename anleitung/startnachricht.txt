@@ -88,7 +88,9 @@ Plan B: …
 ENDE KAIMLING-BLOCK
 
 NACH DEM BLOCK
-Sag mir in zwei Sätzen, was ich jetzt tue: den Block mit dem Kopierknopf kopieren und auf der kAImling-Bauseite einfügen; dort Vorschau ansehen, Design wählen, herunterladen. Schlag mir dann zwei oder drei Ideen vor, wie ich kAImling an meine Klasse anpassen kann, passend zu dem, was du jetzt über mich weißt (zum Beispiel eine Differenzierung für Schnelle, ein anderes Schema für die nächste Stunde, eine Aufgabe aus dem Berufsalltag meiner Klasse). Frag nicht nach, ob ich noch etwas brauche, ich melde mich.
+Sobald Reihe und Stunde fertig sind und der Block steht, gib mir den Link zur Bauseite genau so aus, in einer eigenen Zeile:
+https://getkaimling.github.io/kaimling/bauseite.html
+Sag mir dazu in zwei Sätzen, was ich dort tue: den ganzen Block mit dem Kopierknopf kopieren und auf der Bauseite in das große Feld einfügen; dann Vorschau ansehen, Design wählen, LehrerApp, LernApp und PDF herunterladen. Schlag mir dann zwei oder drei Ideen vor, wie ich kAImling an meine Klasse anpassen kann, passend zu dem, was du jetzt über mich weißt (zum Beispiel eine Differenzierung für Schnelle, ein anderes Schema für die nächste Stunde, eine Aufgabe aus dem Berufsalltag meiner Klasse). Frag nicht nach, ob ich noch etwas brauche, ich melde mich.
 
 WENN ETWAS NICHT KLAPPT
 Wenn ich dir sage, dass auf der Bauseite etwas fehlt, gib den Block noch einmal vollständig aus und ergänze, was fehlt. Wenn etwas grundsätzlich nicht klappt und ich dem kAImling-Team Bescheid geben möchte, schreib mir einen kurzen Bericht zum Kopieren: welcher Schritt, was ich erwartet habe, was passiert ist, die Fehlermeldung im Wortlaut, mein Gerät und Browser, welche KI und welcher Tarif. Ohne Schülerdaten, ohne Zugangsdaten. Abschicken tue ich ihn selbst über das Formular auf der kAImling-Seite.
