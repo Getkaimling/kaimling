@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+// stunde_bauen.js – Stufe 2 und 3: baut aus einem kAImling-Block dieselben Dateien wie die Bauseite, nur ohne Browser.
+//   node werkzeuge/stunde_bauen.js <block.txt> [--design herbarium|klar|tafel] [--farbe <Ton oder #rrggbb>] [--aus <ordner>]
+//                                  [--baukern <eigene Kopie von baukern/baukern.js>]   (Stufe 2, Individualisieren)
+// Ergebnis im Ausgabeordner (Standard: ausgabe/): LehrerApp_<thema>.html (mit Lösungen, nur für die Lehrkraft),
+// LernApp_<thema>.html (ohne Lösungen, für die Klasse), Arbeitsblatt_<thema>.html und Stundenblatt_<thema>.html
+// (im Browser als PDF drucken), dazu stand.txt (Stand-Block für die nächste Stunde).
+// Liest den Block mit baukern/block_lesen.js und baut mit baukern/baukern.js, also genau wie die Bauseite.
+// Nur Node, keine Pakete, kein Netz, keine KI. Exitcode 1, wenn Pflichtangaben fehlen; dann steht der Satz für die KI da.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const WURZEL = path.join(__dirname, '..');
+const L = require(path.join(WURZEL, 'baukern', 'block_lesen.js'));
+
+function argumente(a) {
+  const o = { design: 'herbarium', farbe: '', aus: 'ausgabe', block: '', baukern: path.join(WURZEL, 'baukern', 'baukern.js') };
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === '--design') o.design = a[++i];
+    else if (a[i] === '--farbe') o.farbe = a[++i];
+    else if (a[i] === '--aus') o.aus = a[++i];
+    else if (a[i] === '--baukern') o.baukern = path.resolve(a[++i]);
+    else if (a[i] === '-h' || a[i] === '--hilfe') o.hilfe = true;
+    else o.block = a[i];
+  }
+  return o;
+}
+
+// Schrift für das Design Herbarium einbetten (liegt selbst ausgeliefert in site/fonts/); fehlt sie, nehmen die Apps Georgia.
+function schriften() {
+  const teile = [['400-normal', 'normal', 400], ['400-italic', 'italic', 400], ['700-normal', 'normal', 700]];
+  return teile.map(([d, stil, gew]) => {
+    const f = path.join(WURZEL, 'site', 'fonts', 'libre-caslon-text-latin-' + d + '.woff2');
+    if (!fs.existsSync(f)) return '';
+    return '@font-face{font-family:"Libre Caslon Text";font-style:' + stil + ';font-weight:' + gew +
+      ';src:url(data:font/woff2;base64,' + fs.readFileSync(f).toString('base64') + ') format("woff2")}';
+  }).join('\n');
+}
+
+function main() {
+  const o = argumente(process.argv.slice(2));
+  const K = require(o.baukern);
+  if (o.hilfe || !o.block) {
+    console.log('Aufruf: node werkzeuge/stunde_bauen.js <block.txt> [--design herbarium|klar|tafel] [--farbe <Ton oder #rrggbb>] [--aus <ordner>] [--baukern <datei>]');
+    console.log('Designs: ' + Object.keys(K.DESIGNS).join(', ') + ' · Farbtöne: ' + K.FARBEN.map((f) => f.id || f.name || f).join(', '));
+    process.exit(o.hilfe ? 0 : 1);
+  }
+  if (o.baukern !== path.join(WURZEL, 'baukern', 'baukern.js')) console.log('Eigener Baukern: ' + o.baukern + ' (Regeln gelten weiter: keine Lösung in der LernApp, nichts nachladen oder senden).');
+  if (!K.DESIGNS[o.design]) { console.error('Unbekanntes Design „' + o.design + '“. Möglich: ' + Object.keys(K.DESIGNS).join(', ')); process.exit(1); }
+  const r = L.lesen(fs.readFileSync(o.block, 'utf8'));
+  r.warnungen.forEach((w) => console.log('WARNUNG: ' + w + ' Bitte aus dem Block löschen, bevor du die Dateien weitergibst.'));
+  if (!r.ok) {
+    console.error('Es fehlt etwas: ' + r.fehlt.join(', ') + '.');
+    if (r.bitte_an_ki) console.error('Satz für die KI: ' + r.bitte_an_ki);
+    process.exit(1);
+  }
+  r.hinweise.forEach((h) => console.log('Hinweis: ' + h));
+  const farbe = (K.FARBEN.find((f) => [f.id, f.name].includes(o.farbe)) || {}).hex || (/^#[0-9a-f]{3,6}$/i.test(o.farbe) ? o.farbe : '');
+  const opt = { schriften: o.design === 'herbarium' ? schriften() : '', farbe };
+  const t = K.slug(r.stunde.thema || 'Stunde');
+  fs.mkdirSync(o.aus, { recursive: true });
+  const dateien = [
+    ['LehrerApp_' + t + '.html', K.lehrerApp(r, o.design, opt), 'nur für dich, mit Lösungen'],
+    ['LernApp_' + t + '.html', K.lernApp(r, o.design, opt), 'für die Klasse, ohne Lösungen'],
+    ['Arbeitsblatt_' + t + '.html', K.druck(r, o.design, 'schueler', opt), 'zum Drucken, ohne Lösungen'],
+    ['Stundenblatt_' + t + '.html', K.druck(r, o.design, 'lehrer', opt), 'zum Drucken, mit Lösungen'],
+    ['stand.txt', K.standBlock(r) + '\n', 'für die nächste Stunde unter die Startnachricht setzen'],
+  ];
+  for (const [name, inhalt, wozu] of dateien) {
+    fs.writeFileSync(path.join(o.aus, name), inhalt);
+    console.log('OK ' + path.join(o.aus, name) + ' (' + Math.round(inhalt.length / 1024) + ' KB, ' + wozu + ')');
+  }
+}
+
+if (require.main === module) main();
+module.exports = { argumente };

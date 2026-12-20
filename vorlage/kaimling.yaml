@@ -1,0 +1,24 @@
+# kaimling.yaml – Stand deiner kAImling-Einrichtung (Stufe 3). Keine Schülerdaten, keine Zugangsdaten.
+# Die KI liest diese Datei bei jedem Start und bei Updates, damit sie nicht alles noch einmal fragen muss.
+kaimling:
+  version: "0.1.2"            # Version aus kaimling/kern/SCHNITTSTELLE.md, aus der gebaut wird
+  quelle: https://github.com/getkaimling/kaimling
+  eingerichtet: "JJJJ-MM-TT"
+  ki_stufe: 3
+  ki: ""                      # z. B. Claude Code, Codex, Copilot-Agent
+  weg: neu                    # neu | abgleich
+leitlinien: AGENTS.md         # wo deine Regeln für die KI stehen
+design: klar                  # herbarium | klar | tafel
+farbe: ""                     # leer oder gruen, petrol, blau, violett, beere, rot, senf, schiefer oder #rrggbb
+module:                       # kaimling = von kAImling verwaltet · eigen = deine Lösung, bei Updates nicht anfassen · aus · spaeter
+  lehrerapp: kaimling
+  lernapp: kaimling
+  druck: kaimling
+  klassen_app: spaeter
+  morgenaufgabe: aus
+  server: aus
+klassen:                      # nur Kürzel, nie Namen
+  - kuerzel: "11a"
+    fach: "Mathematik"
+    bildungsgang: ""          # id aus kaimling/katalog/index.json, falls vorhanden
+    reihe: reihen/11a_mathematik.md

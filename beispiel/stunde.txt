@@ -1,0 +1,82 @@
+Hier ist deine Stunde. Alle Lösungen habe ich nachgerechnet.
+
+```
+KAIMLING-BLOCK v1
+## STAND
+Version: 0.1
+KI-Stufe: 1
+KI: Claude
+## KLASSE
+Bildungsgang: Berufliches Gymnasium
+Jahrgang: 12
+Fach: Mathematik
+Geräte: Handys
+## REIHE
+Titel: Ableitungen und Ableitungsregeln
+1. Potenzregel | Ich kann Potenzfunktionen wie f(x) = x^n mit der Potenzregel ableiten.
+2. Faktor- und Summenregel | Ich kann Vielfache und Summen von Potenzfunktionen ableiten.
+3. Steigung an einer Stelle | Ich kann mit der Ableitung die Steigung des Graphen an einer Stelle berechnen.
+4. Tangente | Ich kann die Gleichung einer Tangente aufstellen.
+5. Hoch- und Tiefpunkte | Ich kann mit der Ableitung Extremstellen bestimmen.
+Aktuelle Zeile: 1
+## STUNDE
+Thema: Potenzregel
+Lernziel: Ich kann Potenzfunktionen wie f(x) = x^n mit der Potenzregel ableiten.
+Dauer: 45
+Schema: Klassisch
+Module: LernApp, PDF
+Vorwissen: Steigung und Differenzenquotient sind bekannt, Potenzgesetze in Grundzügen (angenommen, bitte prüfen).
+## PHASEN
+- Einstieg | 8 | Muster erkennen: Ein Ableitungsprogramm liefert Ergebnisse für x^2, x^3, x^4, die Klasse vermutet die Regel (Aufgabe 1).
+- Neues | 10 | Potenzregel gemeinsam festhalten: (x^n)' = n · x^(n-1). Eine Aufgabe zum Mitrechnen (Aufgabe 2).
+- Üben | 20 | Selbstständig üben: Steigung berechnen, Fehler finden, Potenzgesetze einbauen (Aufgaben 3 bis 5).
+- Abschluss | 7 | Exit-Ticket, kurze Sicherung.
+## AUFGABE 1
+Phase: Einstieg
+Titel: Das Ableitungsprogramm
+Text: Ein Programm leitet Funktionen ab. Du siehst diese Ergebnisse: x^2 wird zu 2x, x^3 wird zu 3x^2, x^4 wird zu 4x^3. Was liefert das Programm vermutlich für x^5?
+Auswahl:
+- [x] 5x^4
+- [ ] 4x^5
+- [ ] 5x^5
+- [ ] x^4
+Hilfe: Schau dir an, was mit dem Exponenten passiert: Wo taucht er im Ergebnis wieder auf, und was wird aus ihm im neuen Exponenten?
+Lösung: Der alte Exponent wird zum Faktor vor dem x, der neue Exponent ist um 1 kleiner. Für x^5 also 5x^4.
+## AUFGABE 2
+Phase: Neues
+Titel: Potenzregel anwenden
+Text: Leite mit der Potenzregel (x^n)' = n · x^(n-1) ab: a) f(x) = x^3, b) g(x) = x^8, c) h(x) = x.
+Hilfe: Schreib zuerst den Exponenten auf. Er wird zum Faktor, und im Exponenten steht dann n minus 1. Bei c) hat x den Exponenten 1.
+Lösung: a) f'(x) = 3x^2. b) g'(x) = 8x^7. c) h(x) = x^1, also h'(x) = 1 · x^0 = 1.
+## AUFGABE 3
+Phase: Üben
+Titel: Steigung berechnen
+Text: Gegeben ist f(x) = x^3. a) Bestimme f'(x). b) Berechne die Steigung des Graphen an der Stelle x = 2. c) Berechne die Steigung an der Stelle x = -1.
+Hilfe: Erst ableiten, dann die Stelle in f'(x) einsetzen. Achte bei c) auf die Klammer beim Quadrieren von -1.
+Lösung: a) f'(x) = 3x^2. b) f'(2) = 3 · 4 = 12. c) f'(-1) = 3 · (-1)^2 = 3 · 1 = 3.
+## AUFGABE 4
+Phase: Üben
+Titel: Fehler finden
+Text: Ein Mitschüler leitet f(x) = x^5 ab und schreibt f'(x) = 5x^5. Was ist falsch? Schreib die richtige Ableitung auf und erkläre in einem Satz, welchen Schritt er vergessen hat.
+Hilfe: Vergleiche den Exponenten im Ergebnis mit der Regel: Was soll bei n minus 1 herauskommen?
+Lösung: Richtig ist f'(x) = 5x^4. Er hat den Exponenten nicht um 1 verkleinert, sondern den alten Exponenten behalten.
+## AUFGABE 5
+Phase: Üben
+Titel: Mit Bruch und Wurzel
+Text: Schreibe zuerst als Potenz um und leite dann ab: a) f(x) = 1/x^2, b) g(x) = Wurzel aus x.
+Hilfe: Nutze die Potenzgesetze: 1/x^n = x^(-n) und Wurzel aus x = x^(1/2). Die Potenzregel gilt auch für negative und gebrochene Exponenten.
+Lösung: a) f(x) = x^(-2), also f'(x) = -2x^(-3) = -2/x^3. b) g(x) = x^(1/2), also g'(x) = (1/2) · x^(-1/2) = 1/(2 · Wurzel aus x).
+## ABSCHLUSS
+Exit-Ticket: Leite ab: f(x) = x^6 und g(x) = 1/x^3. Erwartung: f'(x) = 6x^5 und g'(x) = -3x^(-4) = -3/x^4.
+Plan B: Reicht die Zeit nicht, wird das Exit-Ticket der Einstieg der nächsten Stunde, keine Hausaufgabe.
+## NOTIZEN
+Vorwissen (Potenzgesetze, negative und gebrochene Exponenten) wurde angenommen, bitte prüfen. Aufgabe 5 ist für Schnelle gedacht und kann entfallen, wenn die Zeit knapp ist. Alle Lösungen wurden nachgerechnet, fachlich bin ich sicher.
+ENDE KAIMLING-BLOCK
+```
+
+**Was du jetzt tust:** Kopier den Block mit dem Kopierknopf und füg ihn auf der kAImling-Bauseite ein. Dort siehst du die Vorschau, wählst dein Design und lädst LernApp und PDF herunter.
+
+**Ideen zum Anpassen:**
+- Eine Differenzierung für Schnelle: Aufgabe 5 ausbauen, z. B. mit x^(-3/2) oder allgemeinem n.
+- Ein anderes Schema für Stunde 2, z. B. „Beispiel mit Lücken“ für Faktor- und Summenregel, weil dort mehrere Schritte zusammenkommen.
+- Eine Aufgabe aus dem Alltag deiner Klasse: Da die Klasse im Gestaltungsbereich arbeitet, könnte die Steigung einer Kurve (z. B. Bézierkurve im Grafikprogramm) als Anwendung dienen.

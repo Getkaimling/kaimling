@@ -1,0 +1,9 @@
+# C05 · Designs je Klasse
+
+**Was es leistet:** Jede Klasse hat eine Farbwelt, die LernApp, Druck und Beamer teilen; der Kern bleibt in allen Designs gleich, und Kontraste werden geprüft.
+
+**Warum es nützt:** Lernende erkennen ihr Material sofort, und ein Design ist nur Farbe, kein zweiter Code.
+
+**Woran du merkst, dass du es schon hast:** Du wechselst das Aussehen, ohne Inhalte anzufassen.
+
+**Status:** läuft im Ursprungsprojekt. **In kAImling:** Drei Designs im Baukern, vier in `kern/themes/`.

@@ -1,0 +1,9 @@
+# Als .gitignore in dein eigenes Repo kopieren (Stufe 3).
+# Gebaute Dateien: lassen sich jederzeit aus stunden/ neu bauen. Die LehrerApps enthalten Lösungen und landen so nie
+# versehentlich in einer veröffentlichten Kopie.
+lehrer/
+ausgabe/
+# Listen mit Namen oder Noten und Zugangsdaten gehören nie ins Repo.
+*.xlsx
+*.csv
+.env

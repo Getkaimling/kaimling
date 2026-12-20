@@ -47,3 +47,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Katalog der Bildungsgänge (Format, nur Struktur, Index)
         run: python3 katalog/pruefen.py
+
+  stufen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stufe 2 und 3 (Bauskript ohne Bauseite, Bestandsskript)
+        run: |
+          node --check werkzeuge/stunde_bauen.js
+          node werkzeuge/stunde_testen.js
+          python3 -m py_compile werkzeuge/bestand_erfassen.py
+          python3 werkzeuge/bestand_erfassen.py . > /dev/null

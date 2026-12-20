@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// stunde_testen.js – prüft werkzeuge/stunde_bauen.js mit beispiel/stunde.txt in allen Designs (läuft in der CI):
+// Dateien entstehen, keine Lösung in LernApp und Arbeitsblatt, nichts lädt nach oder sendet, kein KI-Dienst.
+'use strict';
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const WURZEL = path.join(__dirname, '..');
+const L = require(path.join(WURZEL, 'baukern', 'block_lesen.js'));
+const block = path.join(WURZEL, 'beispiel', 'stunde.txt');
+const r = L.lesen(fs.readFileSync(block, 'utf8'));
+const loesungen = r.aufgaben.map((a) => (a.loesung || '').trim()).filter((x) => x.length > 12);
+let fehler = 0;
+const fail = (t) => { console.error('FEHLER: ' + t); fehler++; };
+if (!loesungen.length) fail('Beispielblock hat keine Lösungen zum Prüfen');
+
+for (const design of ['herbarium', 'klar', 'tafel']) {
+  const aus = fs.mkdtempSync(path.join(os.tmpdir(), 'stunde-'));
+  execFileSync(process.execPath, [path.join(__dirname, 'stunde_bauen.js'), block, '--design', design, '--farbe', 'petrol', '--aus', aus]);
+  const dateien = fs.readdirSync(aus);
+  for (const anfang of ['LehrerApp_', 'LernApp_', 'Arbeitsblatt_', 'Stundenblatt_']) {
+    if (!dateien.some((d) => d.startsWith(anfang))) fail(design + ': ' + anfang + '… fehlt');
+  }
+  if (!dateien.includes('stand.txt')) fail(design + ': stand.txt fehlt');
+  const lies = (anfang) => fs.readFileSync(path.join(aus, dateien.find((d) => d.startsWith(anfang))), 'utf8');
+  const html = (s) => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  for (const anfang of ['LernApp_', 'Arbeitsblatt_']) {
+    const t = html(lies(anfang));
+    for (const l of loesungen) if (t.includes(l.slice(0, 40))) fail(design + ': Lösung in ' + anfang + '… gefunden');
+  }
+  if (!loesungen.some((l) => html(lies('LehrerApp_')).includes(l.slice(0, 40)))) fail(design + ': LehrerApp ohne Lösungen');
+  for (const anfang of ['LehrerApp_', 'LernApp_', 'Arbeitsblatt_']) {
+    const t = lies(anfang);
+    if (/\b(fetch|XMLHttpRequest|sendBeacon|WebSocket)\s*\(/.test(t) || /<(script|link|img)[^>]+(src|href)=["']https?:/i.test(t)) fail(design + ': ' + anfang + '… lädt nach oder sendet');
+    if (/api\.(openai|anthropic)|generativelanguage|chatgpt\.com/i.test(t)) fail(design + ': ' + anfang + '… ruft einen KI-Dienst');
+  }
+  fs.rmSync(aus, { recursive: true, force: true });
+}
+if (fehler) process.exit(1);
+console.log('OK stunde_bauen.js: drei Designs, vier Dateien und Stand, keine Lösung bei der Klasse, nichts nach außen');
