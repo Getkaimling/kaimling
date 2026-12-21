@@ -166,10 +166,10 @@ footer a{color:var(--ink)}
 </div>
 
 <div class="rueck" id="rueck" hidden>
-<h2>Magst du kurz <em>erzählen</em>, wie es war?</h2>
-<p class="lede">kAImling ist kostenlos und wird von Lehrkräften für Lehrkräfte gemacht. Wir freuen uns über jede Rückmeldung, am meisten nach deiner ersten Stunde. Deine Dateien hast du schon, das hier ist nur eine Bitte.</p>
-<fieldset><legend>Wie leicht ist es dir gefallen, deine Stunde zu bauen? (1 schwer, 5 ganz leicht)</legend><div class="skala" id="skala"></div></fieldset>
-<fieldset><legend>Hing es irgendwo? Nur ankreuzen, wenn ja.</legend><div class="kaesten" id="hing"></div></fieldset>
+<h2 id="rueckTitel">Magst du kurz <em>erzählen</em>, wie es war?</h2>
+<p class="lede" id="rueckText"></p>
+<fieldset id="feldLeicht"><legend>Wie leicht ist es dir gefallen, deine Stunde zu bauen? (1 schwer, 5 ganz leicht)</legend><div class="skala" id="skala"></div></fieldset>
+<fieldset id="feldHing"><legend>Wobei hing es? Kreuz an, was passt.</legend><div class="kaesten" id="hing"></div></fieldset>
 <fieldset><legend>Das trage ich für dich schon ein (du kannst es ändern):</legend><div class="technik" id="technik"></div></fieldset>
 <p class="mono">Deine Planung, dein Block und deine Klasse gehen nicht mit. Im Formular schreibst du selbst noch einen Satz und schickst es ab.</p>
 <div class="leiste"><a class="btn" id="zumFormular" target="_blank" rel="noopener">Zum Formular (öffnet Google Forms)</a><button class="btn o" id="ueberspringen">Diesmal überspringen</button></div>
@@ -1912,9 +1912,18 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     return { ki: ki, tarif: tarif };
   }
   var anlassNr = 0;
+  // Zwei getrennte Wege wie im Formular (Verzweigung nach „Anlass“): Rückmeldung (gebaut, später) fragt nur,
+  // wie leicht es war; „Etwas klappt nicht?“ fragt nur, wobei es hing. Fragen des anderen Wegs sind ausgeblendet
+  // und gehen nicht in den Link.
+  var RUECK = [
+    ['Magst du kurz <em>erzählen</em>, wie es war?', 'Deine Dateien hast du schon. kAImling ist kostenlos und wird von Lehrkräften für Lehrkräfte gemacht. Am meisten hilft uns eine kurze Rückmeldung nach deiner ersten Stunde, gern aber auch schon jetzt. Das ist nur eine Bitte.'],
+    ['Was hat <em>nicht geklappt</em>?', 'Danke, dass du Bescheid sagst. Kreuz an, wobei es hing; im Formular beschreibst du es dann in einem Satz.'],
+    ['Magst du kurz <em>berichten</em>?', 'Schön, dass du kAImling weiter nutzt. Eine kurze Rückmeldung hilft uns sehr; das ist nur eine Bitte.']];
   function rueckZeigen(nr) {
     anlassNr = nr;
     var box = $('#rueck'); box.hidden = false;
+    $('#rueckTitel').innerHTML = RUECK[nr][0]; $('#rueckText').textContent = RUECK[nr][1];
+    $('#feldLeicht').hidden = nr === 1; $('#feldHing').hidden = nr !== 1;
     if (!$('#skala').children.length) {
       $('#skala').innerHTML = [1, 2, 3, 4, 5].map(function (n) { return '<label><input type="radio" name="leicht" value="' + n + '">' + n + '</label>'; }).join('');
       $('#hing').innerHTML = HING.map(function (h, i) { return '<label><input type="checkbox" value="' + i + '"><span>' + esc(h) + '</span></label>'; }).join('');
@@ -1933,8 +1942,8 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     function add(k, v) { if (v) p.push(k + '=' + encodeURIComponent(v)); }
     add(F.version, 'Bauseite ' + K.VERSION + ' · Block v1 · Stufe ' + (R ? R.stand.ki_stufe : 1));
     add(F.anlass, ANLASS[anlassNr]);
-    var l = document.querySelector('input[name="leicht"]:checked'); if (l) add(F.leicht, l.value);
-    $$('#hing input:checked').forEach(function (c) { add(F.hing, HING[+c.value]); });
+    var l = document.querySelector('input[name="leicht"]:checked'); if (l && anlassNr !== 1) add(F.leicht, l.value);
+    if (anlassNr === 1) $$('#hing input:checked').forEach(function (c) { add(F.hing, HING[+c.value]); });
     $$('#technik select').forEach(function (s) { add(F[s.getAttribute('data-feld')], s.value); });
     $('#zumFormular').href = FORM + '?' + p.join('&');
   }
