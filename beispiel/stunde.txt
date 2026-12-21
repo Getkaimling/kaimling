@@ -25,7 +25,7 @@ Lernziel: Ich kann Potenzfunktionen wie f(x) = x^n mit der Potenzregel ableiten.
 Dauer: 45
 Schema: Klassisch
 Module: LernApp, PDF
-Vorwissen: Steigung und Differenzenquotient sind bekannt, Potenzgesetze in Grundzügen (angenommen, bitte prüfen).
+Vorwissen: Steigung und Differenzenquotient, Potenzgesetze in Grundzügen.
 ## PHASEN
 - Einstieg | 8 | Muster erkennen: Ein Ableitungsprogramm liefert Ergebnisse für x^2, x^3, x^4, die Klasse vermutet die Regel (Aufgabe 1).
 - Neues | 10 | Potenzregel gemeinsam festhalten: (x^n)' = n · x^(n-1). Eine Aufgabe zum Mitrechnen (Aufgabe 2).
@@ -79,7 +79,8 @@ Text: Schreibe zuerst als Potenz um und leite dann ab: a) f(x) = (1)/(x^2), b) g
 Hilfe: Nutze die Potenzgesetze: (1)/(x^n) = x^(-n) und sqrt(x) = x^(1/2). Die Potenzregel gilt auch für negative und gebrochene Exponenten.
 Lösung: a) f(x) = x^(-2), also f'(x) = -2x^(-3) = (-2)/(x^3). b) g(x) = x^(1/2), also g'(x) = (1)/(2) · x^(-1/2) = (1)/(2 · sqrt(x)).
 ## ABSCHLUSS
-Exit-Ticket: Leite ab: f(x) = x^6 und g(x) = (1)/(x^3). Erwartung: f'(x) = 6x^5 und g'(x) = -3x^(-4) = (-3)/(x^4).
+Exit-Ticket: Leite ab: f(x) = x^6 und g(x) = (1)/(x^3).
+Erwartung: f'(x) = 6x^5 und g'(x) = -3x^(-4) = (-3)/(x^4).
 Plan B: Reicht die Zeit nicht, wird das Exit-Ticket der Einstieg der nächsten Stunde, keine Hausaufgabe.
 ## NOTIZEN
 Vorwissen (Potenzgesetze, negative und gebrochene Exponenten) wurde angenommen, bitte prüfen. Aufgabe 6 ist für Schnelle gedacht und kann entfallen, wenn die Zeit knapp ist. Alle Lösungen wurden nachgerechnet, fachlich bin ich sicher.

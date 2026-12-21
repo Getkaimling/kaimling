@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // stunde_testen.js – prüft werkzeuge/stunde_bauen.js mit beispiel/stunde.txt in allen Designs (läuft in der CI):
-// Dateien entstehen (auch Arbeits- und Stundenblatt als Word), keine Lösung in LernApp und Arbeitsblatt, nichts lädt nach oder sendet, kein KI-Dienst.
+// Dateien entstehen (auch Arbeits- und Stundenblatt als Word), keine Lösung und keine Erwartung zum Exit-Ticket in LernApp und Arbeitsblatt, nichts lädt nach oder sendet, kein KI-Dienst.
 'use strict';
 const fs = require('fs');
 const os = require('os');
@@ -15,6 +15,23 @@ const loesungen = r.aufgaben.map((a) => (a.loesung || '').trim()).filter((x) => 
 let fehler = 0;
 const fail = (t) => { console.error('FEHLER: ' + t); fehler++; };
 if (!loesungen.length) fail('Beispielblock hat keine Lösungen zum Prüfen');
+
+// Erwartung zum Exit-Ticket ist auch eine Lösung. Geprüft mit einem Prüfwort statt mit dem Beispieltext, weil der Formelsatz
+// Hochzahlen und Brüche in Tags zerlegt; im eigenen Feld und in der alten Schreibweise mitten im Exit-Ticket.
+const K = require(path.join(WURZEL, 'baukern', 'baukern.js'));
+const roh = fs.readFileSync(block, 'utf8');
+if (!r.abschluss.erwartung) fail('Beispielblock hat keine Erwartung zum Exit-Ticket');
+const WORT = 'Geheimwort-Erwartung';
+for (const [form, ende] of [['eigenes Feld', '\nErwartung: ' + WORT], ['in derselben Zeile', ' Erwartung: ' + WORT], ['in Klammern', ' (Lösung: ' + WORT + ')']]) {
+  const b = roh.replace(/^(Exit-Ticket: .*)\nErwartung: .*$/m, (x, exit) => exit + ende);
+  if (!b.includes(WORT)) { fail('Exit-Ticket (' + form + '): Prüfwort nicht eingesetzt'); continue; }
+  const e = L.lesen(b);
+  const hat = (x) => Buffer.from(x).includes(WORT);
+  const klasse = { LernApp: K.lernApp(e, 'werkstatt', {}), Arbeitsblatt: K.druck(e, 'werkstatt', 'schueler', {}), 'Arbeitsblatt (Word)': K.word(e, 'werkstatt', 'schueler', {}) };
+  const lehrkraft = { LehrerApp: K.lehrerApp(e, 'werkstatt', {}), Stundenblatt: K.druck(e, 'werkstatt', 'lehrer', {}), 'Stundenblatt (Word)': K.word(e, 'werkstatt', 'lehrer', {}) };
+  for (const n in klasse) if (hat(klasse[n])) fail('Erwartung zum Exit-Ticket (' + form + ') steht in ' + n);
+  for (const n in lehrkraft) if (!hat(lehrkraft[n])) fail('Erwartung zum Exit-Ticket (' + form + ') fehlt in ' + n);
+}
 
 const MUSTER = ['wellen', 'quadrate', 'punkte', 'ringe'];
 const SCHRIFT = ['lesbar', 'code', 'buch', 'klar'];
@@ -58,4 +75,4 @@ for (const design of ['terminal', 'blaupause', 'atelier', 'werkstatt']) {
   fs.rmSync(aus, { recursive: true, force: true });
 }
 if (fehler) process.exit(1);
-console.log('OK stunde_bauen.js: vier Designs mit Muster, Schrift und Farben, sechs Dateien (zwei davon Word) und Stand, keine Lösung bei der Klasse, nichts nach außen');
+console.log('OK stunde_bauen.js: vier Designs mit Muster, Schrift und Farben, sechs Dateien (zwei davon Word) und Stand, keine Lösung und keine Erwartung bei der Klasse, nichts nach außen');

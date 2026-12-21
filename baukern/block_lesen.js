@@ -34,7 +34,8 @@
       hinweis: 'hilfe', loesung: 'loesung', musterloesung: 'loesung',
       erwartungshorizont: 'loesung', musterantwort: 'loesung', erwartung: 'loesung',
       ergebnis: 'ergebnis', ergebnisse: 'ergebnis', zahlergebnis: 'ergebnis', reihenfolge: 'reihenfolge', ordnen: 'reihenfolge' },
-    ABSCHLUSS: { exitticket: 'exit_ticket', exit: 'exit_ticket', planb: 'plan_b' },
+    ABSCHLUSS: { exitticket: 'exit_ticket', exit: 'exit_ticket', planb: 'plan_b',
+      erwartung: 'erwartung', erwartungshorizont: 'erwartung', loesung: 'erwartung', musterloesung: 'erwartung', musterantwort: 'erwartung' },
   };
 
   // Normalisiert einen Namen: klein, Umlaute ausgeschrieben, nur Buchstaben/Ziffern.
@@ -102,6 +103,29 @@
       if (i > 0) teile = [s.slice(0, i).replace(/[\s:–—\-,]+$/, ''), s.slice(i)];
     }
     return teile.map((x) => x.trim()).filter(Boolean);
+  }
+
+  // Erwartung oder Lösung mitten im Exit-Ticket („Exit-Ticket: … Erwartung: …“, „… (Lösung: …)“): ältere Blöcke und manche KIs
+  // schreiben das so. Alles ab dort ist nur für die Lehrkraft. „Erwartung“ zählt überall außer nach Artikel und Fürwort
+  // („Notiere deine Erwartung: …“), „Lösung“ nur am Satzanfang oder in Klammern („Bestimme die Lösung: …“ bleibt Aufgabe).
+  const ERWARTUNG_IM_TEXT = new RegExp('(^|[\\s(\\[*_|])(?:(Erwartungshorizont|Erwartung(?:en)?|Erwartet(?:e[nrs]?)?)|(Musterlösung|Musterloesung|Musterantwort|Lösung(?:en)?|Loesung(?:en)?))'
+    + '(?:[ \\t]+[A-Za-zÄÖÜäöüß\\-]+){0,3}[ \\t]*(?:\\([^()\\n]{0,40}\\))?[*_]*[ \\t]*:[*_]*[ \\t]*', 'g');
+  const FUERWORT = /(^|\s)(der|die|das|den|dem|des|ein|eine|einen|einer|eines|keine|(mein|dein|sein|ihr|unser|eur)(e|en|er|es)?|jede|welche|diese)\s*$/i;
+  function erwartungTrennen(s) {
+    ERWARTUNG_IM_TEXT.lastIndex = 0;
+    let m;
+    while ((m = ERWARTUNG_IM_TEXT.exec(s))) {
+      const davor = s.slice(0, m.index + m[1].length);
+      const satzanfang = /(^|[.!?:;,)|–—\-(\[\n])[\s*_]*$/.test(davor);
+      if (satzanfang || (m[2] && !FUERWORT.test(davor))) {
+        const klammer = /[(\[][\s*_]*$/.test(davor);
+        const frage = davor.replace(/[\s*_|–—(\[-]+$/, '');
+        let antwort = s.slice(m.index + m[0].length).trim();
+        if (klammer) antwort = antwort.replace(/[)\]]([.\s*_]*)$/, '').trim();
+        return { frage, antwort };
+      }
+    }
+    return null;
   }
 
   function lesen(text) {
@@ -267,6 +291,14 @@
       if (rf.length >= 2 && !a.auswahl.length && !a.ergebnis.length) a.reihenfolge = rf;
       else if (rf.length) r.hinweise.push(`Aufgabe ${a.nr}: Reihenfolge braucht mindestens zwei Zeilen und keine Auswahl, die Karte bleibt offen.`);
     });
+
+    // Die Erwartung zum Exit-Ticket ist eine Lösung: nie im Feld exit_ticket lassen, das auch die Klasse bekommt
+    const getrennt = erwartungTrennen(r.abschluss.exit_ticket || '');
+    if (getrennt) {
+      r.abschluss.exit_ticket = getrennt.frage;
+      r.abschluss.erwartung = [getrennt.antwort, r.abschluss.erwartung].filter(Boolean).join('\n');
+      r.hinweise.push('Die Erwartung stand beim Exit-Ticket. Sie steht jetzt nur in LehrerApp und Stundenblatt.');
+    }
 
     if (!r.klasse.fach) r.fehlt.push('Fach');
     if (!r.stunde.lernziel) r.fehlt.push('Lernziel als Ich-kann-Satz');

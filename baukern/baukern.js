@@ -11,7 +11,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '0.3.0';
+  const VERSION = '0.3.1';
 
   // ---------- Kern holen ----------
   let PAKET = null;
@@ -331,7 +331,11 @@
       c._nr = a.nr;
       return c;
     });
-    if (r.abschluss.exit_ticket) k.push({ k: BUCHST[k.length] || String(k.length + 1), gruppe: 'Exit-Ticket', titel: 'Exit-Ticket', text: html(r.abschluss.exit_ticket), hilfen: [], pflicht: true });
+    if (r.abschluss.exit_ticket) {
+      const c = { k: BUCHST[k.length] || String(k.length + 1), gruppe: 'Exit-Ticket', titel: 'Exit-Ticket', text: html(r.abschluss.exit_ticket), hilfen: [], pflicht: true };
+      if (mitLoesung && r.abschluss.erwartung) c.loesung = html(r.abschluss.erwartung); // Erwartung ist eine Lösung
+      k.push(c);
+    }
     return k;
   }
   // Was zur prüfbaren Aufgabe gehört, für LehrerApp und Druck (die LernApp zeichnet der Kern):
@@ -1065,6 +1069,7 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
     const titel = r.stunde.thema || 'Stunde';
     const linien = (n) => Array.from({ length: n }, () => wAbs('', 'Linie')).join(''); // Schreiblinien, löschbar
     const rand = '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="' + akz + '"/></w:pBdr><w:ind w:left="200"/>';
+    const wLoesung = (name, text) => wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">' + name + '</w:t></w:r><w:r><w:br/></w:r>' + wLaeufe(text), '', rand + '<w:shd w:val="clear" w:color="auto" w:fill="' + hx(T.lbg) + '"/>');
     const k = [];
     k.push(wAbs(wLaeufe(titel), 'Title'));
     if (r.klasse.fach) k.push(wAbs('<w:r><w:rPr><w:color w:val="' + mut + '"/></w:rPr><w:t xml:space="preserve">' + xesc(r.klasse.fach) + '</w:t></w:r>'));
@@ -1087,9 +1092,10 @@ document.body.setAttribute('data-seiten',alle.length);})();`;
       if (lehrer && a.ergebnis && a.ergebnis.length) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Ergebnis: </w:t></w:r>' +
         wLaeufe(a.ergebnis.map((f) => (f.label ? f.label + ' ' : '') + String(f.wert).replace('.', ',') + (f.einheit ? ' ' + f.einheit : '')).join(' · '))));
       if (lehrer && a.hilfe) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Hilfe: </w:t></w:r>' + wLaeufe(a.hilfe), '', '<w:rPr><w:color w:val="' + mut + '"/></w:rPr>'));
-      if (lehrer && a.loesung) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Lösung</w:t></w:r><w:r><w:br/></w:r>' + wLaeufe(a.loesung), '', rand + '<w:shd w:val="clear" w:color="auto" w:fill="' + hx(T.lbg) + '"/>'));
+      if (lehrer && a.loesung) k.push(wLoesung('Lösung', a.loesung));
     });
     if (r.abschluss.exit_ticket) { k.push(wAbs(wLaeufe('Zum Schluss'), 'Heading2'), wAbs(wLaeufe(r.abschluss.exit_ticket))); if (!lehrer) k.push(linien(3)); }
+    if (lehrer && r.abschluss.erwartung) k.push(wLoesung('Erwartung zum Exit-Ticket', r.abschluss.erwartung));
     if (lehrer && r.abschluss.plan_b) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Plan B: </w:t></w:r>' + wLaeufe(r.abschluss.plan_b)));
     if (lehrer && r.notizen) k.push(wAbs('<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Notizen: </w:t></w:r>' + wLaeufe(r.notizen)));
     const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
